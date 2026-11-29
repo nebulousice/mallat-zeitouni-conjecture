@@ -1,0 +1,18 @@
+certc.out        script certc.py           sha256 d48fb431827a2e23.. blob-match True  last 'FINAL: PASS'  CR 12  body identical
+certc_cmp.out    script compare_ids.py     sha256 b0c42bf511c477bb.. blob-match True  last 'FINAL: PASS'  CR 2  body identical
+  certc_x.out line 9: new 'C4-fact    PASS  4a^3 - 3a - (2m-1) = (2m-1)(3a-1) on a^2 = 3m/2 (exact, 200 points, 200 distinct a; degree 3 needs >= 4)' | old 'C4-fact    PASS  4a^3 - 3a - (2m-1) = (2m-1)(3a-1) on a^2 = 3m/2 (exact, 200 points, degree 3)'
+  certc_x.out line 11: new "C4-sturm   PASS  Sturm: 0 roots of (2m-1)(27m/2-1) = 27m^2 - (31/2)m + 1 in (1/2, 2/3] (coeffs == expansion: True); p(1/2) = 0 excluded (simple root, p'(1/2) = 23/2); calibration (2/27,2/3]: 1, (0,2/3]: 2; value at 2/3 = 8/3 > 0" | old 'C4-sturm   PASS  Sturm: 0 roots of (2m-1)(27m/2-1) in (1/2, 2/3]; value at 2/3 = 10/3 > 0'
+certc_x.out      script certc_x.py         sha256 d5ec77e17553959b.. blob-match True  last 'FINAL: PASS'  CR 16  body differs: 2 lines, lengths 17/17
+certq.out        script certq.py           sha256 aa7b72e2b54c6905.. blob-match True  last 'FINAL: PASS'  CR 45  body identical
+certq_cmp.out    script certq_compare.py   sha256 2d5fb40e9c91b9e3.. blob-match True  last 'FINAL: PASS'  CR 3  body identical
+certq_x.out      script certq_x.py         sha256 583df41c28b5a83a.. blob-match True  last 'FINAL: PASS'  CR 45  body identical
+certs2.out       script certs2.py          sha256 8c0d1ba27a2329bf.. blob-match True  last 'FINAL: PASS'  CR 17  body identical
+certs2_cmp.out   script compare_ids.py     sha256 b0c42bf511c477bb.. blob-match True  last 'FINAL: PASS'  CR 2  body identical
+certs2_x.out     script certs2_x.py        sha256 74d3d25395cd1970.. blob-match True  last 'FINAL: PASS'  CR 17  body identical
+ids.out          script ids.py             sha256 267b8ae401b56f7e.. blob-match True  last 'FINAL: PASS'  CR 75  body identical
+ids_cmp.out      script compare_ids.py     sha256 b0c42bf511c477bb.. blob-match True  last 'FINAL: PASS'  CR 2  body identical
+ids_x.out        script ids_x.py           sha256 835bd1049b505f01.. blob-match True  last 'FINAL: PASS'  CR 84  body identical
+certq.tsv        sha256 (LF) bfe22aea51e6c86717377ebbd0dd095f5c236115b718e8e0e7b0759f9e558936  identical to old (CR removed on both sides): True
+certq_x.tsv      sha256 (LF) 9b28f83b9be38fc3638c6756b9f19d0a762403c114df59f3094725c8c93673b9  identical to old (CR removed on both sides): True
+MISMATCH certc_x.out: body differs: 2 lines, lengths 17/17
+RESULT: FAIL (1)

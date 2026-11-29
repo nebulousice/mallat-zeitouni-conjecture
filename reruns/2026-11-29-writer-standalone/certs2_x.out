@@ -1,0 +1,17 @@
+S2-cos2a   PASS  cos 2alpha = 2cos^2 alpha - 1 = (4m-2+v)/(2-v), exact on 13 x 13 grid
+S2-cosb2   PASS  cos^2 beta = 1 - sin^2 beta = 4(1-v)/(2-v)^2
+S2-cosb    PASS  (2w/(2-v))^2 + (v/(2-v))^2 = 1 with w = sqrt(1-v), so cos beta = 2 sqrt(1-v)/(2-v) >= 0
+S2-p       PASS  cos 2rho0 = 2m-1 (exact complex square)
+S2-q       PASS  sin 2rho0 = 2 sqrt(m) sqrt(1-m)
+S2-red1    PASS  (2-v) cos(2rho0 - beta) = 2p sqrt(1-v) + qv (exact complex product)
+S2-red2    PASS  final reduction to 2p(1 - sqrt(1-v)) + v(1-q)
+S2-act     PASS  1 - v/2 > m <=> v < 2 - 2m (exact grid; linear)
+S2-q1      PASS  1 - p^2 = q^2: degree 2, 51 points
+S2-sbinc   PASS  quotient rule numerator (2-v)+v = 2 (exact); strictly increasing on a grid
+S2-sbend   PASS  exact, 39 points (degree 1)
+S2-cubic   PASS  Sturm: 0 roots of 4m^3+m-1 in (1/2, 1]; value 0 at m = 1/2, 4 at m = 1  =>  >= 0 on [1/2, 1]
+S2-sq      PASS  polynomial identity of degree 4, exact at 36 points
+S2-disc    PASS  Sturm: 2m^2+m+1 has no real root in (-1e6, 1e6]; positive at 0 (and the sum of |coefficients| bounds roots by 2)
+S2-dpp     PASS  delta'' by Arb jets at 30 random (m, y)
+checks: 15, failed: 0
+RESULT: PASS

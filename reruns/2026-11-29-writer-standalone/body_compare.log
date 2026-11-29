@@ -1,0 +1,18 @@
+ids.out        last='RESULT: PASS' vs out\2026-11-28-N1-dbdd8d6\ids.out        body identical
+ids_x.out      last='RESULT: PASS' vs out\2026-11-28-N1-dbdd8d6\ids_x.out      body identical
+ids_cmp.out    last='RESULT: PASS' vs out\2026-11-28-N1-dbdd8d6\ids_cmp.out    body identical
+certc.out      last='RESULT: PASS' vs out\2026-11-28-N1-dbdd8d6\certc.out      body identical
+certc_x.out    last='RESULT: PASS' vs out\2026-11-28-K10-b67b81e\certc_x.out   body identical
+certc_cmp.out  last='RESULT: PASS' vs out\2026-11-28-N1-dbdd8d6\certc_cmp.out  body identical
+certs2.out     last='RESULT: PASS' vs out\2026-11-28-N1-dbdd8d6\certs2.out     body identical
+certs2_x.out   last='RESULT: PASS' vs out\2026-11-28-N1-dbdd8d6\certs2_x.out   body identical
+certs2_cmp.out last='RESULT: PASS' vs out\2026-11-28-N1-dbdd8d6\certs2_cmp.out body identical
+certq.out      last='RESULT: PASS' vs out\2026-11-28-N1-dbdd8d6\certq.out      body identical
+certq_x.out    last='RESULT: PASS' vs out\2026-11-28-N1-dbdd8d6\certq_x.out    body identical
+certq_cmp.out  last='RESULT: PASS' vs out\2026-11-28-N1-dbdd8d6\certq_cmp.out  body identical
+certn.out      last='RESULT: PASS' vs out\2026-11-28-N2N5-r4\certn.out         body identical
+certn_x.out    last='RESULT: PASS' vs out\2026-11-28-N2N5-r4\certn_x.out       body identical
+certn_cmp.out  last='RESULT: PASS' vs out\2026-11-28-N2N5-r4\certn_cmp.out     body identical
+certq.tsv identical to N1 (CR removed): True bfe22aea51e6c867
+certq_x.tsv identical to N1 (CR removed): True 9b28f83b9be38fc3
+MISMATCHES: 0

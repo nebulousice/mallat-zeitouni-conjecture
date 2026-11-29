@@ -1,0 +1,22 @@
+# certificate: certc
+# command: python certc.py   (cwd: targets/mallat-zeitouni/cert, clean export)
+# date: 2026-11-28T23:35:49Z
+# commit: b67b81eea0e3cca41963dbbe5424e866d2297e66 (uncommitted files under cert/ overlaid: certc_x.py)
+# source: git archive b67b81eea0e3cca41963dbbe5424e866d2297e66 targets/mallat-zeitouni/cert (core.autocrlf=false, LF) + working-tree certc_x.py (K10/K11 edit, CRLF->LF); no other cert file differs from HEAD
+# script sha256: d48fb431827a2e23dd488621ecc2f4d201224699b8f44d7dd92e2756b98eb292
+# versions: python 3.12.10 | python-flint 0.7.1 | mpmath 1.3.0 | sympy 1.14.0 | platform Windows-11-10.0.26200-SP0
+# OMP_NUM_THREADS=1 PYTHONHASHSEED=0
+C1-gpp     PASS  g_m'' formula
+C1-sign    PASS  3 - 2x^2 = 1 + 2y/(1+y) > 1, so g_m'' < 0
+C2-third   PASS  g_m(1/3) = arccos sqrt(3m/2)
+C2-zero    PASS  g_m(0) = rho_0
+C3-lp      PASS  l'(rho) formula
+C3-equiv   PASS  (27/2) sin^2 - 4(1 - 3/2 cos^2) = (15/2) sin^2 + 2
+C3-l0      PASS  l(pi/4) = 0
+C3-m       PASS  with rho = arccos sqrt(m): l(rho) = 3 arccos sqrt(3m/2) - 2 rho_0 = F(m)
+C4-arb     PASS  F < 0 on [1/2 + 2^-30, 2/3]: 28 boxes; largest upper bound -4.9312e-10
+C4-half    PASS  F(1/2) ball = [+/- 8.63e-38] (exactly 0 by C3-l0)
+checks: 10, failed: 0
+RESULT: PASS
+# exit code: 0; runtime: 2 s
+FINAL: PASS

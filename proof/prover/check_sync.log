@@ -1,0 +1,13 @@
+# check_sync.py; python 3.12.10; numpy 2.5.5
+[ok] U1 closure (8.3) and sum v_l = 2, 60000 random frames: max abs residual 2.22e-15
+[ok] U2 formula for sin^2(gamma/2) and identity S2-red1, 39915 two-active frames: max abs diff 9.44e-16, 7.77e-16
+[ok] U3 steps (1)-(4): max(d_i+d_j-2alpha) = -4.596e-14, max(gamma/2-beta) = -2.595e-10, max(beta-2rho0) = -6.669e-02, max(2alpha+beta-2rho0) = -1.544e-10
+[ok] U4 (E.1): max(delta_i+delta_j+gamma/2-2rho0) = -8.722e-09; centre distance mod pi minus gamma: max 1.266e-11; union bound minus 2H: max -1.028e-09
+[ok] U5 reference frame tau_0, m = 0.6: (E.1) holds with equality, lhs - 2rho0 = 0.0e+00
+[ok] V1 [A,Sigma]_ij = a_ij(sigma_j - sigma_i), N in (2,3,9,12): max abs diff 4.44e-16
+[ok] V2 (1/2)[A,[A,Sigma]]_ll = sum_k a_lk^2(sigma_k - sigma_l): max abs diff 1.78e-15
+[ok] V3 bookkeeping identity (pair (l,k) with (k,l)): max abs diff 7.11e-15
+[ok] V4 operator norm of the remainder R_3 of (4b) / bound (2|A|)^3 |Sigma| / 6: max ratio 0.4787
+[ok] V5 P(K>=M) + p_j P(K=M-1) = P(#{l != i} >= M), n = 9, 200 random laws, all M: max abs diff 4.44e-16
+FAILED: none
+exit 0

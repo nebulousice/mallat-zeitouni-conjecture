@@ -1,0 +1,25 @@
+# certificate: certc_x
+# command: python certc_x.py   (cwd: targets/mallat-zeitouni/cert)
+# date: 2026-11-29T05:17:16Z
+# commit: 4a748d04300d500998550f92dd2c59c1b21b7179 (uncommitted files under cert/: 0)
+# script sha256: d5ec77e17553959b61be1a2548b55aa1304ce78dece96797b5be191d65ce2cb1
+# versions: python 3.12.10 | python-flint 0.7.1 | mpmath 1.3.0 | sympy 1.14.0 | platform Windows-11-10.0.26200-SP0
+# OMP_NUM_THREADS=1
+C1-gpp     PASS  g_m'' by jets at 30 random (m, s)
+C1-sign    PASS  3 - 2x^2 > 1 for x in [0,1) (exact on a grid; monotone in x, so it suffices at x -> 1: 3 - 2 = 1, strict for x < 1)
+C2-third   PASS  g_m(1/3) by jets, 30 random m in (1/2, 2/3)
+C2-zero    PASS  g_m(0) = arccos sqrt(m) by definition (s = 0 gives m/(1-0) = m)
+C3-lp      PASS  l'(rho) by jets at 30 random rho in (arccos sqrt(2/3), pi/4)
+C3-equiv   PASS  exact, 17 rational points of the circle (degree <= 4 in the parameter)
+C3-l0      PASS  cos^2(pi/6) = 3/4 = (sqrt(3/2) cos(pi/4))^2, so 3 pi/6 - 2 pi/4 = 0
+C3-m       PASS  cos(arccos sqrt m) = sqrt m, so sqrt(3/2) cos rho_0 = sqrt(3m/2) (definition)
+C4-trig    PASS  cos 3t, cos 2t (exact, 25 points; degree <= 6)
+C4-fact    PASS  4a^3 - 3a - (2m-1) = (2m-1)(3a-1) on a^2 = 3m/2 (exact, 200 points, 200 distinct a; degree 3 needs >= 4)
+C4-range   PASS  3m/2 in (3/4,1] for m in (1/2,2/3]; a > sqrt(3)/2 > 1/3 (1/9 < 3/4)
+C4-sturm   PASS  Sturm: 0 roots of (2m-1)(27m/2-1) = 27m^2 - (31/2)m + 1 in (1/2, 2/3] (coeffs == expansion: True); p(1/2) = 0 excluded (simple root, p'(1/2) = 23/2); calibration (2/27,2/3]: 1, (0,2/3]: 2; value at 2/3 = 8/3 > 0
+C4-arb     PASS  F(m) < 0 on all of (1/2, 2/3] (exact; covers the Arb range [1/2+2^-30, 2/3])
+C4-half    PASS  F(1/2) = 0: 4a^3-3a-(2m-1) = 0 at m = 1/2 (factor 2m-1), i.e. 3 th1 = 2 th2 = pi/2
+checks: 14, failed: 0
+RESULT: PASS
+# exit code: 0; runtime: 1 s
+FINAL: PASS

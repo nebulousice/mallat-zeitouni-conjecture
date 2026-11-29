@@ -1,0 +1,21 @@
+[ok] T1a Theorem A, repeated variance (a,a,b), N=3, 64 random T: min E(T)-E(I) = 3.116e-06
+[ok] T1b Theorem D, distinct variances, N=3, 64 random T: min E(T)-E(I) = 1.001e-02
+[ok] T2a Lemma 7 formula vs brute force, 80 circles: max abs diff 2.44e-05
+[ok] T2b Lemma 7 inequality, 240 cases: min (reference - competitor) = 1.194e-03
+[ok] T3 Lemma 8 arcs vs brute-force uncovered weight, 180 cases: max relative diff 5.28e-04
+[ok] T4a Lemma 8(i): h_l <= H: max (h - H) = -5.048e-10
+[ok] T4b Lemma 10 (gap lemma), frames with >= 2 active axes (4551 frames): min (gap - g_0) = 1.513e-05
+[ok] T6a case n <= 2: image in R/pi Z has measure <= 2H (2963 frames): max (|S bar| - 2H) = -1.010e-09
+[ok] T6b case n = 3, 0 covered: d_1 + d_2 <= 2H: max = -8.334e-02
+[ok] T6c case n = 3, 0 uncovered: d_r + d_l <= 4H: max = -1.564e+00
+[ok] T7 Proposition CAP, n = 0 active axes, kappa/2 in (0.0, 0.25, 1.0, 4.0, 16.0, 64.0, 1024.0): min log(U_tau / U_tau0) = 4.377e-02
+[ok] T7 Proposition CAP, n = 1 active axes, kappa/2 in (0.0, 0.25, 1.0, 4.0, 16.0, 64.0, 1024.0): min log(U_tau / U_tau0) = 1.215e-02
+[ok] T7 Proposition CAP, n = 2 active axes, kappa/2 in (0.0, 0.25, 1.0, 4.0, 16.0, 64.0, 1024.0): min log(U_tau / U_tau0) = 1.689e-05
+[ok] T7 Proposition CAP, n = 3 active axes, kappa/2 in (0.0, 0.25, 1.0, 4.0, 16.0, 64.0, 1024.0): min log(U_tau / U_tau0) = 9.677e-01
+[info] frames by number of active axes: {0: 397, 1: 1052, 2: 1514, 3: 3037}
+[ok] T5 Lemma 11 (W1), 1500 random cases: min relative slack -6.355e-14
+[ok] T5 Lemma 11 (W2), 1500 random cases: min relative slack -5.756e-16
+[ok] T5 Lemma 11 (W3), 1500 random cases: min relative slack -8.133e-16
+[ok] T5 Lemma 11 (W4), 1500 random cases: min relative slack -7.253e-16
+FAILED: none
+exit 0

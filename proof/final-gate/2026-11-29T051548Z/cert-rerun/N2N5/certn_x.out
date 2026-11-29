@@ -1,0 +1,31 @@
+# certificate: certn_x
+# command: python certn_x.py   (cwd: targets/mallat-zeitouni/cert)
+# date: 2026-11-29T05:22:48Z
+# commit: 4a748d04300d500998550f92dd2c59c1b21b7179 (uncommitted files under cert/: 10)
+# script sha256 (LF): 8cc1aba7be71a3415c76154831ea5b5bbe50b04e06d9f1bb394e96e8c46a5cbc
+# script git blob: 65a2bee9066b689569a42514c3e51363372a2063
+# versions: python 3.12.10 | python-flint 0.7.1 | mpmath 1.3.0 | sympy 1.14.0 | platform Windows-11-10.0.26200-SP0
+# OMP_NUM_THREADS=1
+N2-arc       PASS  GRID 13^3: a cos t + b sin t = r cos(t - phi), a = r cos phi, b = r sin phi, cos(t-phi) = Re e^{i(t-phi)}
+N2-phi       PASS  exact: (a^2 + b^2)/v = 1, so (a/sqrt v, b/sqrt v) is on the unit circle and phi exists (grid of a, b)
+N2-frame     PASS  GRID 13^3 over the Cayley chart of SO(3): (t1)_i^2 + (t2)_i^2 = 1 - n_i^2, n = t1 x t2 (orthonormality checked)
+N2-spec      PASS  a = (t1)_i, b = (t2)_i: v = a^2 + b^2 = 1 - n_i^2 = v_i, so u_tau(t)_i = sqrt(v_i) cos(t - phi_i)
+N3-deriv     PASS  chain rule + exact algebra: the stated F'(m) is the derivative of F (coefficients reduced in Q); consistency: |mpmath.diff F - F'| <= 1.12e-59 at 5 points
+N3-exact     PASS  exact: F'(m) < 0 <=> m(19 - 15m) > 0, true on [1/2, 1/2 + 2^-30] (indeed on all of (0, 2/3))
+N3-arb       PASS  mpmath.iv (40 digits): F'([1/2, 1/2 + 2^-30]) in [-3.19615243908715924528374226797146662328044863, -3.19615241600469268310011582910397938488395521] < 0; MVT consistency: difference quotient -3.19615242754593 inside: True
+N3-cons      PASS  consistency gate (mpmath 60 digits, not a sign decision): mpmath.diff F = stated F' at 5 points, and the MVT difference quotient lies in the iv enclosure
+N3-F0        PASS  exact in Q(sqrt3), Q(sqrt2): (sqrt3/2 + i/2)^3 = i and ((sqrt2/2)(1 + i))^2 = i, so 3 th1 = 2 th2 = pi/2, F(1/2) = 0
+N3-concl     PASS  F(1/2) = 0 and F' < 0 on [1/2, 1/2 + 2^-30] => F < 0 on (1/2, 1/2 + 2^-30] (MVT)
+N4-cos       PASS  GRID (exact Gaussian rationals): Re e^{2ix} = 2y^2 - 1 with e^{ix} = ((1-s^2) + 2is)/(1+s^2), y = cos x
+N4-range     PASS  2x in [0, pi]: sin 2x = 4s(1-s^2)/(1+s^2)^2 = 4s(1-s)(1+s)/(1+s^2)^2 >= 0 on [0, 1] (factorization exact); Sturm: 0 roots of 4s - 4s^3 in (1e-9, 1-1e-9), zeros at s = 0, 1, positive at 1/2
+N4-dbl       PASS  cos(2x) = 2y^2 - 1, 2x in [0, pi], cos injective there: arccos(2y^2 - 1) = 2x = 2 arccos y, all y in [0, 1]
+N4-lem8      PASS  y^2 = m/v in (0, 1) for 0 < m < v <= 1: arccos(2m/v - 1) = 2 arccos sqrt(m/v) = h_l
+N4-hH        PASS  arccos decreasing on [0, 1] (x = 2 atan s up, y down in s); m/v - m = m(1-v)/v >= 0: 0 < h_l <= H
+N4-half      PASS  GRID: cos^2 x = (1 + cos 2x)/2, so cos^2(t - phi) >= m/v iff cos(2t - 2phi) >= 2m/v - 1
+N5-ceil      PASS  DP over last index = ceil(L/2) x_(1)^2 + floor(L/2) x_(2)^2: 560 cases, N = 2..6, L = 1..8
+N5-psi       PASS  DP = (L mod 2) psi_(N-1) + floor(L/2) psi_(N-2): 560 cases
+N5-neg       PASS  negative control: the form ceil(L/2) psi_(N-1) + floor(L/2) psi_(N-2) fails in 123 odd-L >= 3 cases (as PROOF 1.1 notes)
+checks: 19, failed: 0
+RESULT: PASS
+# exit code: 0; runtime: 2 s
+FINAL: PASS

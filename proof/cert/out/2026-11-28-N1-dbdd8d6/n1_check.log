@@ -1,0 +1,20 @@
+# command: python n1_check.py out/2026-11-28-N1-dbdd8d6 . dbdd8d6   (cwd: targets/mallat-zeitouni/cert; old archive = the cert/*.out, *.tsv working copies of the 48794b4 run)
+# date: 2026-11-28T21:39:57Z
+# HEAD: 3f2e1423c3562c90fcc5dc77eba6323e97297db2
+# script sha256 (LF): e6ab259dfe0986f6f2b7a008927159b6973c63029fe3bd605928c6f90e5d6a6d; git blob a95160cd6b0b964936c08c6c919625f29a9c6dc4 (uncommitted)
+# versions: python 3.12.10
+certc.out        script certc.py           sha256 d48fb431827a2e23.. blob-match True  last 'FINAL: PASS'  CR 12  body identical
+certc_cmp.out    script compare_ids.py     sha256 b0c42bf511c477bb.. blob-match True  last 'FINAL: PASS'  CR 2  body identical
+certc_x.out      script certc_x.py         sha256 5ed0fe293983fe3f.. blob-match True  last 'FINAL: PASS'  CR 16  body identical
+certq.out        script certq.py           sha256 aa7b72e2b54c6905.. blob-match True  last 'FINAL: PASS'  CR 45  body identical
+certq_cmp.out    script certq_compare.py   sha256 2d5fb40e9c91b9e3.. blob-match True  last 'FINAL: PASS'  CR 3  body identical
+certq_x.out      script certq_x.py         sha256 583df41c28b5a83a.. blob-match True  last 'FINAL: PASS'  CR 45  body identical
+certs2.out       script certs2.py          sha256 8c0d1ba27a2329bf.. blob-match True  last 'FINAL: PASS'  CR 17  body identical
+certs2_cmp.out   script compare_ids.py     sha256 b0c42bf511c477bb.. blob-match True  last 'FINAL: PASS'  CR 2  body identical
+certs2_x.out     script certs2_x.py        sha256 74d3d25395cd1970.. blob-match True  last 'FINAL: PASS'  CR 17  body identical
+ids.out          script ids.py             sha256 267b8ae401b56f7e.. blob-match True  last 'FINAL: PASS'  CR 75  body identical
+ids_cmp.out      script compare_ids.py     sha256 b0c42bf511c477bb.. blob-match True  last 'FINAL: PASS'  CR 2  body identical
+ids_x.out        script ids_x.py           sha256 835bd1049b505f01.. blob-match True  last 'FINAL: PASS'  CR 84  body identical
+certq.tsv        sha256 (LF) bfe22aea51e6c86717377ebbd0dd095f5c236115b718e8e0e7b0759f9e558936  identical to old (CR removed on both sides): True
+certq_x.tsv      sha256 (LF) 9b28f83b9be38fc3638c6756b9f19d0a762403c114df59f3094725c8c93673b9  identical to old (CR removed on both sides): True
+RESULT: PASS

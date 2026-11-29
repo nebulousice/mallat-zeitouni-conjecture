@@ -1,0 +1,28 @@
+# certificate: certn
+# command: python certn.py   (cwd: targets/mallat-zeitouni/cert)
+# date: 2026-11-28T21:27:47Z
+# commit: 0e477c5bc28bd416af6363c4b8f9c39e1362019b (uncommitted files under cert/: 5)
+# script sha256 (LF): cca8868f346bb0424dc91b70725a8ad372d9c0f4010a31b9dc3548539230fb9e
+# script git blob: 08af95e3fc8bd9de40f1b5a128bc80c4533dd352
+# versions: python 3.12.10 | python-flint 0.7.1 | mpmath 1.3.0 | sympy 1.14.0 | platform Windows-11-10.0.26200-SP0
+# OMP_NUM_THREADS=1
+N2-phi       PASS  (a/sqrt v)^2 + (b/sqrt v)^2 = 1 for v = a^2 + b^2 > 0, so phi exists
+N2-arc       PASS  expand_trig(sqrt(v) cos(t - phi)) - (a cos t + b sin t) = 0 with a = sqrt(v) cos phi, b = sqrt(v) sin phi
+N2-frame     PASS  (t1)_i^2 + (t2)_i^2 = 1 - n_i^2, i = 1,2,3, n = t1 x t2, for the columns of the quaternion rotation (t1, t2 orthonormal checked)
+N2-spec      PASS  a = (t1)_i, b = (t2)_i gives v = a^2 + b^2 = v_i = 1 - n_i^2 in (8.2)
+N3-deriv     PASS  sympy diff(F, m) equals the stated F'(m) on 0 < m < 2/3
+N3-F0        PASS  F(1/2) = 3 pi/6 - 2 pi/4 = 0 (sympy exact)
+N3-arb       PASS  Arb (128 bits): F'([1/2, 1/2 + 2^-30]) in [-3.1961524 +/- 3.91e-8], upper bound -3.196152 < 0
+N3-concl     PASS  mean value theorem: F(m) = F(1/2) + F'(xi)(m - 1/2) < 0 for m in (1/2, 1/2 + 2^-30]
+N4-cos       PASS  cos(2 arccos y) = 2 y^2 - 1 (sympy expand_trig)
+N4-range     PASS  arccos decreasing, arccos 0 = pi/2, arccos 1 = 0 => 2 arccos y in [0, pi]; 2y^2 - 1 in [-1, 1]
+N4-dbl       PASS  hence arccos(2y^2 - 1) = arccos(cos(2 arccos y)) = 2 arccos y for y in [0, 1]
+N4-lem8      PASS  with y = sqrt(m/v) in [0, 1) (0 < m < v): 2y^2 - 1 = 2m/v - 1, so arccos(2m/v - 1) = 2 arccos sqrt(m/v) = h_l
+N4-hH        PASS  m/v - m = m(1-v)/v >= 0 and m/v < 1, so 0 < h_l <= H = 2 arccos sqrt m
+N4-half      PASS  cos^2 x = (1 + cos 2x)/2, so cos^2(t - phi) >= m/v iff cos(2t - 2phi) >= 2m/v - 1
+N5-ceil      PASS  chain min = ceil(L/2) x_(1)^2 + floor(L/2) x_(2)^2: 480 cases, N = 2..6, L = 1..8 (random rationals, ties, zeros)
+N5-psi       PASS  chain min = (L mod 2) psi_(N-1) + floor(L/2) psi_(N-2), psi by subset enumeration: 480 cases
+checks: 16, failed: 0
+RESULT: PASS
+# exit code: 0; runtime: 4 s
+FINAL: PASS

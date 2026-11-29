@@ -1,0 +1,54 @@
+# certificate: certq_x
+# command: python certq_x.py certq_x.tsv 8   (cwd: targets/mallat-zeitouni/cert)
+# date: 2026-11-28T21:18:28Z
+# commit: dbdd8d66552e1807db3fc1ea8d7285af0691792c (uncommitted files under cert/: 0)
+# script sha256: 583df41c28b5a83a99f1ed07613b38aff45bd3a29befa9d846ef7a403c0a0ca4
+# versions: python 3.12.10 | python-flint 0.7.1 | mpmath 1.3.0 | sympy 1.14.0 | platform Windows-11-10.0.26200-SP0
+# OMP_NUM_THREADS=1
+desc   N=2: done, elapsed      2.6 s
+pow2   N=2: done, elapsed      5.6 s
+near1  N=2: done, elapsed      8.4 s
+pow10  N=2: done, elapsed     16.8 s
+rand   N=2: done, elapsed     19.9 s
+desc   N=3: done, elapsed     27.4 s
+pow2   N=3: done, elapsed     32.4 s
+near1  N=3: done, elapsed     39.4 s
+pow10  N=3: done, elapsed     46.0 s
+tie    N=3: done, elapsed     50.0 s
+rand   N=3: done, elapsed     57.0 s
+desc   N=4: done, elapsed     66.9 s
+pow2   N=4: done, elapsed     74.8 s
+near1  N=4: done, elapsed     86.9 s
+pow10  N=4: done, elapsed     99.6 s
+tie    N=4: done, elapsed    110.3 s
+rand   N=4: done, elapsed    123.9 s
+desc   N=5: done, elapsed    142.9 s
+pow2   N=5: done, elapsed    153.5 s
+near1  N=5: done, elapsed    181.3 s
+pow10  N=5: done, elapsed    208.3 s
+tie    N=5: done, elapsed    223.4 s
+rand   N=5: done, elapsed    248.0 s
+desc   N=6: done, elapsed    298.1 s
+pow2   N=6: done, elapsed    316.4 s
+near1  N=6: done, elapsed    362.8 s
+pow10  N=6: done, elapsed    403.0 s
+tie    N=6: done, elapsed    422.4 s
+rand   N=6: done, elapsed    462.0 s
+desc   N=7: done, elapsed    519.0 s
+pow2   N=7: done, elapsed    546.2 s
+near1  N=7: done, elapsed    605.7 s
+pow10  N=7: done, elapsed    668.7 s
+tie    N=7: done, elapsed    697.6 s
+rand   N=7: done, elapsed    763.2 s
+desc   N=8: done, elapsed    845.2 s
+pow2   N=8: done, elapsed    880.7 s
+near1  N=8: done, elapsed    979.4 s
+pow10  N=8: done, elapsed   1083.2 s
+tie    N=8: done, elapsed   1126.5 s
+rand   N=8: done, elapsed   1232.2 s
+rows: 2771; nonzero-prefactor rows: 2619, of which positive: 2619
+largest relative error estimate: 3.15e-25
+N = 2: max relative difference B2 vs closed form of Remark 7.1: 1.73e-32
+RESULT: PASS
+# exit code: 0; runtime: 1233 s
+FINAL: PASS

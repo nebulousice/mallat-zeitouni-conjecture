@@ -1,0 +1,45 @@
+desc   N=2: done, elapsed      2.3 s
+pow2   N=2: done, elapsed      5.4 s
+near1  N=2: done, elapsed      8.5 s
+pow10  N=2: done, elapsed     11.9 s
+rand   N=2: done, elapsed     14.9 s
+desc   N=3: done, elapsed     20.8 s
+pow2   N=3: done, elapsed     24.6 s
+near1  N=3: done, elapsed     29.7 s
+pow10  N=3: done, elapsed     35.2 s
+tie    N=3: done, elapsed     38.9 s
+rand   N=3: done, elapsed     44.6 s
+desc   N=4: done, elapsed     53.0 s
+pow2   N=4: done, elapsed     58.8 s
+near1  N=4: done, elapsed     68.3 s
+pow10  N=4: done, elapsed     80.6 s
+tie    N=4: done, elapsed     88.7 s
+rand   N=4: done, elapsed     99.5 s
+desc   N=5: done, elapsed    115.9 s
+pow2   N=5: done, elapsed    125.6 s
+near1  N=5: done, elapsed    146.7 s
+pow10  N=5: done, elapsed    169.7 s
+tie    N=5: done, elapsed    183.4 s
+rand   N=5: done, elapsed    206.7 s
+desc   N=6: done, elapsed    239.0 s
+pow2   N=6: done, elapsed    255.3 s
+near1  N=6: done, elapsed    290.7 s
+pow10  N=6: done, elapsed    329.0 s
+tie    N=6: done, elapsed    348.4 s
+rand   N=6: done, elapsed    388.3 s
+desc   N=7: done, elapsed    447.6 s
+pow2   N=7: done, elapsed    475.4 s
+near1  N=7: done, elapsed    543.6 s
+pow10  N=7: done, elapsed    616.4 s
+tie    N=7: done, elapsed    646.1 s
+rand   N=7: done, elapsed    714.5 s
+desc   N=8: done, elapsed    784.7 s
+pow2   N=8: done, elapsed    816.5 s
+near1  N=8: done, elapsed    914.4 s
+pow10  N=8: done, elapsed   1036.4 s
+tie    N=8: done, elapsed   1082.0 s
+rand   N=8: done, elapsed   1203.8 s
+rows: 2771; nonzero-prefactor rows: 2619, of which positive: 2619
+largest relative error estimate: 3.15e-25
+N = 2: max relative difference B2 vs closed form of Remark 7.1: 1.73e-32
+RESULT: PASS

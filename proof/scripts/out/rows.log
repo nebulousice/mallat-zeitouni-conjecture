@@ -1,0 +1,46 @@
+versions: python 3.12.10 | numpy 2.5.5 | mpmath 1.3.0 | python-flint 0.7.1
+
+[1] van Handel's example (source: 0.17 ~ E min X_i^2 < E min Xtilde_i^2 ~ 0.19)
+    E min X_i^2      exact 1 - 3 sqrt(3)/(2 pi) = 0.173006656867311925733010252531
+                     sphere quadrature          = 0.173006656867312
+                     Monte Carlo                = 0.17294 +- 0.00014
+    check vH exact vs quadrature: |diff| = 8.327e-17  (tol 1e-12)  OK
+    check vH exact vs Monte Carlo: |diff| = 6.831e-05  (tol 7e-04)  OK
+    E min Xtilde_i^2 closed form (50 digits)    = 0.1927984737408400697960478361557665383813  cone mass 1.0
+                     1-D integral (30 digits)   = 0.192798473740840069796047836156
+                     sphere quadrature          = 0.19279847374084058
+    check independent closed vs 1-D integral: |diff| = 0.000e+00  (tol 1e-15)  OK
+    check independent closed vs quadrature: |diff| = 4.996e-16  (tol 1e-12)  OK
+    matches the source's two-decimal values 0.17 and 0.19: YES
+
+[2] N = 3, M = 2, sigma = (3, 2, 1) (variances)
+  T = I
+    closed form, mpmath 50 digits = 0.325146432338391235523808019943106248456492922  (cone mass - 1 = 0.0)
+    closed form, Arb ball         = [0.3251464323383912355238080199431062484565 +/- 7.08e-42]
+    sphere quadrature n=48 / n=80 = 0.3251464323383921 / 0.32514643233839124
+    Monte Carlo (4e6)             = 0.32537 +- 0.00027
+    check closed(mp) inside Arb ball: |diff| = 0.000e+00  (tol 1e-30)  OK
+    check closed vs quadrature: |diff| = 0.000e+00  (tol 1e-11)  OK
+    check closed vs Monte Carlo: |diff| = 2.215e-04  (tol 1e-03)  OK
+    1-D integral (30 digits)      = 0.325146432338391235523808019943
+    check T = I closed vs 1-D integral: |diff| = 0.000e+00  (tol 1e-15)  OK
+  T = Cayley(1/3, -1/2, 2/5) =[['719/1369', '-240/1369', '1140/1369'], ['960/1369', '881/1369', '-420/1369'], ['-660/1369', '1020/1369', '631/1369']]
+    closed form, mpmath 50 digits = 0.417248693851174912375925803176276434456182244  (cone mass - 1 = 0.0)
+    closed form, Arb ball         = [0.4172486938511749123759258031762764344562 +/- 1.78e-41]
+    sphere quadrature n=48 / n=80 = 0.41724869385117574 / 0.4172486938511746
+    Monte Carlo (4e6)             = 0.41743 +- 0.00037
+    check closed(mp) inside Arb ball: |diff| = 0.000e+00  (tol 1e-30)  OK
+    check closed vs quadrature: |diff| = 3.331e-16  (tol 1e-11)  OK
+    check closed vs Monte Carlo: |diff| = 1.819e-04  (tol 2e-03)  OK
+    E(3,2,T) - E(3,2,I)           = 0.0921022615127836768521177832332  Arb: [0.09210226151278367685211778 +/- 3.24e-27]
+  T = Cayley('-257/200', '12/25', '-503/1000') (seed 20261127)
+    closed form, mpmath 50 digits = 0.426323784062836794213045464099225768882641488  (cone mass - 1 = 0.0)
+    closed form, Arb ball         = [0.4263237840628367942130454640992257688826 +/- 4.15e-41]
+    sphere quadrature n=48 / n=80 = 0.4263237840628378 / 0.4263237840628368
+    Monte Carlo (4e6)             = 0.42618 +- 0.00037
+    check closed(mp) inside Arb ball: |diff| = 0.000e+00  (tol 1e-30)  OK
+    check closed vs quadrature: |diff| = 0.000e+00  (tol 1e-11)  OK
+    check closed vs Monte Carlo: |diff| = 1.400e-04  (tol 2e-03)  OK
+    E(3,2,T) - E(3,2,I)           = 0.101177351724445558689237444156  Arb: [0.1011773517244455586892374 +/- 4.42e-26]
+
+RESULT: ALL CHECKS AGREE

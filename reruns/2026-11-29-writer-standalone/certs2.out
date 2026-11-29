@@ -1,0 +1,17 @@
+S2-dpp     PASS  delta'' formula (concavity in step (1))
+S2-act     PASS  1 - v/2 > m  <=>  v < 2 - 2m
+S2-cos2a   PASS  cos 2alpha = (4m-2+v)/(2-v)
+S2-cosb2   PASS  cos^2 beta = 4(1-v)/(2-v)^2  (beta in [0, pi/2], so cos beta = 2 sqrt(1-v)/(2-v))
+S2-cosb    PASS  with v = 1 - w^2, w > 0
+S2-p       PASS  p = cos 2rho_0 = 2m - 1
+S2-q       PASS  q = sin 2rho_0 = 2 sqrt(m(1-m))
+S2-red1    PASS  (2-v) cos(2rho_0 - beta) = 2p sqrt(1-v) + qv
+S2-red2    PASS  (4m-2+v) - [2p sqrt(1-v) + qv] = 2p(1 - sqrt(1-v)) + v(1-q)
+S2-q1      PASS  1 - q^2 = (2m-1)^2 >= 0, so q <= 1
+S2-sbinc   PASS  d/dv [v/(2-v)] = 2/(2-v)^2 > 0
+S2-sbend   PASS  sin beta at v = 2-2m equals (1-m)/m
+S2-cubic   PASS  4m^3 + m - 1 = (2m-1)(2m^2+m+1)
+S2-sq      PASS  [4m(1-m) - ((1-m)/m)^2] m^2 = (1-m)(4m^3+m-1)
+S2-disc    PASS  discriminant of 2m^2+m+1 is -7 < 0 (leading coefficient 2 > 0), so 2m^2+m+1 > 0
+checks: 15, failed: 0
+RESULT: PASS

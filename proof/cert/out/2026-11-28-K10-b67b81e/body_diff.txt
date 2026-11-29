@@ -1,0 +1,29 @@
+# K10/K11 rerun: body diff (lines starting with '#' = header/timing removed; CR stripped) against the previous archive
+# previous archive: targets/mallat-zeitouni/cert/out/2026-11-28-N1-dbdd8d6/
+# also compared with the top-level targets/mallat-zeitouni/cert/*.out (HEAD)
+=== certc.out vs out/2026-11-28-N1-dbdd8d6/certc.out
+(bodies identical)
+=== certc.out vs cert/certc.out (top level)
+(bodies identical)
+=== certc_x.out vs out/2026-11-28-N1-dbdd8d6/certc_x.out
+10c10
+< C4-fact    PASS  4a^3 - 3a - (2m-1) = (2m-1)(3a-1) on a^2 = 3m/2 (exact, 200 points, degree 3)
+---
+> C4-fact    PASS  4a^3 - 3a - (2m-1) = (2m-1)(3a-1) on a^2 = 3m/2 (exact, 200 points, 200 distinct a; degree 3 needs >= 4)
+12c12
+< C4-sturm   PASS  Sturm: 0 roots of (2m-1)(27m/2-1) in (1/2, 2/3]; value at 2/3 = 10/3 > 0
+---
+> C4-sturm   PASS  Sturm: 0 roots of (2m-1)(27m/2-1) = 27m^2 - (31/2)m + 1 in (1/2, 2/3] (coeffs == expansion: True); p(1/2) = 0 excluded (simple root, p'(1/2) = 23/2); calibration (2/27,2/3]: 1, (0,2/3]: 2; value at 2/3 = 8/3 > 0
+=== certc_x.out vs cert/certc_x.out (top level)
+10c10
+< C4-fact    PASS  4a^3 - 3a - (2m-1) = (2m-1)(3a-1) on a^2 = 3m/2 (exact, 200 points, degree 3)
+---
+> C4-fact    PASS  4a^3 - 3a - (2m-1) = (2m-1)(3a-1) on a^2 = 3m/2 (exact, 200 points, 200 distinct a; degree 3 needs >= 4)
+12c12
+< C4-sturm   PASS  Sturm: 0 roots of (2m-1)(27m/2-1) in (1/2, 2/3]; value at 2/3 = 10/3 > 0
+---
+> C4-sturm   PASS  Sturm: 0 roots of (2m-1)(27m/2-1) = 27m^2 - (31/2)m + 1 in (1/2, 2/3] (coeffs == expansion: True); p(1/2) = 0 excluded (simple root, p'(1/2) = 23/2); calibration (2/27,2/3]: 1, (0,2/3]: 2; value at 2/3 = 8/3 > 0
+=== certc_cmp.out vs out/2026-11-28-N1-dbdd8d6/certc_cmp.out
+(bodies identical)
+=== certc_cmp.out vs cert/certc_cmp.out (top level)
+(bodies identical)

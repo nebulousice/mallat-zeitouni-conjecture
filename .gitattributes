@@ -1,0 +1,7 @@
+# Keep the supplementary proof document, every script and every archived output byte-exact
+# (no line-ending conversion), so that the recorded SHA-256 values hold on every platform.
+# Some archived outputs (cert/out/2026-11-28-K10-b67b81e/) have CRLF line ends by design.
+proof/** -text
+*.pdf binary
+reruns/** -text
+paper.tex -text

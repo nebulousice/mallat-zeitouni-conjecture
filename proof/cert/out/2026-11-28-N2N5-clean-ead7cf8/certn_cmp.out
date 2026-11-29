@@ -1,0 +1,12 @@
+# certificate: certn_cmp
+# command: python compare_ids.py out/2026-11-28-N2N5-clean-ead7cf8/certn.out out/2026-11-28-N2N5-clean-ead7cf8/certn_x.out   (cwd: targets/mallat-zeitouni/cert)
+# date: 2026-11-28T21:41:53Z
+# commit: ead7cf8e1b5f242bb35a54dd233b4c91d383aef1 (uncommitted files under cert/: 0)
+# script sha256 (LF): b0c42bf511c477bb0b947cdb2525903d683515ae3fb07f1a5fc7405788c4a1d9
+# script git blob: 90203d50da162b35327a5bd5559a7d529ad75dbd
+# versions: python 3.12.10 | python-flint 0.7.1 | mpmath 1.3.0 | sympy 1.14.0 | platform Windows-11-10.0.26200-SP0
+# OMP_NUM_THREADS=1
+primary ids: 16; cross-check ids: 19; extra cross-check ids: ['N3-cons', 'N3-exact', 'N5-neg']
+RESULT: PASS
+# exit code: 0; runtime: 2 s
+FINAL: PASS

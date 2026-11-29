@@ -1,0 +1,3 @@
+date 2026-11-28T21:18:28Z
+commit dbdd8d66552e1807db3fc1ea8d7285af0691792c
+python 3.12.10 | python-flint 0.7.1 | mpmath 1.3.0 | sympy 1.14.0 | platform Windows-11-10.0.26200-SP0

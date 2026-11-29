@@ -1,0 +1,1216 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsthm,mathtools,array,booktabs,longtable}
+\usepackage[shortlabels]{enumitem}
+\usepackage{url}
+\usepackage[letterpaper,hmargin=1.1in,top=1.1in,bottom=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  hypertexnames=false,
+  pdftitle={The Mallat-Zeitouni conjecture in dimension three, with partial results in all dimensions},
+  pdfauthor={Sukhraj Sachdeva}
+}
+
+% Results carry the names they have in the supplementary proof document.
+\newtheorem{innerthm}{Theorem}
+\newenvironment{namedthm}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innercor}{Corollary}
+\newenvironment{namedcor}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+\newtheorem{innerprop}{Proposition}
+\newenvironment{namedprop}[1]{\renewcommand\theinnerprop{#1}\innerprop}{\endinnerprop}
+\newtheorem{innerlem}{Lemma}
+\newenvironment{namedlem}[1]{\renewcommand\theinnerlem{#1}\innerlem}{\endinnerlem}
+\newtheorem{innerfact}{Fact}
+\newenvironment{namedfact}[1]{\renewcommand\theinnerfact{#1}\innerfact}{\endinnerfact}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem*{conjecture*}{Conjecture}
+\theoremstyle{remark}
+\newtheorem{innerrem}{Remark}
+\newenvironment{namedrem}[1]{\renewcommand\theinnerrem{#1}\innerrem}{\endinnerrem}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\erfc}{erfc}
+\DeclareMathOperator{\erf}{erf}
+\DeclareMathOperator{\Law}{Law}
+\DeclareMathOperator{\spn}{span}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\st}[1]{\textup{[\emph{#1}]}}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\row}[1]{\texttt{#1}}
+
+\setlength{\emergencystretch}{3em}
+\makeatletter\g@addto@macro{\UrlBreaks}{\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9\do a\do b\do c\do d\do e\do f}\makeatother
+\raggedbottom
+
+\title[The Mallat--Zeitouni conjecture in dimension three]{The Mallat--Zeitouni conjecture in dimension three, with partial results in all dimensions}
+\author{Sukhraj Sachdeva}
+\date{2026-11-29}
+\subjclass[2020]{Primary 60E15; Secondary 41A46, 62H25, 60G15}
+\keywords{Karhunen--Lo\`eve basis, Gaussian vector, nonlinear approximation, best \(M\)-term approximation, majorization, Schur-concavity, orthogonal group, second variation}
+
+\begin{document}
+
+\begin{abstract}
+Let \(Y\) be a centred Gaussian vector in \(\R^N\) with independent coordinates, and let \(\psi_M(x)\) be the sum of the \(N-M\) smallest of the numbers \(x_1^2,\dots,x_N^2\). The Mallat--Zeitouni conjecture (S.~Mallat and O.~Zeitouni, arXiv:1109.0489, Conjecture~1) says that the Karhunen--Lo\`eve basis minimizes the expected error of nonlinear \(M\)-term approximation over all orthonormal bases; in the form used here, \(\EE\,\psi_M(TY)\ge\EE\,\psi_M(Y)\) for every orthogonal matrix \(T\).
+
+Our main result, Theorem~D, proves the Mallat--Zeitouni conjecture (Conjecture~1 of arXiv:1109.0489) in dimension \(N=3\): for every choice of the three variances, every \(T\in O(3)\) and \(M\in\{0,1,2\}\). More generally, \(\EE f(TY)\ge\EE f(Y)\) for every nonnegative Borel function \(f\) on \(\R^3\) that is Schur-concave in the squared coordinates. The case \(M=1\) was known (it is Lemma~1 of the source) and the case \(M=0\) is immediate, so the substantive case is \(M=2\). The proof combines a theorem of Pinelis on Gaussian smoothing, a reduction to weighted great circles of the sphere, and an elementary inequality for arcs of a circle. For every \(N\) and every spectrum with positive variances we also prove: an explicit second-order expansion of the error at the Karhunen--Lo\`eve basis, whose coefficients are positive exactly for pairs of distinct variances, so that this basis is a strict local minimizer up to the obvious symmetries. For every \(N\) we also prove optimality of the Karhunen--Lo\`eve basis among block-orthogonal changes of basis when, in every block, all variances are equal except possibly one, which is larger than the others, with monotonicity of the error along plane rotations (both short corollaries of Pinelis's theorem).
+
+The printed statement can be read in several ways. At \(N=3\) our results decide every reading that we list, except three readings of the phrase ``a permutation and reflection matrix'', which we leave open; readings we do not list are not decided. Under one listed reading the printed chain of equalities is undefined, or false as written, for every \(N\ge2\) and every \(M\) with \(0\le M\le N-1\).
+
+Disclosure: Human researcher assisted by AI systems during search, proof drafting, and verification. Internally audited and computationally verified, externally unrefereed.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Expert verification required.} Verified so far with:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{internal review by AI referees}: eight rounds on 2026-11-28 and 2026-11-29 by Anthropic Claude models, each referee blind to the others; rounds 1--7 by a line-by-line referee (Opus), an adversarial referee (Fable) and, from round~2, a third referee (Sonnet); round~8 by all three referees on Sonnet. Every review of every round reported at least one issue (round~8: three verdicts ``revise'', with 2 major and 10 minor items; no false step or gap was reported in round~8). No version received two reviews with zero issues. The fixes after round~8 were checked item by item against the referees' items by an AI system that was not one of the referees, and the review was closed on 2026-11-29 without a further round (Section~\ref{sec:status});
+\item \emph{certificates}: 10 computational steps inside the proofs are \emph{certified} (two independent implementations, exact or interval arithmetic, archived); 42 further steps and a table of the second-variation coefficients are \emph{numerical}; 54 cited steps are not certified. No proof depends on a certificate (Section~\ref{sec:compver});
+\item \emph{no formalization}: nothing in this paper is formalized in Lean or any other proof assistant (Section~\ref{sec:formal}).
+\end{itemize}
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The conjecture}\label{subsec:conj}
+Let \(Y=(Y_1,\dots,Y_N)\) be a Gaussian vector with independent centred coordinates. Write \(\sigma_l=\EE Y_l^2\ge0\) for the \emph{variances} (not the standard deviations), \(\sigma=(\sigma_1,\dots,\sigma_N)\) for the \emph{spectrum}, and \(\Sigma=\diag(\sigma_1,\dots,\sigma_N)\) for the covariance matrix. Since \(\Sigma\) is diagonal, the standard basis of \(\R^N\) is a Karhunen--Lo\`eve basis of \(Y\), that is, a basis of eigenvectors of its covariance. Expressing \(Y\) in another orthonormal basis replaces it by \(X=TY\), where \(T\) lies in the orthogonal group \(O(N)\).
+
+Fix an integer \(M\) with \(0\le M<N\). The best approximation of a vector \(x\) by a vector with at most \(M\) nonzero coordinates keeps the \(M\) coordinates of largest absolute value. Its squared error is
+\begin{equation}\label{eq:psi}
+\psi_M(x)=\min_{S\subseteq\{1,\dots,N\},\ \abs{S}=N-M}\ \sum_{l\in S}x_l^2,
+\end{equation}
+the sum of the \(N-M\) smallest of the numbers \(x_1^2,\dots,x_N^2\). The expected error in the basis given by \(T\) is
+\[
+\cE(T)=\cE(N,M,T)=\EE\,\psi_M(TY).
+\]
+Mallat and Zeitouni \cite{mz11} conjectured that the Karhunen--Lo\`eve basis is optimal. We work with the following form of their Conjecture~1.
+
+\begin{conjecture*}[The Mallat--Zeitouni conjecture, working form]
+For every \(N\ge1\), every spectrum \(\sigma\in[0,\infty)^N\), every integer \(0\le M<N\) and every \(T\in O(N)\),
+\[
+\cE(N,M,T)\ \ge\ \cE(N,M,I).
+\]
+\end{conjecture*}
+
+The printed statement is a chain of equalities between minima, with an index condition and a set of matrices that admit several readings. Section~\ref{sec:readings} quotes it and decides it reading by reading. The working form is the printed statement under the reading in which the summation indices are pairwise distinct (Proposition~\ref{prop:readings}).
+
+Known cases. For \(M=0\) the error is \(\EE\norm{TY}^2=\tr\Sigma\) for every \(T\), so the conjecture holds with equality. For \(M=1\) and every \(N\) it is Lemma~1 of the source \cite{mz11}. The source orders the variances decreasingly; nothing below uses the ordering. Litvak and Tikhomirov \cite{lt18} and Gao, Ji and Liu \cite{gjl26} proved approximate forms of the conjecture; we use neither.
+
+\subsection{Main results}\label{subsec:main}
+We need two notions, defined fully in Section~\ref{sec:major}. For \(a,b\in\R^k\), \(a\) is \emph{majorized} by \(b\), written \(a\prec b\), if the two vectors have the same sum and, for every \(j\), the sum of the \(j\) largest entries of \(a\) is at most that of \(b\); informally, \(a\) is spread more evenly than \(b\). For \(x\in\R^k\) write \(x^2=(x_1^2,\dots,x_k^2)\). A Borel function \(f:\R^k\to[0,\infty]\) is \emph{Schur\(^2\)-concave} if \(f(y)\ge f(x)\) whenever \(y^2\prec x^2\). The function \(\psi_M\) is an example (Lemma~\ref{lem:3}).
+
+The main result, Theorem~\ref{thm:D}, proves the Mallat--Zeitouni conjecture (Conjecture~1 of \cite{mz11}) in dimension three, for every spectrum.
+
+\begin{namedthm}{D}[The Mallat--Zeitouni conjecture for \(N=3\); proved]\label{thm:D}
+Let \(N=3\), let \(\sigma\in[0,\infty)^3\) be arbitrary and let \(M\in\{0,1,2\}\). Then for every \(T\in O(3)\),
+\[
+\cE(3,M,T)\ \ge\ \cE(3,M,I).
+\]
+More generally, \(\EE f(TY)\ge\EE f(Y)\) for every Borel Schur\(^2\)-concave function \(f:\R^3\to[0,\infty]\).
+\end{namedthm}
+
+The case \(M=1\) is contained in Lemma~1 of the source, and \(M=0\) is the trivial case above, so the content of Theorem~\ref{thm:D} for the error \(\cE\) is \(M=2\) (and, under another reading of the index condition, also \(M\le0\); Proposition~\ref{prop:readings}). The proof is in Section~\ref{sec:N3}. When two of the three variances coincide there is a shorter proof, which avoids the hardest step (Proposition~\ref{prop:CAP}).
+
+\begin{namedthm}{A}[\(N=3\), repeated variance; proved]\label{thm:A}
+Let \(N=3\), and let two of the variances be equal to \(a\) and the third be \(b\), with \(a\ge b\ge0\). Then \(\cE(3,M,T)\ge\cE(3,M,I)\) for \(M\in\{0,1,2\}\) and every \(T\in O(3)\). More generally \(\EE f(TY)\ge\EE f(Y)\) for every Borel Schur\(^2\)-concave \(f:\R^3\to[0,\infty]\).
+\end{namedthm}
+
+\begin{namedcor}{A1}[proved]\label{cor:A1}
+For \(N=3\), if two of the three variances coincide, then \(\cE(3,M,T)\ge\cE(3,M,I)\) for all \(T\in O(3)\) and all \(M\in\{0,1,2\}\).
+\end{namedcor}
+
+For general \(N\) we prove that the Karhunen--Lo\`eve basis is a strict local minimizer, up to the symmetries of the problem. For an antisymmetric matrix \(A\) write \(a_{ij}=A_{ij}\) and \(\norm{A}^2=\sum_{i,j}a_{ij}^2\); the matrices \(e^A\) fill a neighbourhood of \(I\) in the rotation group.
+
+\begin{namedthm}{B}[second variation and local optimality; proved; full statement in Section~\ref{sec:B}]\label{thm:B}
+Let \(N\ge2\), \(1\le M\le N-1\), and let all variances be positive.
+\begin{enumerate}[(a)]
+\item There are explicit numbers \(Q_{ij}\), given by \eqref{eq:B1}--\eqref{eq:B2}, and a constant \(C\), such that \(\abs{\cE(e^A)-\cE(I)-\sum_{i<j}Q_{ij}a_{ij}^2}\le C\norm{A}^3\) for every antisymmetric \(A\) with \(\norm{A}\le1\).
+\item \(Q_{ij}=0\) if \(\sigma_i=\sigma_j\), and \(Q_{ij}>0\) if \(\sigma_i\ne\sigma_j\).
+\item Let \(G\) be the group of orthogonal matrices that commute with \(\Sigma\). Then \(\cE\) is constant on \(G\), and \(\cE(T)>\cE(I)\) for every \(T\notin G\) in some neighbourhood of \(I\).
+\end{enumerate}
+\end{namedthm}
+
+Two further results hold for every \(N\). A spectrum is \emph{one-spike} if all its variances are equal except possibly one, which is larger than the others. A matrix is \emph{block-orthogonal} for a partition \(\{1,\dots,N\}=J_1\sqcup\dots\sqcup J_r\) if it maps each coordinate subspace \(\R^{J_k}\) to itself. Let \(\cP\) denote the group of signed permutation matrices.
+
+\begin{namedthm}{C}[block one-spike spectra; proved]\label{thm:C}
+Let \(\{1,\dots,N\}=J_1\sqcup\dots\sqcup J_r\). Suppose that in each block \(J_k\) all variances are equal to some \(b_k\ge0\), except possibly one index \(l_k\in J_k\) with \(\sigma_{l_k}=a_k\ge b_k\). Let \(T=P\,(T_1\oplus\dots\oplus T_r)\) with \(P\in\cP\) and \(T_k\) an orthogonal map of \(\R^{J_k}\). Then \(\cE(N,M,T)\ge\cE(N,M,I)\) for every \(0\le M<N\). In particular, for \(\sigma=(a,b,\dots,b)\) with \(a\ge b\ge0\), \(\cE(T)\ge\cE(I)\) for every \(T\in O(N)\). More generally, under these hypotheses \(\EE f(TY)\ge\EE f(Y)\) for every Borel Schur\(^2\)-concave \(f:\R^N\to[0,\infty]\).
+\end{namedthm}
+
+For \(i\ne j\) let \(R_{ij}(\theta)\) be the rotation by the angle \(\theta\) in the plane of the \(i\)-th and \(j\)-th coordinates (defined precisely in Section~\ref{sec:setting}).
+
+\begin{namedcor}{C1}[plane rotations; proved]\label{cor:C1}
+Let \(\sigma\in[0,\infty)^N\), \(0\le M<N\) and \(i\ne j\). The function \(\theta\mapsto\cE(R_{ij}(\theta))\) is even, \(\pi/2\)-periodic and nondecreasing on \([0,\pi/4]\).
+\end{namedcor}
+
+Theorem~\ref{thm:C} and Corollary~\ref{cor:C1} are short corollaries of a theorem of Pinelis \cite{pinelis14} (Section~\ref{subsec:credit}). For \(M=1\) the inequality \(\cE(T)\ge\cE(I)\) in Theorems~\ref{thm:A}, \ref{thm:C} and~\ref{thm:D} is contained in Lemma~1 of the source; so is the case \(\theta_1=0\) of the monotonicity in Corollary~\ref{cor:C1}. The comparison of two angles \(0<\theta_1<\theta_2\le\pi/4\) in Corollary~\ref{cor:C1} at \(M=1\) is not given by the source's Lemma~1, which compares \(\cE(T)\) with \(\cE(I)\) only; it is a corollary of Pinelis's theorem.
+
+\emph{Scope over the readings of the printed statement.} Section~\ref{sec:readings} lists readings of the printed statement, labelled R1--R7, and proves Proposition~\ref{prop:readings}. With it, Theorem~\ref{thm:D} decides at \(N=3\) every reading listed there, except the readings R2-\(\pm'\), R2-inv and R2-union of the phrase ``a permutation and reflection matrix'', which are \emph{open}; any other reading of the printed phrase that is not listed there (another sense of ``reflection'', another connective or another quantifier) is not decided either. Under the reading R2-both with no matrix of the family in the printed set of matrices (denoted \(\cP\) in Section~\ref{sec:readings}, which lists when this occurs, for each of the three senses of ``reflection'' of R2-both), the middle member of the printed chain is a minimum over the empty set, so the printed chain is undefined, or false as written under the convention \(\min\emptyset=+\infty\), for every \(N\ge2\) and every \(M\) with \(0\le M\le N-1\) (every integer \(M\le N-1\) under the chain reading R1-chain), and for \(N=1\), \(M=0\) (under two readings: R2-both with no matrix of the family in the printed set, and R2-prod, which at \(N=1\) gives the printed set \(\{-1\}\), so that no matrix of the family \(\{I\}\) lies in it). Where every member is a minimum over the empty set (\(M<0\) under R1-subset; \(N=1\) with \(M<0\)), all three members are \(+\infty\) under that convention and the equalities hold as written.
+
+\subsection{Status of each statement}\label{subsec:status}
+Every statement carries one status word. \emph{Proved} means a complete argument written out by hand that passed the internal review described in Section~\ref{sec:status}: eight rounds, closed after round~8, although no version received two reviews with zero issues. \emph{Certified} means a computation inside a proof that two independent implementations establish, with archived output. \emph{Numerical} means finite or floating-point evidence. \emph{Open} means that nothing above applies. Results of the literature are marked \emph{cited}; every cited result that a proof relies on also has a complete proof here.
+
+\begin{center}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\caption{Status of each statement.}\label{tab:status}\\
+\toprule
+Statement & Status & Where \\
+\midrule
+\endfirsthead
+\toprule
+Statement & Status & Where \\
+\midrule
+\endhead
+Theorem~\ref{thm:D} (\(N=3\), every spectrum; general Schur\(^2\)-concave \(f\)) & proved & Section~\ref{sec:N3}, through Lemmas~\ref{lem:5}, \ref{lem:6} and Proposition~\ref{prop:CAP} \\
+Theorem~\ref{thm:A}, Corollary~\ref{cor:A1} (\(N=3\), repeated variance) & proved & Section~\ref{subsec:uniform}; a special case of Theorem~\ref{thm:D} with a shorter, independent proof \\
+Theorem~\ref{thm:B}, Propositions~\ref{prop:B2} and~\ref{prop:B3} (second variation, all \(N\)) & proved & Section~\ref{sec:B} \\
+Theorem~\ref{thm:C}, Remark~\ref{rem:52} (block one-spike spectra, all \(N\)) & proved & Section~\ref{sec:C}; short corollary of \cite[Thm.~2.3(I)]{pinelis14} \\
+Corollary~\ref{cor:C1} (plane rotations, all \(N\)) & proved & Section~\ref{sec:C1}; short corollary of \cite[Thm.~2.3(I)]{pinelis14} \\
+Proposition~\ref{prop:readings} (readings of the printed statement) & proved & Section~\ref{sec:readings} \\
+All lemmas, facts, the other propositions and the remarks & proved & Sections~\ref{sec:setting}--\ref{sec:readings} \\
+The readings R2-\(\pm'\), R2-inv, R2-union, and every reading not listed in Section~\ref{sec:readings} & open & Section~\ref{sec:readings} \\
+The conjecture for \(N\ge4\), \(M\ge2\), beyond Theorems~\ref{thm:B}, \ref{thm:C} and Corollary~\ref{cor:C1} & open & Section~\ref{sec:open} \\
+10 computational steps (class C) & certified & Section~\ref{subsec:classC} \\
+42 computational steps (class P) and the table of \(Q_{ij}\) & numerical & Sections~\ref{subsec:classP}, \ref{subsec:certq} \\
+54 cited computational steps (class S) & not certified & Section~\ref{subsec:classS}; each step rests on its hand proof \\
+Floating-point checks of small cases & numerical & Section~\ref{subsec:numerics} \\
+Lean formalization & none & Section~\ref{sec:formal} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\subsection{How the proof of Theorem D goes}\label{subsec:outline}
+Order the variances as \(\sigma_1\ge\sigma_2\ge\sigma_3=b\). If \(\sigma_2=\sigma_3\), the spectrum is one-spike and Theorem~\ref{thm:C} applies. Otherwise write \(Y\) as an isotropic Gaussian \(\sqrt b\,Z\) plus an independent Gaussian vector \(\eta\) in the plane of the first two coordinates. Pinelis's theorem (Lemma~\ref{lem:2}) says that smoothing a Schur\(^2\)-concave function with \(\sqrt b\,Z\) keeps it Schur\(^2\)-concave. Writing \(\eta\) in polar coordinates turns \(\EE f(TY)\) into an average, over radii, of integrals over the great circle spanned by \(Te_1,Te_2\), with an explicit weight on the circle (Lemma~\ref{lem:5}). The integrand is monotone for majorization, and the family of its level sets on the reference circle is totally ordered; so it suffices to compare the weighted measures of the six caps around \(\pm e_1,\pm e_2,\pm e_3\) (Lemma~\ref{lem:6}). That comparison is the \emph{circle-arc inequality} (Proposition~\ref{prop:CAP}). Doubling the angle turns each cap into an arc of a circle (Lemma~\ref{lem:8}); a triangle inequality on the sphere shows that the gaps between the arcs are at least as long as for the reference circle (Lemma~\ref{lem:10}); and four elementary inequalities for windows of the weight finish the proof (Lemmas~\ref{lem:9} and~\ref{lem:11}). For a repeated variance the weight is uniform, and the cap inequality follows from Jensen's inequality (Lemma~\ref{lem:7}).
+
+\subsection{What is proved by hand, what is checked by computer, what is formalized}\label{subsec:what}
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Proved by hand.} Every theorem, proposition, lemma, fact and remark of Sections~\ref{sec:setting}--\ref{sec:readings}. No proof uses a computer calculation. Every identity and inequality in the proofs is derived in the text.
+\item \emph{Checked by computer.} Many computations inside the proofs (trigonometric and algebraic identities, derivative formulas, polynomial inequalities, one combinatorial identity) also have archived certificate rows, and a table of the coefficients \(Q_{ij}\) was computed with interval arithmetic. Section~\ref{sec:compver} sorts them into three classes. Only the ten rows of class C are certified. The certificates upgrade no lemma or theorem; each rests on its hand proof. Floating-point checks of the smallest cases are recorded as numerical notes.
+\item \emph{Formalized.} Nothing (Section~\ref{sec:formal}).
+\end{itemize}
+The full proof, with every reading worked out and every certificate row cross-referenced, is also in the \emph{supplementary proof document}, the file \file{proof/PROOF.md} of the folder that accompanies this paper (\url{https://github.com/nebulousice/mallat-zeitouni-conjecture}). It is the reviewed working file; in the public copy of that folder it has been edited for wording only (no mathematical change), and the reviewed version is archived privately. Two of its sentences are corrected here. In its Section~1 (before Section~1.1), ``except two readings labelled open there'' should read ``except the three readings labelled open there (R2-\(\pm'\), R2-inv and R2-union)'', as its Section~1.1 and Section~\ref{sec:readings} here say. In its Section~4, the sentence ``Every use below has \(f\) continuous with values in \([0,\infty)\) and scale \(s>0\)'' is too narrow, because Lemma~\ref{lem:2} is also used for Borel \(f\) with values in \([0,\infty]\); the corrected sentence is in Section~\ref{sec:smooth} here, and these uses are still inside the hypotheses of the cited theorem. Neither correction changes a statement or a proof. This paper gives the same arguments; Section~\ref{sec:status} says where each result appears there.
+
+\subsection{Prior work and credit}\label{subsec:credit}
+\emph{The problem.} Mallat and Zeitouni stated the conjecture in \cite{mz11} (Conjecture~1) and proved the case \(M=1\) (Lemma~1 there). The second version of \cite{mz11} reports an example of R.~van Handel with \(N=3\), \(M=2\), which refutes an intermediate inequality of the authors, not the conjecture. The definitions of Section~\ref{subsec:conj} reproduce the only numbers printed in the source, the two values \(0.17\) and \(0.19\) of van Handel's example (Section~\ref{subsec:numerics}).
+
+\emph{Tools.} Pinelis \cite{pinelis14} proved that Gaussian smoothing preserves Schur\(^2\)-concavity (his Theorem~2.3(I); our Lemma~\ref{lem:2}); the two-dimensional step of his proof is our Lemma~\ref{lem:1b}. Theorem~\ref{thm:C} and Corollary~\ref{cor:C1} are short corollaries of that theorem: decompose a one-spike Gaussian vector as an isotropic Gaussian plus an independent random shift along one direction, then condition on the other blocks. In Theorems~\ref{thm:A} and~\ref{thm:D} Pinelis's theorem is an essential ingredient (the Schur\(^2\)-concavity of the smoothed function \(H_b\)); the remaining ingredients (Lemmas~\ref{lem:5}--\ref{lem:11} and Proposition~\ref{prop:CAP}) are elementary. The positivity in Theorem~\ref{thm:B}(b) uses Lemmas~\ref{lem:1a} and~\ref{lem:1b}, through Proposition~\ref{prop:P}. As reported by Pinelis, the square and cube case of his Corollary~2.4 goes back to Hall, Kanter and Perlman \cite{hkp80}; we have read only the title and abstract of \cite{hkp80}. The proof of the source's Lemma~1 uses Šidák's inequality \cite{sidak67} and the Marshall--Proschan inequality \cite{mp65}; they concern the case \(M=1\) only, and we have not read those two papers. The case \(n=3\), \(k=2\) of Vaaler's lower bound for central sections of the cube \cite{vaaler79} is a special case of inequality \eqref{eq:81} below (Section~\ref{subsec:D}); Hensley \cite{hensley79} treats central hyperplane sections of the cube, and we have not read his paper. Fact~\ref{fact:M1} is classical (\cite[Chapter~2, Section~B]{moa11}); it has its own proof here. The heat-equation identities for Gaussian densities used in Theorem~\ref{thm:B} are classical and are associated with the names of Plackett and Price; we cite them by name only, without bibliographic data, and give their short proof.
+
+\emph{A related problem.} For the minimum of correlated Gaussian variables over correlation matrices, an explicit second variation at a conjectured extremal configuration appears in \cite{zen23453252}; we credit it for the second-variation approach of Theorem~\ref{thm:B}. According to our reading of its source text on 2026-11-28, it also contains a block-conditioning comparison; its record page does not mention this, so that part of the credit is not confirmed. It does not treat the present problem. Kunisky \cite{kunisky26} studies a related conjecture on Gaussian minima.
+
+\emph{What the literature searches found.} Searches of the literature, of code repositories and of problem catalogues, run on 2026-11-28, found Pinelis's tool for Theorem~\ref{thm:C} and Corollary~\ref{cor:C1} but not these statements for this problem; no second-variation analysis of this problem; no proof, claim or announced work on the conjecture at \(N=3\) for any spectrum; and no earlier statement of the reduction to great circles, of Lemma~\ref{lem:6}, of Lemma~\ref{lem:7} or of Proposition~\ref{prop:CAP}. A repeat search on 2026-11-29 found no public proof of the conjecture at \(N=3\), no full resolution of the conjecture and no announced work on it. Lemma~\ref{lem:7} is elementary and could appear, unindexed, in the literature on sections of the cube.
+
+\subsection{Credit lines}\label{subsec:creditlines}
+\begin{enumerate}[(1)]
+\item \emph{The problem.} S.~Mallat and O.~Zeitouni \cite{mz11}, Conjecture~1 (note dated 2000-09-04; arXiv version~1 2011-09-02, version~2 2011-09-16). Lemma~1 there proves the case \(M=1\) for every \(N\). Version~2 reports an example of R.~van Handel with \(N=3\), \(M=2\) (paragraph dated 2011-09-15); it refutes the authors' intermediate inequality~(3), not the conjecture. The problem is also Problem~1 on O.~Zeitouni's open-problems page (\url{https://www.ee.technion.ac.il/~zeitouni/openprob.html}) and, in the retained-energy form, Open Problem~1.1 of Bandeira's MIT 18.S096 notes (2015).
+\item \emph{Results used.} Pinelis's Theorem~2.3(I) \cite{pinelis14} is Lemma~\ref{lem:2}, and the \(k=2\) step of its proof is Lemma~\ref{lem:1b}; Theorem~\ref{thm:C} and Corollary~\ref{cor:C1} are short corollaries of it, and it is an essential ingredient of Theorems~\ref{thm:A} and~\ref{thm:D}. The square and cube case of Pinelis's Corollary~2.4 goes back to Hall, Kanter and Perlman \cite{hkp80}, as reported by Pinelis. Šidák's inequality \cite{sidak67} and the Marshall--Proschan inequality \cite{mp65} are the two steps of the source's proof of its Lemma~1 (\(M=1\)); they are credited for nothing else. Vaaler \cite{vaaler79} and Hensley \cite{hensley79} give lower bounds for central sections of the cube; the case \(n=3\), \(k=2\) is a special case of \eqref{eq:81}. Fact~\ref{fact:M1} is classical \cite{moa11}. The layer-cake representation, Jensen's inequality and the heat-equation identities for Gaussian densities (Plackett; Price; cited by name only) are textbook facts. The record \cite{zen23453252}, on a related problem, is credited for the second-variation approach of Theorem~\ref{thm:B}; its credit for a block-conditioning comparison is not confirmed (Section~\ref{subsec:credit}).
+\item \emph{Earlier results on the conjecture} (context; none is used in a proof). Litvak and Tikhomirov \cite{lt18} proved the conjecture up to a universal multiplicative constant. Gao, Ji and Liu \cite{gjl26} proved a retained-energy form up to a factor \(1+O(d^{-1/2})\), where \(d\) is the dimension. Kunisky \cite{kunisky26} studies a related problem.
+\item \emph{This work} (2026-11-27 to 2026-11-29). The proofs in this paper are by the author, with AI assistance as disclosed in item~(5). Theorem~\ref{thm:D} proves the Mallat--Zeitouni conjecture at \(N=3\) for every spectrum, with the scope over readings of Section~\ref{sec:readings}. Theorem~\ref{thm:A}: a repeated variance at \(N=3\), with a shorter proof. Theorem~\ref{thm:B}: the second variation and strict local optimality, for all \(N\). Theorem~\ref{thm:C} and Corollary~\ref{cor:C1}: block one-spike spectra and plane rotations, for all \(N\). Left open: the conjecture for \(N\ge4\) and \(M\ge2\) beyond Theorem~\ref{thm:C} and Corollary~\ref{cor:C1}, and the readings R2-\(\pm'\), R2-inv and R2-union. The search, the proof drafting, the certificates and the internal reviews were carried out with AI systems (Anthropic Claude models) directed by the author (Section~\ref{sec:status}).
+\item \emph{Disclosure.} Disclosure: Human researcher assisted by AI systems during search, proof drafting, and verification. Internally audited and computationally verified, externally unrefereed.
+\end{enumerate}
+
+\subsection{Names and organization}\label{subsec:org}
+Results are named as in the supplementary proof document, so that each can be found there under the same name: Theorems A--D, Corollaries A1 and C1, Propositions B2, B3, P, CAP and~1.1, Lemmas 1a, 1b and 2--11, Facts M1--M5, and Remarks 5.1, 5.2 and~7.1. Remarks B3\('\), 11\('\) and D\('\) are named in this paper only; in the supplementary proof document they are unnumbered remarks after Proposition~B3, after Lemma~11, and in the correction note of its Section~8.5 (the cube indicator). Equation numbers such as \eqref{eq:21} also follow that document. Section~\ref{sec:setting} fixes the setting and its symmetries. Section~\ref{sec:major} collects facts on majorization. Sections~\ref{sec:2d}--\ref{sec:C1} prove Pinelis's lemma, Theorem~\ref{thm:C} and Corollary~\ref{cor:C1}. Section~\ref{sec:B} proves Theorem~\ref{thm:B}. Section~\ref{sec:N3} proves Theorems~\ref{thm:A} and~\ref{thm:D}. Section~\ref{sec:readings} treats the readings of the printed statement. Section~\ref{sec:open} lists what is open. Sections~\ref{sec:compver}--\ref{sec:status} describe the computer verification, the absence of a formalization, and the review record.
+
+\section{Setting, symmetries and notation}\label{sec:setting}
+
+Throughout, \(Y\), \(\sigma\), \(\Sigma\), \(\psi_M\) and \(\cE(T)=\cE(N,M,T)=\EE\,\psi_M(TY)\) are as in Section~\ref{subsec:conj}, with \(0\le M<N\) and \(\sigma\in[0,\infty)^N\) unless we say otherwise. Recall that \(\cP\) is the group of signed permutation matrices. Two symmetries are used throughout.
+\begin{enumerate}[label=(S\arabic*)]
+\item \(\cE(PT)=\cE(T)\) for \(P\in\cP\), because \(\psi_M(Px)=\psi_M(x)\).
+\item \(\cE(TU)=\cE(T)\) for every \(U\in O(N)\) with \(U\Sigma U^{\top}=\Sigma\), because then \(UY\) and \(Y\) have the same law. This includes all diagonal sign matrices \(U\).
+\end{enumerate}
+
+\emph{Relabelling.} If \(\Pi\) is a permutation matrix, then \(Y'=\Pi Y\) has covariance \(\Pi\Sigma\Pi^{\top}\), and \(\psi_M(TY)=\psi_M((T\Pi^{-1})Y')\). So the conjecture for \(\Sigma\) and for \(\Pi\Sigma\Pi^{\top}\) is the same statement. In particular ``spectrum \((a,a,b)\)'' means two equal variances and a third one, in any positions.
+
+\emph{Notation.} \(e_\theta=(\cos\theta,\sin\theta)\in\R^2\). For \(i\ne j\), \(R_{ij}(\theta)\) is the rotation of \(\R^N\) with \(R_{ij}(\theta)e_i=\cos\theta\,e_i+\sin\theta\,e_j\), \(R_{ij}(\theta)e_j=-\sin\theta\,e_i+\cos\theta\,e_j\), and the identity on the other basis vectors; so \(R_{ji}(\theta)=R_{ij}(-\theta)\). The letter \(Z\) always denotes a standard normal vector of the dimension in question, and \(\phi\) is the standard normal density. For a vector \(x\), \(x^2=(x_1^2,\dots,x_k^2)\). The symbol \(\one\{\cdot\}\) is an indicator, \(\abs{\cdot}\) is also Lebesgue measure, and \(\lceil\cdot\rceil\), \(\lfloor\cdot\rfloor\) are the ceiling and floor.
+
+\section{Majorization and Schur\texorpdfstring{\(^2\)}{2}-concave functions}\label{sec:major}
+
+\subsection{Majorization}
+For \(c\in\R^k\) let \(s_j(c)=\max_{\abs{S}=j}\sum_{l\in S}c_l\) be the sum of the \(j\) largest entries. For \(a,b\in\R^k\), \(a\prec b\) means \(\sum_la_l=\sum_lb_l\) and \(s_j(a)\le s_j(b)\) for \(j=1,\dots,k\). The relation is transitive. A \emph{T-transform} is a matrix \(\lambda I+(1-\lambda)Q\) with \(\lambda\in[0,1]\) and \(Q\) a transposition matrix. It replaces two coordinates \((c_p,c_q)\) by \((\lambda c_p+(1-\lambda)c_q,\ \lambda c_q+(1-\lambda)c_p)\) and maps \([0,\infty)^k\) to itself.
+
+\begin{namedfact}{M1}[proved; statement cited from {\cite[Chapter~2, Section~B]{moa11}}]\label{fact:M1}
+If \(a\prec b\) in \(\R^k\), then \(a\) is obtained from \(b\) by finitely many T-transforms.
+\end{namedfact}
+
+\begin{proof}
+A transposition matrix is a T-transform (\(\lambda=0\)), and every permutation is a product of transpositions. Let \(a^\downarrow\), \(b^\downarrow\) be the decreasing rearrangements. Then \(b\mapsto b^\downarrow\) and \(a^\downarrow\mapsto a\) are finite products of T-transforms, and \(a^\downarrow\prec b^\downarrow\), because \(\prec\) depends only on the multisets of entries. So assume that \(a\) and \(b\) are decreasing. We induct on the number of indices \(i\) with \(a_i\ne b_i\); if there are none, there is nothing to do.
+
+Otherwise let \(j\) be the \emph{largest} index with \(a_j<b_j\). Such an index exists: since \(\sum a_i=\sum b_i\) and \(a\ne b\), some coordinate has \(a_i<b_i\). Since \(\sum_{i\le j}(b_i-a_i)=[s_{j-1}(b)-s_{j-1}(a)]+(b_j-a_j)>0\) and the total sums agree, some \(i>j\) has \(a_i>b_i\); let \(k\) be the smallest such index. For \(j<i<k\) we have \(a_i=b_i\): not \(a_i<b_i\) by the choice of \(j\), and not \(a_i>b_i\) by the choice of \(k\). Put \(\delta=\min(b_j-a_j,\ a_k-b_k)>0\), and let \(b'\) equal \(b\) except \(b'_j=b_j-\delta\) and \(b'_k=b_k+\delta\).
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{\(b'\) is a T-transform of \(b\).} \(b_j-b_k=(b_j-a_j)+(a_j-a_k)+(a_k-b_k)\ge2\delta>0\), because \(a_j\ge a_k\). With \(\lambda=1-\delta/(b_j-b_k)\in[1/2,1)\), the T-transform \(\lambda I+(1-\lambda)Q\), where \(Q\) swaps \(j\) and \(k\), maps \(b\) to \(b'\).
+\item \emph{\(b'\) is decreasing.} \(b'_j\ge a_j\ge a_{j+1}\), and \(a_{j+1}=b_{j+1}\) if \(j+1<k\), while \(a_{j+1}=a_k\ge b'_k\) if \(j+1=k\). Likewise \(b'_k\le a_k\le a_{k-1}\), which is \(b_{k-1}\) if \(k-1>j\) and is at most \(b'_j\) if \(k-1=j\). The other neighbours compare as before (\(b'_j\le b_j\le b_{j-1}\) and \(b'_k\ge b_k\ge b_{k+1}\)).
+\item \emph{\(a\prec b'\).} The partial sums \(\sum_{i\le m}b'_i\) equal those of \(b\) for \(m<j\) and for \(m\ge k\). For \(j\le m<k\), \(\sum_{i\le m}b'_i=\sum_{i<j}b_i+(b_j-\delta)+\sum_{j<i\le m}b_i\ge\sum_{i<j}a_i+a_j+\sum_{j<i\le m}a_i\). The total sums agree.
+\item \emph{Progress.} \(b'\) agrees with \(a\) wherever \(b\) does, and also at \(j\) or at \(k\).
+\end{itemize}
+By induction \(a\) is obtained from \(b'\), hence from \(b\), by finitely many T-transforms. Nonnegativity is not used; since T-transforms map \([0,\infty)^k\) to itself, in Lemma~\ref{lem:2} the chain stays in \([0,\infty)^k\).
+\end{proof}
+
+\begin{namedfact}{M2}[proved]\label{fact:M2}
+\(Tc\prec c\) for every T-transform \(T\) and every \(c\).
+\end{namedfact}
+\begin{proof}
+\(s_j\) is a maximum of linear forms, so it is convex, and it is permutation invariant. Hence \(s_j(Tc)\le\lambda s_j(c)+(1-\lambda)s_j(Qc)=s_j(c)\), and \(T\) preserves the sum.
+\end{proof}
+
+\begin{namedfact}{M3}[proved]\label{fact:M3}
+\begin{enumerate}[(i)]
+\item For \(a,b\in\R^2\): \(a\prec b\) if and only if \(a_1+a_2=b_1+b_2\) and \(\max a\le\max b\), if and only if \(a=Tb\) for a T-transform \(T\).
+\item If \(a\prec b\) in \(\R^J\) for some \(J\subseteq\{1,\dots,k\}\) and \(w\in\R^{\{1,\dots,k\}\setminus J}\), then \((a,w)\prec(b,w)\) in \(\R^k\).
+\end{enumerate}
+\end{namedfact}
+\begin{proof}
+(i) The first equivalence is the definition for \(k=2\). If it holds, then \(a_1\in[\min b,\max b]\), so \(a_1=\lambda b_1+(1-\lambda)b_2\) with \(\lambda\in[0,1]\), and \(a_2=b_1+b_2-a_1=\lambda b_2+(1-\lambda)b_1\). The converse is Fact~\ref{fact:M2}. (ii) By Fact~\ref{fact:M1}, \(a\) is obtained from \(b\) by T-transforms of \(\R^J\). Each extends to a T-transform of \(\R^k\) that fixes the coordinates of \(w\). Apply Fact~\ref{fact:M2} and transitivity.
+\end{proof}
+
+\begin{namedfact}{M4}[proved]\label{fact:M4}
+If \(h:[0,\infty)^k\to\R\) is concave and permutation invariant, then \(a\prec b\) in \([0,\infty)^k\) implies \(h(a)\ge h(b)\).
+\end{namedfact}
+\begin{proof}
+By Fact~\ref{fact:M1} it is enough to take \(a=Tb\) with \(T=\lambda I+(1-\lambda)Q\); then \(h(a)\ge\lambda h(b)+(1-\lambda)h(Qb)=h(b)\).
+\end{proof}
+
+\subsection{Schur\texorpdfstring{\(^2\)}{2}-concave functions and down-sets}
+
+\begin{definition}\label{def:schur2}
+A Borel function \(f:\R^k\to[0,\infty]\) is \emph{Schur\(^2\)-concave} if \(f(y)\ge f(x)\) whenever \(y^2\prec x^2\). A Borel set \(A\subseteq\R^k\) is a \emph{down-set} if \(x\in A\) and \(y^2\prec x^2\) imply \(y\in A\), that is, if its indicator is Schur\(^2\)-concave.
+\end{definition}
+
+The term is Pinelis's \cite[Definition~2.1]{pinelis14}: there \(f(x)=g(x^2)\) with \(g\) Schur-concave on \([0,\infty)^k\). This is equivalent to Definition~\ref{def:schur2}, with \(g(c)=f(\sqrt c)\), because Definition~\ref{def:schur2} forces \(f(Px)=f(x)\) for signed permutations \(P\). Pinelis asks for Lebesgue measurability; Borel measurability is a subclass. Pinelis calls down-sets ``Schur\(^2\)-convex sets''; we avoid that name.
+
+\begin{namedfact}{M5}[proved]\label{fact:M5}
+Let \(f\) be Schur\(^2\)-concave on \(\R^k\).
+\begin{enumerate}[(i)]
+\item \(f(Px)=f(x)\) for every signed permutation \(P\), because \((Px)^2\) and \(x^2\) are permutations of each other.
+\item Every set \(\{f>t\}\) is a down-set.
+\item For \(s\ge0\), \(x\mapsto f(sx)\) is Schur\(^2\)-concave.
+\item (Sections.) For \(J\subseteq\{1,\dots,k\}\) and fixed \(w\in\R^{\{1,\dots,k\}\setminus J}\), \(x_J\mapsto f(x_J,w)\) is Schur\(^2\)-concave on \(\R^J\). Sections of down-sets are down-sets.
+\end{enumerate}
+\end{namedfact}
+\begin{proof}
+(ii) and (iii) are immediate from the definitions. (iv) If \(y_J^2\prec x_J^2\), then \((y_J,w)^2\prec(x_J,w)^2\) by Fact~\ref{fact:M3}(ii).
+\end{proof}
+
+\subsection{The function \texorpdfstring{\(\psi_M\)}{psi\_M}}
+
+\begin{namedlem}{3}[proved]\label{lem:3}
+\begin{enumerate}[(i)]
+\item \(\psi_M\) is continuous, \(0\le\psi_M(x)\le\norm{x}^2\), and \(\psi_M\) is Schur\(^2\)-concave.
+\item (Layer cake.) With \(B_t(x)=\#\{l:x_l^2>t\}\),
+\begin{equation}\label{eq:21}
+\psi_M(x)=\int_0^\infty\big(B_t(x)-M\big)_+\,\dd t. \tag{2.1}
+\end{equation}
+\end{enumerate}
+\end{namedlem}
+\begin{proof}
+(i) \(\psi_M(x)=h_M(x^2)\) with \(h_M(c)=\min_{\abs{S}=N-M}\sum_{l\in S}c_l\). This is a minimum of linear forms, so it is concave, permutation invariant and continuous. Apply Fact~\ref{fact:M4}. (ii) Let \(c_{(1)}\le\dots\le c_{(N)}\) be the sorted squares. Then \(\psi_M=\sum_{l\le N-M}c_{(l)}=\int_0^\infty\#\{l\le N-M:c_{(l)}>t\}\,\dd t\). The indices with \(c_{(l)}>t\) are those with \(l>N-B_t\), so the count is \((N-M-(N-B_t))_+=(B_t-M)_+\).
+\end{proof}
+
+The following combinatorial identity is used three times. For integers \(K\ge0\), \(M\ge1\) and \(b\in\{0,1,2\}\),
+\begin{equation}\label{eq:22}
+(K+b-M)_+=(K-M)_++b\cdot\one\{K\ge M\}+\one\{b=2\}\,\one\{K=M-1\}. \tag{2.2}
+\end{equation}
+\begin{proof}[Proof of \eqref{eq:22}]
+\((K+1-M)_+-(K-M)_+=\one\{K\ge M\}\), and \((K+2-M)_+-(K+1-M)_+=\one\{K\ge M-1\}=\one\{K\ge M\}+\one\{K=M-1\}\).
+\end{proof}
+
+\section{The two-dimensional lemma}\label{sec:2d}
+
+For \(\kappa\ge0\) and \(\alpha\in[0,\pi/4]\) define
+\begin{gather*}
+K_\kappa(\varphi)=\sum_{k=0}^{3}e^{\kappa\cos(\varphi+k\pi/2)}=2\cosh(\kappa\cos\varphi)+2\cosh(\kappa\sin\varphi),\\
+H(\theta;\kappa,\alpha)=\int_{\pi/4-\alpha}^{\pi/4+\alpha}K_\kappa(\varphi-\theta)\,\dd\varphi .
+\end{gather*}
+
+\begin{namedlem}{1a}[the kernel; proved]\label{lem:1a}
+\begin{enumerate}[label=(K\arabic*)]
+\item \(K_\kappa\) is even and \(\pi/2\)-periodic, \(K_\kappa(\pi/4+x)=K_\kappa(\pi/4-x)\), and for \(\kappa>0\) it is strictly decreasing on \([0,\pi/4]\). Hence \(K_\kappa(\varphi)=K_\kappa(d(\varphi))\) with \(d(\varphi)=\dist(\varphi,\tfrac\pi2\Z)\in[0,\pi/4]\). Also \(\abs{K_\kappa'}\le2\kappa e^{\kappa}\).
+\item \(H\) is even and \(\pi/2\)-periodic in \(\theta\). For \(\theta\in[0,\pi/4]\), \(\partial_\theta H\ge0\), with strict inequality when \(\kappa>0\), \(0<\alpha<\pi/4\) and \(0<\theta<\pi/4\).
+\item \(\partial_\theta H(0;\kappa,\alpha)=0\) and \(\partial_\theta^2H(0;\kappa,\alpha)=-2K_\kappa'(\pi/4-\alpha)\ge0\), with strict inequality if and only if \(\kappa>0\) and \(0<\alpha<\pi/4\).
+\item \(H(\theta;\kappa,0)=0\); \(H(\theta;\kappa,\pi/4)\) does not depend on \(\theta\); and \(\abs{\partial_\theta^2H}\le4\kappa e^{\kappa}\).
+\end{enumerate}
+\end{namedlem}
+\begin{proof}
+(K1) Evenness is clear; \(K_\kappa(\varphi+\pi/2)=2\cosh(\kappa\sin\varphi)+2\cosh(\kappa\cos\varphi)\); and \(K_\kappa(\pi/4+x)=K_\kappa(-\pi/4-x)=K_\kappa(\pi/4-x)\). Next,
+\[
+K_\kappa'(\varphi)=2\kappa\big[\cos\varphi\,\sinh(\kappa\sin\varphi)-\sin\varphi\,\sinh(\kappa\cos\varphi)\big].
+\]
+For \(\kappa>0\) and \(\varphi\in(0,\pi/4)\) put \(a=\kappa\sin\varphi\) and \(b=\kappa\cos\varphi\), so \(0<a<b\) and \(K_\kappa'(\varphi)=2ab\,(\sinh a/a-\sinh b/b)<0\), because \(\sinh x/x=\sum_{n\ge0}x^{2n}/(2n+1)!\) is strictly increasing on \((0,\infty)\). Every \(\varphi\) equals \(j\pi/2\pm d(\varphi)\) for some integer \(j\), so \(K_\kappa(\varphi)=K_\kappa(d(\varphi))\). The bound: \(\abs{K_\kappa'}\le2\kappa\cdot2\sinh\kappa\le2\kappa e^\kappa\).
+
+(K2) Periodicity follows from (K1). Evenness: substitute \(\varphi\to\pi/2-\varphi\) in \(H(-\theta)=\int K_\kappa(\varphi+\theta)\,\dd\varphi\) and use \(K_\kappa(\pi/2-\varphi+\theta)=K_\kappa(\varphi-\theta)\). Writing \(H=\int_{\pi/4-\alpha-\theta}^{\pi/4+\alpha-\theta}K_\kappa\) gives, with \(\delta=\pi/4-\theta\in[0,\pi/4]\),
+\[
+\partial_\theta H=K_\kappa(\delta-\alpha)-K_\kappa(\delta+\alpha).
+\]
+Here \(d(\delta-\alpha)=\abs{\delta-\alpha}\) and \(d(\delta+\alpha)=\min(\delta+\alpha,\ \pi/2-\delta-\alpha)\). We have \(\abs{\delta-\alpha}\le\delta+\alpha\), and \(\abs{\delta-\alpha}\le\pi/2-\delta-\alpha\) (this reads \(2\max(\delta,\alpha)\le\pi/2\)). Both are strict when \(\delta,\alpha\in(0,\pi/4)\). Since \(K_\kappa\) is nonincreasing in \(d\) (strictly decreasing for \(\kappa>0\)), the claim follows.
+
+(K3) At \(\theta=0\), \(\delta=\pi/4\) and \(K_\kappa(\pi/4-\alpha)=K_\kappa(\pi/4+\alpha)\). Differentiating once more, \(\partial_\theta^2H=-K_\kappa'(\delta-\alpha)+K_\kappa'(\delta+\alpha)\), and \(K_\kappa'(\pi/4+\alpha)=-K_\kappa'(\pi/4-\alpha)\) by the reflection symmetry. The sign: \(K_\kappa'<0\) on \((0,\pi/4)\) for \(\kappa>0\), while \(K_\kappa'(0)=K_\kappa'(\pi/4)=0\) and \(K_0'\equiv0\).
+
+(K4) The first claim is trivial. \(H(\theta;\kappa,\pi/4)=\int_{-\theta}^{\pi/2-\theta}K_\kappa\) is the integral over a full period. The bound follows from \(\abs{\partial_\theta^2H}\le2\sup\abs{K_\kappa'}\).
+\end{proof}
+
+The next lemma is the two-dimensional step in the proof of Pinelis's theorem \cite[Section~3]{pinelis14}, where \(\EE f(Z+x_t)\) is shown to be nondecreasing in the angle \(t\in[0,\pi/4]\) by the same folding onto \(\cosh(\cdot\cos u)+\cosh(\cdot\sin u)\). We restate it with its proof because the explicit formula \eqref{eq:31} is needed later.
+
+\begin{namedlem}{1b}[down-sets in the plane; proved; credit: {\cite[proof of Theorem~2.3]{pinelis14}}]\label{lem:1b}
+Let \(A\subseteq\R^2\) be a Borel down-set, \(Z\) a standard normal vector in \(\R^2\), \(\rho\ge0\), and \(p(\theta)=\PP(Z+\rho e_\theta\in A)\). For \(r>0\) let \(A_r=\{\varphi\in[0,2\pi):re_\varphi\in A\}\) and \(\alpha_r=\abs{A_r}/8\in[0,\pi/4]\). Then
+\begin{equation}\label{eq:31}
+p(\theta)=\int_0^\infty\frac{r}{2\pi}\,e^{-(r^2+\rho^2)/2}\,H(\theta;r\rho,\alpha_r)\,\dd r, \tag{3.1}
+\end{equation}
+and \(p\) is even, \(\pi/2\)-periodic and nondecreasing on \([0,\pi/4]\).
+\end{namedlem}
+\begin{proof}
+For two points on the circle of radius \(r\), Fact~\ref{fact:M3}(i) gives \((re_{\varphi'})^2\prec(re_\varphi)^2\) if and only if \(\abs{\cos2\varphi'}\le\abs{\cos2\varphi}\), since the squares are \(\tfrac{r^2}2(1\pm\cos2\varphi)\). So \(A_r\) is closed downward for the function \(\abs{\cos2\varphi}\). If \(A_r\ne\emptyset\), let \(c=\sup\{\abs{\cos2\varphi}:\varphi\in A_r\}\). Then \(\{\abs{\cos2\varphi}<c\}\subseteq A_r\subseteq\{\abs{\cos2\varphi}\le c\}\), and the two outer sets differ by at most 8 points. With \(\varphi=\pi/4+x\), \(\abs{\cos2\varphi}=\abs{\sin2x}\), so \(\{\abs{\cos2\varphi}<c\}\) is the union of the four arcs \((\pi/4+k\pi/2-\alpha,\ \pi/4+k\pi/2+\alpha)\), \(k=0,\dots,3\), with \(\alpha=\tfrac12\arcsin c\). Its measure is \(8\alpha\), so \(\alpha=\alpha_r\). (If \(A_r=\emptyset\), then \(\alpha_r=0\).) The map \(r\mapsto\alpha_r\) is measurable by Tonelli's theorem. The density of \(Z+\rho e_\theta\) at \(re_\varphi\) is \((2\pi)^{-1}\exp(-(r^2+\rho^2)/2+r\rho\cos(\varphi-\theta))\). In polar coordinates,
+\[
+p(\theta)=\int_0^\infty\frac r{2\pi}e^{-(r^2+\rho^2)/2}\Big[\sum_{k=0}^3\int_{\pi/4-\alpha_r}^{\pi/4+\alpha_r}e^{r\rho\cos(\varphi+k\pi/2-\theta)}\,\dd\varphi\Big]\dd r,
+\]
+and the bracket is \(H(\theta;r\rho,\alpha_r)\). This is \eqref{eq:31}. Evenness and periodicity come from (K2). For \(0\le\theta_1<\theta_2\le\pi/4\), \(H(\theta_2;\cdot)-H(\theta_1;\cdot)=\int_{\theta_1}^{\theta_2}\partial_\theta H\ge0\) by (K2); integrate against the nonnegative weight.
+\end{proof}
+
+\section{Gaussian smoothing preserves Schur\texorpdfstring{\(^2\)}{2}-concavity}\label{sec:smooth}
+
+\begin{namedlem}{2}[Pinelis; proved; statement cited from {\cite[Theorem~2.3(I)]{pinelis14}}]\label{lem:2}
+Let \(f:\R^k\to[0,\infty]\) be Borel and Schur\(^2\)-concave, \(s\ge0\), and \(Z\) a standard normal vector in \(\R^k\). Then \(F(x)=\EE f(sZ+x)\) is Schur\(^2\)-concave.
+\end{namedlem}
+
+\emph{The cited statement.} In \cite{pinelis14} (checked against the arXiv version; the journal version was not compared), Theorem~2.3 says: for \(f:\R^k\to[0,\infty]\) Lebesgue measurable with \(f(x)=g(x^2)\), \(g\) Schur-concave on \([0,\infty)^k\), and any \(\sigma\in(0,\infty)\), (I) the function \(x\mapsto\EE f(\sigma Z+x)\) is Schur\(^2\)-concave; (II) it is strictly Schur\(^2\)-concave unless \(f\) is almost everywhere equal to a spherically symmetric function. There is no finiteness or integrability hypothesis. Corollary~2.4 there is the same statement for sets whose indicator is Schur\(^2\)-concave. Every use below has \(f\) Borel with values in \([0,\infty]\) (Borel functions are Lebesgue measurable; for \(\psi_M\) and its sections, \(f\) is continuous with values in \([0,\infty)\)) and scale \(s>0\), inside these hypotheses; the case \(s=0\) is trivial (\(F=f\)). Part (II) is not used. The proof below does not depend on the citation.
+
+\begin{proof}
+If \(s=0\) then \(F=f\). If \(s>0\), then \(F(x)=\EE f_s(Z+x/s)\) with \(f_s=f(s\,\cdot)\), which is Schur\(^2\)-concave by Fact~\ref{fact:M5}(iii); so take \(s=1\). By Tonelli's theorem, \(F(x)=\int_0^\infty\PP(Z+x\in\{f>t\})\,\dd t\), and each \(\{f>t\}\) is a Borel down-set (Fact~\ref{fact:M5}(ii)). So it suffices to prove: for a Borel down-set \(A\subseteq\R^k\), the function \(F_A(x)=\PP(Z+x\in A)\) satisfies \(F_A(y)\ge F_A(x)\) whenever \(y^2\prec x^2\).
+
+First, \(F_A(Px)=F_A(x)\) for signed permutations \(P\), because \(PA=A\) and \(PZ\) has the law of \(Z\). By Fact~\ref{fact:M1} there are \(c^0=x^2,c^1,\dots,c^n=y^2\) in \([0,\infty)^k\) with \(c^{l+1}\) a T-transform of \(c^l\). With \(x^l=\sqrt{c^l}\) (coordinatewise), \(F_A(x^0)=F_A(x)\) and \(F_A(x^n)=F_A(y)\), so it suffices to show \(F_A(x^{l+1})\ge F_A(x^l)\). Fix \(l\). The T-transform acts on two coordinates, which we call \(1\) and \(2\). Then \(x^l=(Re_\varphi,w)\) and \(x^{l+1}=(Re_{\varphi'},w)\) with the same \(R\ge0\), the same \(w\in\R^{k-2}\), angles \(\varphi,\varphi'\in[0,\pi/2]\), and \(\cos2\varphi'=(2\lambda-1)\cos2\varphi\); so \(\abs{\varphi'-\pi/4}\le\abs{\varphi-\pi/4}\). Conditioning on \((Z_3,\dots,Z_k)=z\),
+\[
+F_A(Re_\theta,w)=\EE\Big[\PP\big((Z_1,Z_2)+Re_\theta\in A^{z+w}\big)\Big],\qquad A^{v}=\{u\in\R^2:(u,v)\in A\}.
+\]
+Each section \(A^{v}\) is a Borel down-set in \(\R^2\) (Fact~\ref{fact:M5}(iv)). By Lemma~\ref{lem:1b}, the inner probability is even, \(\pi/2\)-periodic and nondecreasing in \(\theta\) on \([0,\pi/4]\); hence on \([0,\pi/2]\) it is a nonincreasing function of \(\abs{\theta-\pi/4}\). So it is at least as large at \(\varphi'\) as at \(\varphi\). Integrate over \(z\).
+\end{proof}
+
+\section{Theorem C: block one-spike spectra}\label{sec:C}
+
+Theorem~\ref{thm:C} was stated in Section~\ref{subsec:main}. Its proof resets the blocks to the identity one at a time; for one block it writes the one-spike Gaussian as an isotropic Gaussian plus a random shift along one unit vector, and applies Lemma~\ref{lem:2}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+By (S1) take \(P=I\). For \(D\subseteq\{1,\dots,r\}\) let \(X^D\) be the vector with \(X^D_{J_k}=T_kY_{J_k}\) for \(k\in D\) and \(X^D_{J_k}=Y_{J_k}\) for \(k\notin D\). It suffices to show \(\EE\psi_M(X^D)\ge\EE\psi_M(X^{D\setminus\{k\}})\) for \(k\in D\); then remove the elements of \(D=\{1,\dots,r\}\) one at a time.
+
+Fix \(k\), and write \(J=J_k\), \(a=a_k\), \(b=b_k\), \(l=l_k\). The blocks of \(Y\) are independent, so \(X^D_J=T_kY_J\) is independent of \(\xi:=X^D_{\{1,\dots,N\}\setminus J}\), and \(\xi\) is the same vector for \(D\) and \(D\setminus\{k\}\). For fixed \(\xi\), the function \(f_\xi(x_J)=\psi_M(x_J,\xi)\) is continuous, nonnegative and Schur\(^2\)-concave on \(\R^J\) (Lemma~\ref{lem:3} and Fact~\ref{fact:M5}(iv)). Let \(Z\) (standard normal in \(\R^J\)) and \(W\) (standard normal in \(\R\)) be independent. Then \(Y_J\) has the law of \(\sqrt b\,Z+\sqrt{a-b}\,We_l\), since its covariance is \(bI+(a-b)e_le_l^{\top}\). And \(T_kY_J\) has the law of \(\sqrt b\,Z+\sqrt{a-b}\,Wu\) with \(u=T_ke_l\), a unit vector, because \((T_kZ,W)\) has the law of \((Z,W)\). By Lemma~\ref{lem:2}, \(F_\xi(x)=\EE f_\xi(\sqrt b\,Z+x)\) is Schur\(^2\)-concave. For every real \(w\), \((wu)^2=w^2u^2\prec w^2e_l=(we_l)^2\), because \(u^2\) is a probability vector. Hence \(F_\xi(\sqrt{a-b}\,wu)\ge F_\xi(\sqrt{a-b}\,we_l)\). Integrate over \(W\) and \(\xi\) (Tonelli; everything is nonnegative and \(\EE\psi_M\le\tr\Sigma\)).
+
+The proof uses \(\psi_M\) only through Lemma~\ref{lem:3}(i). So the same argument, with \(\psi_M\) replaced by any Borel Schur\(^2\)-concave \(f\ge0\) (whose sections are Schur\(^2\)-concave by Fact~\ref{fact:M5}(iv)), gives the last sentence of Theorem~\ref{thm:C}.
+\end{proof}
+
+\begin{namedrem}{5.1}[what is not covered; proved]\label{rem:51}
+A block with a variance \emph{smaller} than the common value, such as \((b,b,a)\) with \(a<b\), is not one-spike. For \(N=3\) this ``one-dip'' case is Theorem~\ref{thm:A}.
+\end{namedrem}
+
+\begin{namedrem}{5.2}[general \(f\); proved]\label{rem:52}
+The proof of Theorem~\ref{thm:C} uses \(\psi_M\) only through Lemma~\ref{lem:3}(i). So under the hypotheses of Theorem~\ref{thm:C}, \(\EE f(TY)\ge\EE f(Y)\) for every Borel Schur\(^2\)-concave \(f:\R^N\to[0,\infty]\). This is the last sentence of Theorem~\ref{thm:C}.
+\end{namedrem}
+
+\section{Plane rotations: Corollary C1 and a representation formula}\label{sec:C1}
+
+Corollary~\ref{cor:C1} was stated in Section~\ref{subsec:main}. Its proof reduces the rotation to a shift along \(e_\theta\) in a two-dimensional Gaussian, as in the proof of Theorem~\ref{thm:C}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:C1}]
+\(R_{ij}(\theta+\pi/2)=R_{ij}(\pi/2)R_{ij}(\theta)\) with \(R_{ij}(\pi/2)\in\cP\); use (S1). \(R_{ij}(-\theta)=SR_{ij}(\theta)S\), where \(S\) is the diagonal sign matrix that flips coordinate \(j\); use (S1) and (S2). Since \(R_{ij}(\theta)=R_{ji}(-\theta)\), evenness lets us assume \(\sigma_i\ge\sigma_j\). Let \(\xi=(Y_l)_{l\ne i,j}\) and \(f_\xi(u)=\psi_M(x)\), where \(x_i=u_1\), \(x_j=u_2\) and \(x_l=\xi_l\) otherwise; \(f_\xi\) is Schur\(^2\)-concave on \(\R^2\). With \(Z\) standard normal in \(\R^2\) and \(W\) standard normal in \(\R\), independent of each other and of \(\xi\), the pair \((X_i,X_j)\) of \(X=R_{ij}(\theta)Y\) has the law of
+\begin{equation}\label{eq:61}
+\sqrt{\sigma_j}\,Z+\sqrt{\sigma_i-\sigma_j}\,W\,e_\theta \tag{6.1}
+\end{equation}
+(its covariance is \(\sigma_jI+(\sigma_i-\sigma_j)e_\theta e_\theta^{\top}\)), and it is independent of \(\xi\). So \(\cE(R_{ij}(\theta))=\EE F_\xi(\sqrt{\sigma_i-\sigma_j}\,We_\theta)\) with \(F_\xi(x)=\EE_Zf_\xi(\sqrt{\sigma_j}\,Z+x)\), which is Schur\(^2\)-concave by Lemma~\ref{lem:2} (\(k=2\)). For \(0\le\theta_1\le\theta_2\le\pi/4\) and real \(c\), \((ce_{\theta_2})^2\prec(ce_{\theta_1})^2\) by Fact~\ref{fact:M3}(i). Hence \(\cE(R_{ij}(\theta_2))\ge\cE(R_{ij}(\theta_1))\).
+\end{proof}
+
+For Theorem~\ref{thm:B} we need a quantitative form of this argument. The first step compares the diagonal point with an axis point.
+
+\begin{namedlem}{4}[diagonal against axis; proved]\label{lem:4}
+Let \(n\ge0\), \(w\in[0,\infty)^n\), \(N=n+2\), \(1\le M\le N-1\), \(a>0\), and \(f(u)=\psi_M(u_1,u_2,\sqrt{w_1},\dots,\sqrt{w_n})\). With \(K_t=\#\{l:w_l>t\}\),
+\[
+f\big(\sqrt{a/2},\sqrt{a/2}\big)-f\big(\sqrt a,0\big)=\big\lvert\{t\in(0,a/2):K_t\ge M-1\}\big\rvert-\big\lvert\{t\in(a/2,a):K_t\ge M\}\big\rvert .
+\]
+In particular the difference is positive if at least \(M-1\) of the \(w_l\) are positive and no \(w_l\) exceeds \(a/2\).
+\end{namedlem}
+\begin{proof}
+Use \eqref{eq:21} with \(B_t=K_t+b_t\), where \(b_t=\one\{t<a\}\) for the point \((\sqrt a,0)\) and \(b_t=2\cdot\one\{t<a/2\}\) for the diagonal point, and use \eqref{eq:22}. The difference of the integrands is \(\big(\one\{t<a/2\}-\one\{a/2\le t<a\}\big)\one\{K_t\ge M\}+\one\{t<a/2\}\one\{K_t=M-1\}\). For the last sentence: \(K_t=0<M\) on \((a/2,a)\), and \(K_t\ge M-1\) on a nonempty interval \((0,\varepsilon)\).
+\end{proof}
+
+\begin{namedprop}{P}[representation along a plane rotation; proved]\label{prop:P}
+Let \(\sigma\in[0,\infty)^N\), \(0\le M<N\), and \(i\ne j\) with \(\sigma_i>\sigma_j>0\). Put \(\lambda=\sqrt{(\sigma_i-\sigma_j)/\sigma_j}>0\), let \(\xi\), \(f_\xi\), \(W\) be as in the proof of Corollary~\ref{cor:C1}, and let
+\[
+\alpha(r,t,\xi)=\tfrac18\,\big\lvert\{\varphi\in[0,2\pi):f_\xi(\sqrt{\sigma_j}\,re_\varphi)>t\}\big\rvert\in[0,\pi/4],\qquad m(r,W)=\frac r{2\pi}e^{-(r^2+\lambda^2W^2)/2}.
+\]
+Let \(n_+\) be the number of \(l\notin\{i,j\}\) with \(\sigma_l>0\).
+\begin{enumerate}[label=(P\arabic*)]
+\item For every \(\theta\),
+\[
+\cE(R_{ij}(\theta))=\EE\int_0^\infty\!\!\int_0^\infty m(r,W)\,H\big(\theta;\lambda\abs{W}r,\alpha(r,t,\xi)\big)\,\dd r\,\dd t .
+\]
+\setcounter{enumi}{2}
+\item The limit
+\[
+Q^{\mathrm{pl}}_{ij}:=\lim_{\theta\to0}\frac{\cE(R_{ij}(\theta))-\cE(I)}{\theta^2}=\frac12\,\EE\int_0^\infty\!\!\int_0^\infty m(r,W)\,\partial_\theta^2H\big(0;\lambda\abs{W}r,\alpha(r,t,\xi)\big)\,\dd r\,\dd t
+\]
+exists, is \(\ge0\), and is \(>0\) if \(M\ge1\) and \(n_+\ge M-1\).
+\end{enumerate}
+\end{namedprop}
+(The items are numbered as in the supplementary proof document, which also contains an item (P2) that is not used here.)
+
+\begin{proof}
+(P1) By \eqref{eq:61}, \(\cE(R_{ij}(\theta))=\EE f_\xi\big(\sqrt{\sigma_j}(Z+\lambda We_\theta)\big)\). Fix \((\xi,W)\). By Tonelli's theorem, \(\EE_Zf_\xi(\sqrt{\sigma_j}(Z+\lambda We_\theta))=\int_0^\infty\PP(Z+\lambda We_\theta\in A_{t,\xi})\,\dd t\) with \(A_{t,\xi}=\{u:f_\xi(\sqrt{\sigma_j}u)>t\}\), an open down-set (Fact~\ref{fact:M5}). Its slice at radius \(r\) has measure \(8\alpha(r,t,\xi)\). Apply \eqref{eq:31} with \(\rho=\lambda\abs{W}\); for \(W<0\) note that \(\lambda We_\theta=\lambda\abs{W}e_{\theta+\pi}\) and that \(H\) is \(\pi/2\)-periodic. The function \(\alpha\) is Borel in \((r,t,\xi)\) by Tonelli's theorem, since \(\{(\varphi,r,t,\xi):f_\xi(\sqrt{\sigma_j}re_\varphi)>t\}\) is open.
+
+\emph{The set of nontrivial slices.} Let \(\cN=\{(r,t,\xi):0<\alpha(r,t,\xi)<\pi/4\}\). We claim: if \(M\ge1\) and \(n_+\ge M-1\), then \(\cN\) has positive measure for \(\dd r\,\dd t\otimes\Law(\xi)\). Indeed, if \(f_\xi(\sqrt{\sigma_j}re_0)<t<f_\xi(\sqrt{\sigma_j}re_{\pi/4})\), then the open set \(\{\varphi:f_\xi(\sqrt{\sigma_j}re_\varphi)>t\}\) contains \(\pi/4\) and its closed complement contains a neighbourhood of \(0\), so \((r,t,\xi)\in\cN\). Now apply Lemma~\ref{lem:4} with \(a=\sigma_jr^2\) and \(w_l=\xi_l^2\). Almost surely exactly \(n_+\ge M-1\) of the \(w_l\) are positive, and for \(r>r_0(\xi):=(2\max_lw_l/\sigma_j)^{1/2}\) none exceeds \(a/2\), so \(f_\xi(\sqrt{\sigma_j}re_{\pi/4})-f_\xi(\sqrt{\sigma_j}re_0)>0\). Hence \(\cN\) contains the set of \((r,t,\xi)\) with \(r>r_0(\xi)\) and \(t\) in a nonempty open interval depending on \((r,\xi)\).
+
+(P3) By (K3), \(H(\theta)-H(0)=\int_0^\theta(\theta-s)\,\partial_\theta^2H(s)\,\dd s\), so by (K4) \(\abs{H(\theta;\kappa,\alpha)-H(0;\kappa,\alpha)}\le2\kappa e^\kappa\theta^2\), and \(\theta^{-2}(H(\theta)-H(0))\to\tfrac12\partial_\theta^2H(0)\) as \(\theta\to0\). Also \(H(\theta)-H(0)=0\) when \(\alpha\in\{0,\pi/4\}\) (K4), and \(\alpha(r,t,\xi)=0\) for \(t\ge\sigma_jr^2+\norm{\xi}^2\), because \(f_\xi(u)\le\norm{u}^2+\norm{\xi}^2\). So the integrand of \(\theta^{-2}[\cE(R_{ij}(\theta))-\cE(I)]\) is dominated by
+\[
+m(r,W)\cdot2\lambda\abs{W}r\,e^{\lambda\abs{W}r}\cdot\one\{t<\sigma_jr^2+\norm{\xi}^2\}=\frac{\lambda\abs{W}r^2}{\pi}\,e^{-(r-\lambda\abs{W})^2/2}\,\one\{t<\sigma_jr^2+\norm{\xi}^2\},
+\]
+whose integral over \(t\) and \(r\) is bounded by a polynomial in \(\abs{W}\) and \(\norm{\xi}\), hence integrable. Dominated convergence gives the formula. By (K3) the integrand \(\partial_\theta^2H(0;\kappa,\alpha)\) is \(\ge0\), and it is \(>0\) on \(\cN\) when \(\kappa>0\). Here \(\kappa=\lambda\abs{W}r>0\) almost surely for \(r>0\); conclude with the claim.
+\end{proof}
+
+\section{Theorem B: second variation and local optimality}\label{sec:B}
+
+Throughout this section \(1\le M\le N-1\). Let \(E_{ij}\) be the matrix unit. For an antisymmetric matrix \(A\) write \(a_{ij}=A_{ij}\) and \(\norm{A}^2=\sum_{i,j}a_{ij}^2\); with \(A=E_{ji}-E_{ij}\) one has \(e^{\theta A}=R_{ij}(\theta)\). For \(t>0\) put
+\[
+p_l(t)=\PP(Y_l^2>t)=\erfc\big(\sqrt{t/(2\sigma_l)}\big),\qquad q_l(t)=\frac{\partial p_l}{\partial\sigma_l}(t)=\sqrt t\,\sigma_l^{-3/2}\,\phi\big(\sqrt{t/\sigma_l}\big),
+\]
+where \(\phi(x)=e^{-x^2/2}/\sqrt{2\pi}\) is the standard normal density; and, for a pair \(i\ne j\), \(K_t=K_t^{ij}=\#\{l\notin\{i,j\}:Y_l^2>t\}\). Note that \(q_l\) is the density of \(\sigma_l\chi^2_3\), where \(\chi^2_3\) is a chi-squared variable with three degrees of freedom. We restate Theorem~\ref{thm:B} with the explicit coefficients.
+
+\begin{namedthm}{B}[full statement; proved]
+Assume \(\sigma_l>0\) for all \(l\) and \(1\le M\le N-1\).
+\begin{enumerate}[(a)]
+\item (Second variation.) There is a constant \(C=C(\sigma,M)\) such that for every antisymmetric \(A\) with \(\norm{A}\le1\),
+\begin{equation}\label{eq:B1}
+\Big\lvert\,\cE(e^{A})-\cE(I)-\sum_{i<j}Q_{ij}\,a_{ij}^2\,\Big\rvert\le C\norm{A}^3,\qquad Q_{ij}=(\sigma_i-\sigma_j)(g_j-g_i)+2(\sigma_i-\sigma_j)^2h_{ij}, \tag{B.1}
+\end{equation}
+where
+\begin{equation}\label{eq:B2}
+g_i=\int_0^\infty q_i\big[\PP(K_t\ge M)+p_j\,\PP(K_t=M-1)\big]\,\dd t,\qquad h_{ij}=\int_0^\infty q_i\,q_j\,\PP(K_t=M-1)\,\dd t . \tag{B.2}
+\end{equation}
+Here \(g_i=\partial\Phi/\partial\sigma_i\) and \(h_{ij}=\partial^2\Phi/\partial\sigma_i\partial\sigma_j\) for \(\Phi(\sigma)=\EE\psi_M(Y)\). The bracket in \(g_i\) equals \(\PP(\#\{l\ne i:Y_l^2>t\}\ge M)\), so \(g_i\) does not depend on \(j\).
+\item (Sign.) \(Q_{ij}=0\) if \(\sigma_i=\sigma_j\), and \(Q_{ij}>0\) if \(\sigma_i\ne\sigma_j\).
+\item (Local optimality.) Let \(G=\{U\in O(N):U\Sigma U^{\top}=\Sigma\}\), the group of orthogonal maps that preserve each eigenspace of \(\Sigma\) (rotations and reflections inside the blocks of equal variances). Then \(\cE=\cE(I)\) on \(G\), and there is a neighbourhood \(\cU\) of \(I\) in \(O(N)\) such that
+\[
+\cE(T)>\cE(I)\qquad\text{for all }T\in\cU\setminus G .
+\]
+If the \(\sigma_l\) are distinct, \(G\) is the finite group of diagonal sign matrices and (after shrinking \(\cU\)) \(\cE(T)>\cE(I)\) for all \(T\in\cU\setminus\{I\}\). By (S1) and (S2) the same holds near every point \(PU\) with \(P\in\cP\), \(U\in G\): \(\cE(T)>\cE(I)\) for \(T\in P\,\cU\,U\setminus PG\).
+\end{enumerate}
+\end{namedthm}
+
+The proof of (a) differentiates the Gaussian integral \(\Phi(C)=\EE\psi_M\) with respect to the covariance \(C\); sign symmetry kills most derivatives at \(\Sigma\), and the heat equation turns the remaining ones into derivatives in the variances. Part (b) identifies \(Q_{ij}\) with the plane second variation of Proposition~\ref{prop:P}. Part (c) follows from (a) and (b) by the inverse function theorem.
+
+\begin{proof}[Proof of (a)]
+Let \(\Phi(C)=\int\psi_M(x)\varphi_C(x)\,\dd x\) for positive definite symmetric \(C\), with \(\varphi_C\) the density of the centred Gaussian law with covariance \(C\); then \(\cE(T)=\Phi(T\Sigma T^{\top})\). As coordinates on symmetric matrices we use the diagonal entries \(C_{ll}\) and, for \(i<j\), \(c_{ij}=C_{ij}=C_{ji}\).
+
+\emph{Step 1 (smoothness).} On a compact subset of the positive definite cone, every partial derivative of \(\varphi_C(x)\) in the entries of \(C\) is bounded by a polynomial in \(\norm{x}\) times \(e^{-c\norm{x}^2}\), and \(\psi_M(x)\le\norm{x}^2\). So \(\Phi\) is \(C^\infty\) and may be differentiated under the integral.
+
+\emph{Step 2 (sign symmetry).} For a diagonal sign matrix \(S\), \(\psi_M(Sx)=\psi_M(x)\) gives \(\Phi(SCS)=\Phi(C)\). The map \(C\mapsto SCS\) is linear, fixes diagonal matrices and the diagonal coordinates, and multiplies \(c_{ij}\) by \(s_is_j\). Differentiating at the diagonal matrix \(\Sigma\): (i) \(\partial\Phi/\partial c_{ij}(\Sigma)=0\) (take \(S\) flipping \(i\) only); (ii) \(\partial^2\Phi/\partial c_{ij}\partial c_{kl}(\Sigma)=0\) for \(\{i,j\}\ne\{k,l\}\) (flip an index lying in exactly one of the two pairs).
+
+\emph{Step 3 (heat equation).} From \(\varphi_C(x)=(2\pi)^{-N}\int\exp(-\mathrm i\,\zeta\cdot x-\tfrac12\zeta^{\top}C\zeta)\,\dd\zeta\) and \(\zeta^{\top}C\zeta=\sum_lC_{ll}\zeta_l^2+2\sum_{i<j}c_{ij}\zeta_i\zeta_j\),
+\[
+\frac{\partial\varphi_C}{\partial C_{ll}}=\frac12\,\frac{\partial^2\varphi_C}{\partial x_l^2},\qquad\frac{\partial\varphi_C}{\partial c_{ij}}=\frac{\partial^2\varphi_C}{\partial x_i\partial x_j}\quad(i<j).
+\]
+Hence \(\partial^2\varphi_C/\partial c_{ij}^2=\partial_i^2\partial_j^2\varphi_C=4\,\partial^2\varphi_C/\partial C_{ii}\partial C_{jj}\), and by Step~1
+\[
+\frac{\partial^2\Phi}{\partial c_{ij}^2}(\Sigma)=4\,\frac{\partial^2\Phi}{\partial C_{ii}\partial C_{jj}}(\Sigma)=4h_{ij},\qquad\frac{\partial\Phi}{\partial C_{ll}}(\Sigma)=g_l ,
+\]
+where \(g_l\) and \(h_{ij}\) are the derivatives of \(\Phi\) restricted to diagonal matrices, that is, of \(\Phi(\sigma)=\EE\psi_M(Y)\).
+
+\emph{Step 4 (expansion).} Write \(V_1=[A,\Sigma]\) and \(V_2=\tfrac12[A,[A,\Sigma]]=\tfrac12[A,V_1]\). Three algebraic facts are needed.
+
+(4a) \emph{Entries.} \(A\) is antisymmetric and \(\Sigma\) is diagonal, so \([A,\Sigma]_{ij}=a_{ij}\sigma_j-\sigma_ia_{ij}=a_{ij}(\sigma_j-\sigma_i)\). Both factors change sign when \(i\) and \(j\) are exchanged, so \(V_1\) is symmetric, and its diagonal is zero. Next, \((AV_1)_{ll}=\sum_ka_{lk}(V_1)_{kl}\) and \((V_1A)_{ll}=\sum_k(V_1)_{lk}a_{kl}=-\sum_ka_{lk}(V_1)_{kl}\), because \(V_1\) is symmetric and \(A\) is antisymmetric. Hence
+\[
+(V_2)_{ll}=\sum_ka_{lk}(V_1)_{kl}=\sum_ka_{lk}\,a_{kl}\,(\sigma_l-\sigma_k)=\sum_ka_{lk}^2(\sigma_k-\sigma_l).
+\]
+
+(4b) \emph{Expansion of \(C(A)=e^A\Sigma e^{-A}\).} Let \(F(s)=e^{sA}\Sigma e^{-sA}\). Then \(F'(s)=[A,F(s)]\), so \(F''=[A,[A,F]]\) and \(F'''=[A,[A,[A,F]]]\). Taylor's formula at \(s=0\) with integral remainder gives
+\[
+C(A)=F(1)=\Sigma+V_1+V_2+R_3,\qquad R_3=\int_0^1\frac{(1-s)^2}2\,F'''(s)\,\dd s .
+\]
+In the operator norm, \(\norm{[A,X]}\le2\norm{A}\norm{X}\) and \(\norm{F(s)}=\norm{\Sigma}\), because \(e^{sA}\) is orthogonal; so \(\norm{R_3}\le\tfrac16(2\norm{A})^3\norm{\Sigma}\). The operator norm of \(A\) is at most the norm \(\norm{A}\) of this section. Thus \(C(A)=\Sigma+V_1+V_2+O(\norm{A}^3)\), with \(V_1=O(\norm{A})\) and \(V_2=O(\norm{A}^2)\).
+
+(4c) \emph{Bookkeeping.} For all real numbers \(g_1,\dots,g_N\),
+\[
+\sum_lg_l\sum_ka_{lk}^2(\sigma_k-\sigma_l)=\sum_{i<j}a_{ij}^2(\sigma_i-\sigma_j)(g_j-g_i).
+\]
+Indeed, the terms with \(k=l\) vanish. For each \(i<j\), group the two ordered pairs \((l,k)=(i,j)\) and \((l,k)=(j,i)\). Since \(a_{ji}^2=a_{ij}^2\), together they contribute \(a_{ij}^2\big[g_i(\sigma_j-\sigma_i)+g_j(\sigma_i-\sigma_j)\big]=a_{ij}^2(\sigma_i-\sigma_j)(g_j-g_i)\).
+
+\emph{Taylor expansion of \(\Phi\).} Apply Taylor's formula for the \(C^3\) function \(\Phi\) at \(\Sigma\) to the increment \(C(A)-\Sigma=V_1+V_2+R_3\), which is \(O(\norm{A})\):
+\[
+\Phi(C(A))-\Phi(\Sigma)=D\Phi(\Sigma)[V_1]+D\Phi(\Sigma)[V_2]+\tfrac12D^2\Phi(\Sigma)[V_1,V_1]+O(\norm{A}^3).
+\]
+The first term vanishes by Step~2(i), because \(V_1\) has zero diagonal. In the second term only the diagonal of \(V_2\) contributes, again by Step~2(i); by Step~3 and (4a) the term equals \(\sum_lg_l(V_2)_{ll}=\sum_lg_l\sum_ka_{lk}^2(\sigma_k-\sigma_l)\). In the third term only the squares \((V_1)_{ij}^2\) with \(i<j\) survive, by Step~2(ii); by Step~3 and (4a) the term equals \(\tfrac12\sum_{i<j}4h_{ij}\cdot a_{ij}^2(\sigma_j-\sigma_i)^2\). Therefore
+\[
+\Phi(C(A))-\Phi(\Sigma)=\sum_lg_l\sum_ka_{lk}^2(\sigma_k-\sigma_l)+\frac12\sum_{i<j}a_{ij}^2(\sigma_j-\sigma_i)^2\cdot4h_{ij}+O(\norm{A}^3),
+\]
+and by (4c) this is \eqref{eq:B1}. The remainder is uniform on \(\norm{A}\le1\), because \(A\mapsto\Phi(C(A))\) is \(C^\infty\) on a neighbourhood of that compact ball.
+
+\emph{Step 5 (formulas \eqref{eq:B2}).} By \eqref{eq:21} and Tonelli's theorem, \(\Phi(\sigma)=\int_0^\infty\EE(B_t-M)_+\,\dd t\) with \(B_t=K_t+\one\{Y_i^2>t\}+\one\{Y_j^2>t\}\), a sum of three independent terms. By \eqref{eq:22}, applied with \(K=K_t\) and \(b=\one\{Y_i^2>t\}+\one\{Y_j^2>t\}\), which is independent of \(K_t\), with \(\EE b=p_i+p_j\) and \(\PP(b=2)=p_ip_j\),
+\[
+\EE(B_t-M)_+=\EE(K_t-M)_++(p_i+p_j)\,\PP(K_t\ge M)+p_ip_j\,\PP(K_t=M-1),
+\]
+and \(K_t\) does not depend on \(\sigma_i,\sigma_j\). Differentiate in \(\sigma_i\), then in \(\sigma_j\), under \(\int\dd t\), using \(\partial p_l/\partial\sigma_l=q_l\): for \(\sigma_i,\sigma_j\) in a compact subset of \((0,\infty)\), \(q_i\le c\sqrt t\,e^{-c't}\) and \(q_iq_j\le c\,t\,e^{-c't}\), and all probabilities lie in \([0,1]\). This gives \eqref{eq:B2}. The remark after \eqref{eq:B2} holds because \(K_t+\one\{Y_j^2>t\}\ge M\) if and only if either \(K_t\ge M\), or \(K_t=M-1\) and \(Y_j^2>t\); these two events are disjoint, and \(K_t\) is independent of \(Y_j\).
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+If \(\sigma_i=\sigma_j\), \eqref{eq:B1} gives \(Q_{ij}=0\). Let \(\sigma_i\ne\sigma_j\). Since \(Q_{ij}=Q_{ji}\), assume \(\sigma_i>\sigma_j\). Apply (a) to \(\theta(E_{ji}-E_{ij})\): \(\cE(R_{ij}(\theta))=\cE(I)+Q_{ij}\theta^2+O(\abs{\theta}^3)\). Hence \(Q_{ij}=Q^{\mathrm{pl}}_{ij}\) of Proposition~\ref{prop:P}(P3), which is positive because \(n_+=N-2\ge M-1\). (A second, independent proof is Proposition~\ref{prop:B2} below.)
+\end{proof}
+
+\begin{proof}[Proof of (c)]
+\(\cE(U)=\cE(I)\) for \(U\in G\) by (S2). \(G\) is a closed subgroup of \(O(N)\) (a product of orthogonal groups of the eigenspaces) with Lie algebra \(\mathfrak g=\{A:[A,\Sigma]=0\}=\spn\{E_{ji}-E_{ij}:\sigma_i=\sigma_j\}\), since \([A,\Sigma]_{ij}=a_{ij}(\sigma_j-\sigma_i)\). Let \(\mathfrak m=\spn\{E_{ji}-E_{ij}:\sigma_i\ne\sigma_j\}\), so that \(\mathfrak{so}(N)=\mathfrak m\oplus\mathfrak g\). The map \(\mathfrak m\times G\to O(N)\), \((A,U)\mapsto e^AU\), has differential \((A,B)\mapsto A+B\) at \((0,I)\), an isomorphism onto \(\mathfrak{so}(N)\). By the inverse function theorem, for every \(\varepsilon>0\) there is a neighbourhood \(\cU_\varepsilon\) of \(I\) in \(O(N)\) each of whose elements is \(e^AU\) with \(A\in\mathfrak m\), \(\norm{A}<\varepsilon\) and \(U\in G\). If all variances coincide, then \(G=O(N)\) and the claim holds trivially; otherwise the set \(\{(i,j):\sigma_i\ne\sigma_j\}\) is nonempty. For such \(T\), by (S2) and (a), with \(c=\min\{Q_{ij}:\sigma_i\ne\sigma_j\}>0\) (positive by (b)),
+\[
+\cE(T)-\cE(I)=\cE(e^A)-\cE(I)\ \ge\ \tfrac c2\norm{A}^2-C\norm{A}^3 ,
+\]
+using \(\sum_{i<j}a_{ij}^2=\tfrac12\norm{A}^2\) and \(a_{ij}=0\) when \(\sigma_i=\sigma_j\). This is positive if \(0<\norm{A}<\varepsilon:=\min(1,c/(2C))\). If \(T\notin G\) then \(A\ne0\). Take \(\cU=\cU_\varepsilon\). For distinct variances \(G\) is finite, so \(\cU\) can be shrunk to meet \(G\) only in \(I\). The last sentence of (c) follows from \(\cE(PTU)=\cE(T)\).
+\end{proof}
+
+\begin{namedprop}{B2}[probabilistic form; second proof of (b); proved]\label{prop:B2}
+Under the assumptions of Theorem~\ref{thm:B}, let \(U_1,U_2\) be independent \(\chi^2_3\) variables, independent of \(Y\); let \(V_i=\sigma_iU_1\), \(V_j=\sigma_jU_2\), and \(w_l=Y_l^2\) for \(l\ne i,j\); and let \(S\) be the set of indices of the \(N-M\) smallest among these \(N\) independent variables. Then
+\[
+Q_{ij}=(\sigma_i-\sigma_j)\,\big[\PP(j\in S)-\PP(i\in S)\big],
+\]
+and \(\PP(j\in S)>\PP(i\in S)\) when \(\sigma_i>\sigma_j\).
+\end{namedprop}
+\begin{proof}
+Almost surely there are no ties. \(i\in S\) if and only if at least \(M\) of the other \(N-1\) variables exceed \(V_i\), and \(V_i\) has density \(q_i\). So \(\PP(i\in S)=\int q_i[\PP(K_t\ge M)+\bar Q_j\,\PP(K_t=M-1)]\,\dd t\) with \(\bar Q_l(t)=\PP(\sigma_l\chi_3^2>t)\). Compare with \eqref{eq:B2}: \(\PP(i\in S)-g_i=\int q_i(\bar Q_j-p_j)\,\PP(K_t=M-1)\,\dd t\). Now \(\PP(\chi^2_3>x)-\PP(\chi^2_1>x)=2\sqrt x\,\phi(\sqrt x)\): both sides vanish at \(x=0\) and have derivative \((x^{-1/2}-x^{1/2})\phi(\sqrt x)\). That is, \(\bar Q_l-p_l=2\sigma_lq_l\). Hence \(\PP(i\in S)-g_i=2\sigma_jh_{ij}\), likewise \(\PP(j\in S)-g_j=2\sigma_ih_{ij}\), and subtracting gives \(\PP(j\in S)-\PP(i\in S)=g_j-g_i+2(\sigma_i-\sigma_j)h_{ij}\). Multiply by \(\sigma_i-\sigma_j\) and compare with \eqref{eq:B1}.
+
+\emph{Positivity by swapping.} Let \(\sigma_i>\sigma_j\), \(\Omega_1=\{i\in S,j\notin S\}\) and \(\Omega_2=\{j\in S,i\notin S\}\); then \(\PP(j\in S)-\PP(i\in S)=\PP(\Omega_2)-\PP(\Omega_1)\). The swap \((U_1,U_2)\mapsto(U_2,U_1)\) preserves the law. On \(\Omega_1\): \(V_i<V_j\), so \(\sigma_iU_1<\sigma_jU_2\le\sigma_iU_2\) and \(U_1<U_2\); moreover \(\#\{l:w_l>V_i\}\ge M-1\) and \(\#\{l:w_l>V_j\}\le M-1\). After the swap, \(V_j'=\sigma_jU_1<V_i\) and \(V_i'=\sigma_iU_2>V_j\), so \(j\in S'\) (at least \(1+(M-1)\) variables exceed \(V_j'\)) and \(i\notin S'\) (at most \(M-1\) exceed \(V_i'\)). So the swap maps \(\Omega_1\) into \(\Omega_2\cap\{U_1>U_2\}\), and \(\PP(\Omega_1)\le\PP(\Omega_2\cap\{U_1>U_2\})\). Finally \(\Omega_2\cap\{U_1<U_2\}\) has positive probability: it contains the event that \(U_1<U_2<(\sigma_i/\sigma_j)U_1\), exactly \(M-1\) of the \(w_l\) exceed \(V_i\), and the other \(N-M-1\) are smaller than \(V_j\) (all \(\sigma_l>0\), and \(0\le M-1\le N-2\)).
+\end{proof}
+
+The next proposition treats spectra with zero variances, for single plane rotations.
+
+\begin{namedprop}{B3}[degenerate spectra; proved]\label{prop:B3}
+Let \(\sigma\in[0,\infty)^N\), \(1\le M\le N-1\), and let \(\rho=\#\{l:\sigma_l>0\}\) be the rank of \(\Sigma\). For \(i\ne j\) define the plane second variation \(Q^{\mathrm{pl}}_{ij}=\lim_{\theta\to0}\theta^{-2}[\cE(R_{ij}(\theta))-\cE(I)]\).
+\begin{enumerate}[(i)]
+\item If \(\sigma_i=\sigma_j\): \(\cE(R_{ij}(\theta))\) is constant and \(Q^{\mathrm{pl}}_{ij}=0\).
+\item If \(\sigma_i>\sigma_j>0\): the limit exists; \(Q^{\mathrm{pl}}_{ij}>0\) if \(\rho\ge M+1\); and if \(\rho\le M\), then \(\cE(R_{ij}(\theta))=0\) for all \(\theta\), so \(Q^{\mathrm{pl}}_{ij}=0\).
+\item If \(\sigma_i>\sigma_j=0\): the limit exists and
+\[
+Q^{\mathrm{pl}}_{ij}=\EE\big[\sigma_iW^2\,\one\{\tau_{M-1}>0,\ \tau_M<\sigma_iW^2\}\big],
+\]
+where \(W\) is standard normal and independent of \((Y_l)_{l\ne i,j}\), \(\tau_0=\infty\), \(\tau_k\) is the \(k\)-th largest of the \(Y_l^2\), \(l\notin\{i,j\}\), for \(1\le k\le N-2\), and \(\tau_k=0\) for \(k>N-2\). Consequently \(Q^{\mathrm{pl}}_{ij}>0\) if \(\rho\ge M\); and if \(\rho\le M-1\), then \(\cE(R_{ij}(\theta))=0\) for all \(\theta\).
+\end{enumerate}
+\end{namedprop}
+
+So for \(\sigma_i\ne\sigma_j\), \(Q^{\mathrm{pl}}_{ij}>0\) exactly when \(\rho\ge M+1\) (both variances positive) or \(\rho\ge M\) (one of them zero). When all variances are positive, \(Q^{\mathrm{pl}}_{ij}=Q_{ij}\), and this is Theorem~\ref{thm:B}(b). \emph{Example:} \(\sigma=(2,1,0)\), \(M=2\) (so \(\rho=2\)). Then \(Q^{\mathrm{pl}}_{12}=0\) although \(\sigma_1\ne\sigma_2\), since \(X_3=0\) along \(R_{12}(\theta)\) and \(\cE(R_{12}(\theta))=0\); while \(Q^{\mathrm{pl}}_{13}=2\) and \(Q^{\mathrm{pl}}_{23}=1\) by (iii) (there \(\tau_1>0\) and \(\tau_2=0\) almost surely). Formula \eqref{eq:B1}--\eqref{eq:B2} evaluated at this spectrum for the pair \((1,2)\) also gives \(0\) (\(K_t=0\) and \(M=2\), so every integrand vanishes). The hypothesis that all variances are positive in Theorem~\ref{thm:B}(b),(c) therefore cannot be dropped. Proposition~\ref{prop:B3} concerns single plane rotations only; the expansion \eqref{eq:B1} and local optimality at a degenerate \(\Sigma\) with \(\rho\ge M+1\) are not addressed (Section~\ref{sec:open}).
+
+\begin{proof}
+(i) is (S2). (ii) Existence and the case \(\rho\ge M+1\) (that is, \(n_+=\rho-2\ge M-1\)) are Proposition~\ref{prop:P}(P3). If \(\rho\le M\), then \(X=R_{ij}(\theta)Y\) has at least \(N-\rho\ge N-M\) zero coordinates, so \(\psi_M(X)=0\).
+
+(iii) If \(\rho\le M-1\), then \(X\) has at most \(\rho+1\le M\) nonzero coordinates and \(\psi_M(X)=0\). In general \(Y_j=0\), so \(X_i=Y_i\cos\theta\) and \(X_j=Y_i\sin\theta\). Let \(a=Y_i^2\) (which has the law of \(\sigma_iW^2\)), \(0\le\theta\le\pi/4\), \(s=a\sin^2\theta\le c=a\cos^2\theta\), and \(K_t=\#\{l\ne i,j:Y_l^2>t\}\), so that \(\{t>0:K_t\ge k\}=(0,\tau_k)\). By \eqref{eq:21} and \eqref{eq:22},
+\begin{align*}
+\psi_M(X)&=C_0+\min(c,\tau_M)+\min(s,\tau_M)+\big[\min(s,\tau_{M-1})-\min(s,\tau_M)\big]\\
+&=C_0+\min(a-s,\tau_M)+\min(s,\tau_{M-1}),
+\end{align*}
+with \(C_0=\int(K_t-M)_+\,\dd t\) not depending on \(\theta\). So \(D(\theta):=\psi_M(X(\theta))-\psi_M(X(0))=\min(a-s,\tau_M)-\min(a,\tau_M)+\min(s,\tau_{M-1})\), whence \(\abs{D(\theta)}\le s\le a\theta^2\). As \(\theta\downarrow0\), \(s/\theta^2\to a\), and \(D(\theta)/\theta^2\to a\,[\one\{\tau_{M-1}>0\}-\one\{\tau_M>a\}]=a\,\one\{\tau_{M-1}>0,\tau_M<a\}\) whenever \(\tau_M\ne a\) (note that \(\tau_M>a>0\) forces \(\tau_{M-1}>0\)), which holds almost surely. Dominated convergence (\(\EE a=\sigma_i\)) and evenness in \(\theta\) give the formula. Finally, \(\tau_{M-1}>0\) almost surely if \(M-1\le\rho-1\), and \(\tau_{M-1}=0\) almost surely otherwise; and given the other coordinates, \(\{\sigma_iW^2>\tau_M\}\) has positive probability.
+\end{proof}
+
+\begin{namedrem}{B3\('\)}[non-smoothness; proved]\label{rem:nonsmooth}
+In case (iii) of Proposition~\ref{prop:B3} the function \(\theta\mapsto\cE(R_{ij}(\theta))\) need not be three times differentiable at \(0\), which is why \(Q^{\mathrm{pl}}\) is defined as a limit. Example: \(\sigma=(2,1,0)\), \(M=2\), the pair \((1,3)\). Here \(\psi_2(x)=\min_lx_l^2\) and \(Y_3=0\). For \(\abs{\theta}<\pi/4\), with \(s=\sin^2\theta<1/2\), \(a=Y_1^2\) and \(c=Y_2^2\), we get \(\psi_2(R_{13}(\theta)Y)=\min((1-s)a,c,sa)=\min(sa,c)\). Since \(a\) and \(c\) are independent, \(\cE(R_{13}(\theta))=\EE\min(sa,c)=s\,\EE a-\EE g(sa)\) with \(g(u)=\EE(u-c)_+=\int_0^u\PP(c\le x)\,\dd x=\int_0^u\erf(\sqrt{x/2})\,\dd x\). From \(0\le2z/\sqrt\pi-\erf(z)\le2z^3/(3\sqrt\pi)\) for \(z\ge0\) we get \(g(u)=\tfrac23\sqrt{2/\pi}\,u^{3/2}-r(u)\) with \(0\le r(u)\le\tfrac{\sqrt2}{15\sqrt\pi}u^{5/2}\). With \(\EE a=2\), \(\EE a^{3/2}=\EE\abs{Y_1}^3=8/\sqrt\pi\) and \(\EE a^{5/2}<\infty\), this gives
+\[
+\cE(R_{13}(\theta))=2\sin^2\theta-\tfrac{16\sqrt2}{3\pi}\abs{\sin\theta}^3+O(\abs{\theta}^5)=2\theta^2-\tfrac{16\sqrt2}{3\pi}\abs{\theta}^3+O(\theta^4).
+\]
+If the function were three times differentiable at \(0\), Taylor's formula with Peano remainder would give \(c_3\theta^3+o(\abs{\theta}^3)\) for the cubic part, with one constant \(c_3\) for both signs of \(\theta\). But the expansion gives \(-\tfrac{16\sqrt2}{3\pi}\theta^3\) for \(\theta>0\) and \(+\tfrac{16\sqrt2}{3\pi}\theta^3\) for \(\theta<0\).
+\end{namedrem}
+
+\begin{namedrem}{7.1}[check at \(N=2\), \(M=1\); proved]\label{rem:71}
+Polar coordinates give
+\[
+\Phi(\sigma_1,\sigma_2)=\EE\min(Y_1^2,Y_2^2)=\tfrac2\pi\Big[\sigma_2\arctan\sqrt{\sigma_1/\sigma_2}+\sigma_1\arctan\sqrt{\sigma_2/\sigma_1}-\sqrt{\sigma_1\sigma_2}\Big],
+\]
+hence \(g_1=\tfrac2\pi\big[\arctan\sqrt{\sigma_2/\sigma_1}-\sqrt{\sigma_1\sigma_2}/(\sigma_1+\sigma_2)\big]\) and \(h_{12}=\tfrac2\pi\sqrt{\sigma_1\sigma_2}/(\sigma_1+\sigma_2)^2\) (the latter also directly from \eqref{eq:B2}, where \(K_t\equiv0\)), and
+\[
+Q_{12}=\frac2\pi(\sigma_1-\sigma_2)\Big[\arctan\sqrt{\sigma_1/\sigma_2}-\arctan\sqrt{\sigma_2/\sigma_1}\Big]+\frac4\pi\,\frac{(\sigma_1-\sigma_2)^2\sqrt{\sigma_1\sigma_2}}{(\sigma_1+\sigma_2)^2}.
+\]
+Both terms are positive for \(\sigma_1\ne\sigma_2\). As \(\sigma_2\to0\) the expression tends to \(\sigma_1\), in agreement with Proposition~\ref{prop:B3}(iii). No result depends on this remark.
+\end{namedrem}
+
+\emph{Credit for Theorem~\ref{thm:B}.} We did not find a second-variation analysis of this problem in the sources we could read. An explicit second variation at a conjectured extremal configuration was used for the related problem of Gaussian minima over correlation matrices in \cite{zen23453252}. The positivity proof rests, through Proposition~\ref{prop:P}, on Lemma~\ref{lem:1a} and on the polar representation of Lemma~\ref{lem:1b} (Pinelis's two-dimensional step). The heat-equation identities of Step~3 are classical (Section~\ref{subsec:credit}).
+
+\section{Dimension three: Theorems A and D}\label{sec:N3}
+
+This section proves Theorem~\ref{thm:A} and Theorem~\ref{thm:D}. Section~\ref{subsec:reduction} reduces both to an inequality for weighted great circles (Lemmas~\ref{lem:5} and~\ref{lem:6}). Section~\ref{subsec:uniform} proves that inequality for a uniform weight by Jensen's inequality (Lemma~\ref{lem:7}), which gives Theorem~\ref{thm:A}. Section~\ref{subsec:cap} proves it for every weight (Proposition~\ref{prop:CAP}), and Section~\ref{subsec:D} concludes Theorem~\ref{thm:D}. Section~\ref{subsec:audit} records points of care in the reduction.
+
+\subsection{Notation}\label{subsec:notation}
+\(S^2\) is the unit sphere of \(\R^3\), and \(w(u)=u^2=(u_1^2,u_2^2,u_3^2)\). A Borel function \(F:S^2\to[0,\infty]\) is \emph{\(\prec\)-monotone} if \(F(u)\ge F(u')\) whenever \(w(u)\prec w(u')\). A \emph{frame} is an orthonormal pair \(\tau=(t_1,t_2)\) in \(\R^3\), and \(u_\tau(t)=\cos t\cdot t_1+\sin t\cdot t_2\) parametrizes its great circle. For \(\kappa\ge0\), \(\mu_{\tau,\kappa}\) is the law of \(u_\tau(t)\) when \(t\) has the density
+\[
+\omega_\kappa(t)=e^{\kappa\cos^2t}\Big/\int_0^{2\pi}e^{\kappa\cos^2s}\,\dd s\qquad\text{on }[0,2\pi).
+\]
+The reference frame is \(\tau_0=(e_1,e_2)\), with circle \(C_0=\{u_3=0\}\). For \(m\in[1/2,1]\), \(K_m=\{u\in S^2:\max_iu_i^2\ge m\}\) is the union of six caps around \(\pm e_i\), and \(\rho_0=\rho_0(m)=\arccos\sqrt m\in[0,\pi/4]\) is their angular radius.
+
+\begin{definition}[circle-arc inequality]\label{def:cap}
+\(\mathrm{CAP}_\kappa(m)\) is the statement: \(\mu_{\tau,\kappa}(K_m)\le\mu_{\tau_0,\kappa}(K_m)\) for every frame \(\tau\). Explicitly: for every orthonormal pair \((t_1,t_2)\) in \(\R^3\),
+\begin{multline*}
+\int_0^{2\pi}\one\Big\{\max_{i\le3}\big((t_1)_i\cos t+(t_2)_i\sin t\big)^2\ge m\Big\}\,e^{\kappa\cos^2t}\,\dd t\\
+\le\ \int_0^{2\pi}\one\big\{\max(\cos^2t,\sin^2t)\ge m\big\}\,e^{\kappa\cos^2t}\,\dd t .
+\end{multline*}
+\end{definition}
+
+\subsection{Reduction to circles}\label{subsec:reduction}
+
+\begin{namedlem}{5}[reduction to circles; proved]\label{lem:5}
+Let \(N=3\), \(\sigma_1\ge\sigma_2>\sigma_3=b\ge0\), \(\alpha^2=\sigma_1-b\) and \(\beta^2=\sigma_2-b\) (so \(\alpha\ge\beta>0\)). Let \(f:\R^3\to[0,\infty]\) be Borel and Schur\(^2\)-concave, and \(H_b(x)=\EE f(\sqrt b\,Z+x)\). Then for every \(T\in O(3)\),
+\begin{gather*}
+\EE f(TY)=\int_0^\infty\Big[\int_{S^2}H_b(ru)\,\dd\mu_{\tau(T),\kappa(r)}(u)\Big]\nu(\dd r),\\
+\tau(T)=(Te_1,Te_2),\qquad\kappa(r)=\frac{r^2}2\big(\beta^{-2}-\alpha^{-2}\big)\ge0,
+\end{gather*}
+where the probability measure \(\nu\) on \((0,\infty)\) does not depend on \(T\). For each \(r\), \(u\mapsto H_b(ru)\) is Borel and \(\prec\)-monotone on \(S^2\).
+\end{namedlem}
+\begin{proof}
+\(Y\) has the law of \(\sqrt b\,Z+\eta\) with \(\eta=(\alpha\zeta_1,\beta\zeta_2,0)\), where \(\zeta_1,\zeta_2\) are independent standard normal variables, independent of \(Z\); indeed the covariance is \(bI+\diag(\alpha^2,\beta^2,0)=\Sigma\). Since \((TZ,\eta)\) has the law of \((Z,\eta)\), \(\EE f(TY)=\EE f(\sqrt b\,Z+T\eta)=\EE H_b(T\eta)\) (Tonelli). Write \((\alpha\zeta_1,\beta\zeta_2)=r(\cos t,\sin t)\); then \(T\eta=r\cos t\cdot Te_1+r\sin t\cdot Te_2=r\cdot u_{\tau(T)}(t)\). Since \(\alpha,\beta>0\), the pair \((r,t)\) has density
+\[
+\frac r{2\pi\alpha\beta}\exp\Big(-\frac{r^2\cos^2t}{2\alpha^2}-\frac{r^2\sin^2t}{2\beta^2}\Big)=\frac r{2\pi\alpha\beta}\,e^{-r^2/(2\beta^2)}\,e^{\kappa(r)\cos^2t},
+\]
+using \(\cos^2t/\alpha^2+\sin^2t/\beta^2=\beta^{-2}-\cos^2t\cdot(\beta^{-2}-\alpha^{-2})\). So, given \(r\), the angle \(t\) has density \(\omega_{\kappa(r)}\), and the law \(\nu\) of \(r\) does not involve \(T\). Monotonicity: \(H_b\) is Borel (Tonelli) and Schur\(^2\)-concave (Lemma~\ref{lem:2} with \(s=\sqrt b\); for \(b=0\), \(H_0=f\)), and \(w(u)\prec w(u')\) implies \((ru)^2\prec(ru')^2\).
+\end{proof}
+
+\begin{namedlem}{6}[caps suffice; proved]\label{lem:6}
+Fix \(\kappa\ge0\). If \(\mathrm{CAP}_\kappa(m)\) holds for every \(m\in(1/2,1)\), then for every frame \(\tau\) and every Borel \(\prec\)-monotone \(F:S^2\to[0,\infty]\),
+\begin{equation}\label{eq:81}
+\int F\,\dd\mu_{\tau,\kappa}\ \ge\ \int F\,\dd\mu_{\tau_0,\kappa}. \tag{8.1}
+\end{equation}
+Conversely, \eqref{eq:81} for \(F=1-\one_{K_m}\), which is \(\prec\)-monotone, is \(\mathrm{CAP}_\kappa(m)\).
+\end{namedlem}
+\begin{proof}
+By the layer-cake formula \(\int F\,\dd\mu=\int_0^\infty\mu(\{F>s\})\,\dd s\), it suffices to prove \(\mu_{\tau,\kappa}(A)\ge\mu_{\tau_0,\kappa}(A)\) for every Borel set \(A\subseteq S^2\) such that \(u'\in A\) and \(w(u)\prec w(u')\) imply \(u\in A\); the sets \(\{F>s\}\) are of this kind. If \(A\cap C_0=\emptyset\), the right side is \(0\). Otherwise let \(m^{\ast}=\sup\{\max w(u):u\in A\cap C_0\}\in[1/2,1]\); on \(C_0\), \(w=(x,1-x,0)\), so \(\max w\ge1/2\).
+
+\emph{Claim:} if \(u_0\in C_0\) and \(u\in S^2\) with \(\max w(u)\le\max w(u_0)\), then \(w(u)\prec w(u_0)\). Indeed, the largest entry of \(w(u)\) is at most that of \(w(u_0)\); the sum of the two largest entries of \(w(u)\) is at most \(1\), which is the sum of the two largest entries of \(w(u_0)\); and both vectors sum to \(1\).
+
+By the claim and the definition of the supremum, \(\{u\in S^2:\max w(u)<m^{\ast}\}\subseteq A\); and \(A\cap C_0\subseteq\{\max w\le m^{\ast}\}\). Both measures are absolutely continuous with respect to arc length on their circles, \(\mu_{\tau_0,\kappa}\) is carried by \(C_0\), and \(\{\max w=m^{\ast}\}\cap C_0\) is finite. Therefore
+\[
+\mu_{\tau,\kappa}(A)\ \ge\ 1-\mu_{\tau,\kappa}(K_{m^{\ast}}),\qquad\mu_{\tau_0,\kappa}(A)\ \le\ 1-\mu_{\tau_0,\kappa}(K_{m^{\ast}}).
+\]
+It remains to see \(\mu_{\tau,\kappa}(K_{m^{\ast}})\le\mu_{\tau_0,\kappa}(K_{m^{\ast}})\). For \(m^{\ast}\in(1/2,1)\) this is the hypothesis. For \(m^{\ast}=1/2\) the right side is \(1\). For \(m^{\ast}=1\), \(K_1\) is finite and the left side is \(0\). The converse: \(\max w\) is nondecreasing for \(\prec\), so \(\{\max w<m\}\) is a set of the kind above.
+\end{proof}
+
+\subsection{The uniform weight, and Theorem A}\label{subsec:uniform}
+
+\begin{namedlem}{7}[the circle-arc inequality for \(\kappa=0\), by Jensen's inequality; proved]\label{lem:7}
+For every \(m\in(1/2,1)\) and every frame \(\tau\) with unit normal \(n=t_1\times t_2\),
+\begin{gather*}
+\mu_{\tau,0}(K_m)=\frac2\pi\sum_{i=1}^3g_m(n_i^2)\ \le\ \frac2\pi\cdot2\rho_0=\mu_{\tau_0,0}(K_m),\\
+g_m(s)=\begin{cases}\arccos\sqrt{m/(1-s)},&0\le s\le1-m,\\ 0,&1-m<s\le1.\end{cases}
+\end{gather*}
+\end{namedlem}
+\begin{proof}
+\emph{Formula.} The matrix with columns \(t_1,t_2,n\) is orthogonal, so its rows are unit vectors: \((t_1)_i^2+(t_2)_i^2=1-n_i^2=:v_i\). Hence
+\begin{equation}\label{eq:82}
+u_\tau(t)_i=(t_1)_i\cos t+(t_2)_i\sin t=\sqrt{v_i}\,\cos(t-\varphi_i)\quad\text{for some angle }\varphi_i. \tag{8.2}
+\end{equation}
+The set \(\{t\in[0,2\pi):u_\tau(t)_i^2\ge m\}\) is empty if \(v_i<m\); otherwise it is \(\{\abs{\cos(t-\varphi_i)}\ge\sqrt{m/v_i}\}\), of measure \(4\arccos\sqrt{m/v_i}=4g_m(n_i^2)\). For \(m>1/2\) the three sets are pairwise disjoint, since two squares \(\ge m\) would sum to more than \(1\). Divide by \(2\pi\). For \(\tau_0\): \(n^2=(0,0,1)\), \(g_m(0)=\rho_0\) and \(g_m(1)=0\).
+
+\emph{Inequality.} \(g_m\ge0\) is nonincreasing, so \(g_m\le g_m(0)=\rho_0\). If at most two of the \(n_i^2\) are \(<1-m\), at most two terms are nonzero and \(\sum_ig_m(n_i^2)\le2\rho_0\). Otherwise all \(n_i^2<1-m\); then \(1=\sum n_i^2<3(1-m)\), so \(m<2/3\). On \([0,1-m)\), with \(x=\sqrt{m/(1-s)}\in[\sqrt m,1)\), one computes \(\dd x/\dd s=x^3/(2m)\), \(g_m'=-x^3/(2m\sqrt{1-x^2})\) and
+\[
+g_m''(s)=-\frac{x^5\,(3-2x^2)}{4m^2\,(1-x^2)^{3/2}}<0 ,
+\]
+so \(g_m\) is concave on \([0,1-m)\), and Jensen's inequality gives \(\sum_ig_m(n_i^2)\le3g_m(1/3)=3\arccos\sqrt{3m/2}\). Finally, for \(m\in(1/2,2/3)\), that is, \(\rho=\rho_0\in(\arccos\sqrt{2/3},\pi/4)\), let \(\ell(\rho)=3\arccos(\sqrt{3/2}\cos\rho)-2\rho\). Then \(\ell(\pi/4)=3\cdot\pi/6-\pi/2=0\) and
+\[
+\ell'(\rho)=\frac{3\sqrt{3/2}\,\sin\rho}{\sqrt{1-\tfrac32\cos^2\rho}}-2>0\iff\tfrac{27}2\sin^2\rho>4-6\cos^2\rho\iff\tfrac{15}2\sin^2\rho+2>0 .
+\]
+(The first equivalence squares two positive quantities; the second is the identity \(\tfrac{27}2\sin^2\rho-4(1-\tfrac32\cos^2\rho)=\tfrac{15}2\sin^2\rho+2\).) So \(\ell\) is increasing and \(\ell(\rho_0)<0\), that is, \(3g_m(1/3)<2\rho_0\).
+\end{proof}
+
+The last step of this proof is the inequality \(F(m)<0\) for \(m\in(1/2,2/3]\), where \(F(m)=3\arccos\sqrt{3m/2}-2\arccos\sqrt m=\ell(\rho_0(m))\). Two further hand proofs of it follow; they are recorded because two of the certificate rows of Section~\ref{sec:compver} implement them.
+
+\emph{A second proof of \(F<0\) on \((1/2,2/3]\) (proved).} Let \(a=\sqrt{3m/2}\in(\sqrt3/2,1]\), \(\vartheta_1=\arccos a\in[0,\pi/6)\) and \(\vartheta_2=\arccos\sqrt m=\rho_0\in(0,\pi/4)\). Then \(3\vartheta_1\) and \(2\vartheta_2\) lie in \([0,\pi/2)\), where the cosine is decreasing. So \(3\vartheta_1<2\vartheta_2\) if and only if \(\cos3\vartheta_1>\cos2\vartheta_2\), that is, \(4a^3-3a>2m-1\). Since \(4a^2=6m\), we get \(4a^3-3a-(2m-1)=a(6m-3)-(2m-1)=(2m-1)(3a-1)\), which is positive because \(m>1/2\) and \(a>1/3\).
+
+\emph{A third proof (proved).} For \(0<m<2/3\) and \(c\in\{1,3/2\}\), \(\frac{\dd}{\dd m}\arccos\sqrt{cm}=-\sqrt c/(2\sqrt m\sqrt{1-cm})\), so
+\[
+F'(m)=-\frac{3\sqrt{3/2}}{2\sqrt m\,\sqrt{1-3m/2}}+\frac{1}{\sqrt m\,\sqrt{1-m}} .
+\]
+Both terms are finite, so \(F'(m)<0\) if and only if \(1/\sqrt{m(1-m)}<3\sqrt{3/2}/(2\sqrt{m(1-3m/2)})\). Both sides are positive; squaring and clearing the positive denominators gives the equivalent inequality \(8m(1-3m/2)<27m(1-m)\), that is, \(m(19-15m)>0\), which holds on \((0,2/3)\) because \(19-15m>9\) there. So \(F'<0\) on \((0,2/3)\). Since \(F\) is continuous on \([1/2,2/3]\), the mean value theorem gives \(F(m)<F(1/2)\) for \(m\in(1/2,2/3]\), and \(F(1/2)=3\cdot\pi/6-2\cdot\pi/4=0\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+By relabelling (Section~\ref{sec:setting}) let \(\sigma=(a,a,b)\). If \(a=b\), every \(T\) gives the same value. If \(a>b\), Lemma~\ref{lem:5} applies with \(\alpha=\beta\), so \(\kappa(r)=0\) for all \(r\): \(\EE f(TY)=\int[\int H_b(ru)\,\dd\mu_{\tau(T),0}(u)]\,\nu(\dd r)\), and the same with \(\tau_0\) for \(T=I\). For each \(r\), \(u\mapsto H_b(ru)\) is Borel and \(\prec\)-monotone; so by Lemma~\ref{lem:6} (with \(\kappa=0\)), whose hypothesis is Lemma~\ref{lem:7}, the inner integral for \(\tau(T)\) is at least the one for \(\tau_0\). Integrate over \(r\). For \(\cE\) take \(f=\psi_M\) (Lemma~\ref{lem:3}).
+\end{proof}
+
+Theorem~\ref{thm:A} is a special case of Theorem~\ref{thm:D}. It is kept as a separate statement because its proof is shorter and independent of Lemmas~\ref{lem:8}--\ref{lem:11}: it uses only Lemmas~\ref{lem:2}, \ref{lem:5}, \ref{lem:6} and~\ref{lem:7}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:A1}]
+Up to relabelling, the spectrum is \((a,a,b)\) with \(a\ge b\) (Theorem~\ref{thm:A}) or \((a,b,b)\) with \(a\ge b\) (Theorem~\ref{thm:C} with \(r=1\)).
+\end{proof}
+
+\subsection{The circle-arc inequality for every weight}\label{subsec:cap}
+Throughout this subsection \(m\in(1/2,1)\), \(\kappa\ge0\), \(k=\kappa/2\), and
+\begin{gather*}
+D(s)=e^{k\cos s},\qquad H=2\rho_0=2\arccos\sqrt m\in(0,\pi/2),\\
+g_0=\pi-2H\in(0,\pi),\qquad\Phi(d)=\int_d^{d+g_0}D(s)\,\dd s .
+\end{gather*}
+(In this subsection \(H\) and \(\Phi\) denote these quantities, not the function \(H(\theta;\kappa,\alpha)\) of Section~\ref{sec:2d} or the function \(\Phi\) of Section~\ref{sec:B}.) \(D\) is even and \(2\pi\)-periodic. Arcs and intervals are taken in \(\R/2\pi\Z\) (the ``doubled angle'' \(s=2t\)), unless \(\R/\pi\Z\) is named.
+
+\begin{namedlem}{8}[arcs in the doubled angle; proved]\label{lem:8}
+Let \(\tau\) be a frame, \(n=t_1\times t_2\), and \(v_l=1-n_l^2\). Call the axis \(l\) \emph{active} if \(v_l>m\).
+\begin{enumerate}[(i)]
+\item For each active axis there are \(\theta_l\in\R/2\pi\Z\) and \(h_l=2\arccos\sqrt{m/v_l}\in(0,H]\) such that, with the closed arc \(A_l=[\theta_l-h_l,\theta_l+h_l]\), \(u_\tau(t)_l^2\ge m\) if and only if \(2t\in A_l\). For an inactive axis, \(u_\tau(t)_l^2\ge m\) for at most two \(t\in[0,2\pi)\).
+\item The arcs of different active axes are disjoint.
+\item Let \(S_\tau\) be the union of the arcs of the active axes, and \(U_\tau=\int_{(\R/2\pi\Z)\setminus S_\tau}D\) (the \emph{uncovered weight}). Then \(\mu_{\tau,\kappa}(K_m)=1-U_\tau/\int_0^{2\pi}D\). For the reference frame, \(S_{\tau_0}=[-H,H]\cup[\pi-H,\pi+H]\) and \(U_{\tau_0}=2\Phi(H)\).
+\end{enumerate}
+Consequently \(\mathrm{CAP}_\kappa(m)\) is equivalent to: \(U_\tau\ge2\Phi(H)\) for every frame \(\tau\).
+\end{namedlem}
+\begin{proof}
+(i) By \eqref{eq:82}, \(u_\tau(t)_l^2=v_l\cos^2(t-\varphi_l)\). If \(v_l>m\): \(\cos^2(t-\varphi_l)\ge m/v_l\) if and only if \(\cos(2t-2\varphi_l)\ge2m/v_l-1\) (by \(\cos2x=2\cos^2x-1\)), if and only if \(2t-2\varphi_l\in[-h_l,h_l]\) modulo \(2\pi\), with \(h_l=\arccos(2m/v_l-1)=2\arccos\sqrt{m/v_l}\) (the double-angle formula with \(2x\in[0,\pi]\)); put \(\theta_l=2\varphi_l\). Since \(v_l\le1\) and \(\arccos\) is decreasing, \(0<h_l\le H\). If \(v_l<m\) the inequality never holds; if \(v_l=m\), it holds only for \(t\equiv\varphi_l\) modulo \(\pi\). (ii) If \(2t\) lay in two arcs, two squared coordinates of \(u_\tau(t)\) would be \(\ge m>1/2\). (iii) \(e^{\kappa\cos^2t}=e^{\kappa/2}D(2t)\), and for a \(2\pi\)-periodic \(\chi\), \(\int_0^{2\pi}\chi(2t)\,\dd t=\int_0^{2\pi}\chi(s)\,\dd s\). By (i), \(u_\tau(t)\in K_m\) if and only if \(2t\in S_\tau\), up to finitely many \(t\). Hence \(\mu_{\tau,\kappa}(K_m)=\int_{S_\tau}D/\int_0^{2\pi}D\). For \(\tau_0\): \(v=(1,1,0)\), \(\varphi_1=0\) and \(\varphi_2=\pi/2\), so the arcs are centred at \(0\) and \(\pi\) with half-width \(H\). The complement is \((H,\pi-H)\cup(\pi+H,2\pi-H)\), and since \(D\) is even and \(2\pi\)-periodic, both pieces have weight \(\int_H^{\pi-H}D=\Phi(H)\) (note \(H+g_0=\pi-H\)).
+\end{proof}
+
+\begin{namedlem}{9}[folding; proved]\label{lem:9}
+Let \(S\subseteq\R/2\pi\Z\) be measurable and \(\bar S\) its image in \(\R/\pi\Z\). If \(\abs{\bar S}\le2H\), then \(\int_SD\le\int_{S_{\tau_0}}D\); equivalently, the complement of \(S\) has weight at least \(2\Phi(H)\).
+\end{namedlem}
+\begin{proof}
+Let \(\cC(s)=D(s)+D(s+\pi)=2\cosh(k\cos s)\), which is \(\pi\)-periodic. For every \(s\), \(D(s)\one_S(s)+D(s+\pi)\one_S(s+\pi)\le\cC(s)\one_{\bar S}(s)\): if the class of \(s\) is not in \(\bar S\) the left side is \(0\), and otherwise it is at most \(D(s)+D(s+\pi)\). Integrating over \(s\in[0,\pi)\) gives \(\int_SD\le\int_{\bar S}\cC\). On \(\R/\pi\Z=[-\pi/2,\pi/2)\), \(\cC\) is even and nonincreasing in \(\abs{s}\). So with \(c=\cC(H)\),
+\[
+\int_{\bar S}\cC-\int_{-H}^{H}\cC=\int_{\bar S\setminus[-H,H]}\cC-\int_{[-H,H]\setminus\bar S}\cC\ \le\ c\,\big(\abs{\bar S}-2H\big)\ \le\ 0 ,
+\]
+and \(\int_{-H}^H\cC=\int_{-H}^HD+\int_{\pi-H}^{\pi+H}D=\int_{S_{\tau_0}}D\).
+\end{proof}
+
+\begin{namedlem}{10}[gap lemma; proved]\label{lem:10}
+Suppose that at least two axes are active for the frame \(\tau\). The complement of \(S_\tau\) is a disjoint union of open arcs (\emph{gaps}), one between each pair of cyclically consecutive arcs: two gaps if two axes are active, three if three are. Every gap has length at least \(g_0\). (For \(\tau_0\) both gaps have length exactly \(g_0\).)
+\end{namedlem}
+\begin{proof}
+Let \((s_1,s_2)\) be a gap, of length \(\ell=s_2-s_1\): \(s_1\) is the right endpoint of an arc \(A_i\) and \(s_2\) the left endpoint of the next arc \(A_j\). These are different arcs, because there are at least two, and different arcs belong to different axes, so \(i\ne j\). Let \(p(s)=u_\tau(s/2)\) for \(s\in[s_1,s_2]\): a curve on \(S^2\) with speed \(1/2\), so of length \(\ell/2\), from \(p_1=p(s_1)\) to \(p_2=p(s_2)\). At the endpoints of \(A_i\), \(2t-2\varphi_i=\pm h_i\) and \(u_\tau(t)_i^2=v_i\cos^2(h_i/2)=m\); so \((p_1)_i^2=m\), and likewise \((p_2)_j^2=m\). Let \(\epsilon_i,\epsilon_j\in\{\pm1\}\) be the signs of \((p_1)_i\) and \((p_2)_j\), and let \(\mathrm d\) be the geodesic distance on \(S^2\). Then \(\mathrm d(p_1,\epsilon_ie_i)=\arccos\abs{(p_1)_i}=\rho_0\), \(\mathrm d(p_2,\epsilon_je_j)=\rho_0\) and \(\mathrm d(\epsilon_ie_i,\epsilon_je_j)=\pi/2\). By the triangle inequality \(\mathrm d(p_1,p_2)\ge\pi/2-2\rho_0\), and the length of a curve is at least the distance between its endpoints: \(\ell/2\ge\pi/2-2\rho_0\), that is, \(\ell\ge\pi-4\rho_0=g_0\).
+\end{proof}
+
+\begin{namedlem}{11}[windows; proved]\label{lem:11}
+\begin{enumerate}[label=(W\arabic*)]
+\item For \(g\in[0,2\pi]\), the function \(I_g(c)=\int_{c-g/2}^{c+g/2}D\) is even, \(2\pi\)-periodic and nonincreasing on \([0,\pi]\). Consequently every interval \(J\subset\R\) of length \(g_0\) that contains \(0\) satisfies \(\int_JD\ge\Phi(0)\).
+\item \(\Phi\) is nonincreasing on \([0,2H]\).
+\item \(\Phi(H-x)+\Phi(H+x)\ge2\Phi(H)\) for \(x\in[0,H]\).
+\item If \(d_1,d_2\ge0\) and \(d_1+d_2\le2H\), then \(\Phi(d_1)+\Phi(d_2)\ge2\Phi(H)\).
+\end{enumerate}
+\end{namedlem}
+\begin{proof}
+(W1) Evenness and periodicity come from those of \(D\). \(I_g'(c)=D(c+g/2)-D(c-g/2)\). Since \(k\ge0\), \(D(s)=e^{k\cos s}\) is a nondecreasing function of \(\cos s\), so \(I_g'(c)\le0\) whenever \(\cos(c+g/2)\le\cos(c-g/2)\). Now \(\cos(c+g/2)-\cos(c-g/2)=-2\sin c\cdot\sin(g/2)\), which is \(\le0\) for \(c\in[0,\pi]\) and \(g/2\in[0,\pi]\). An interval of length \(g_0\) containing \(0\) is \([c-g_0/2,c+g_0/2]\) with \(\abs{c}\le g_0/2\le\pi\), so its weight is \(I_{g_0}(\abs{c})\ge I_{g_0}(g_0/2)=\Phi(0)\).
+
+(W2) \(\Phi(d)=I_{g_0}(d+g_0/2)\), and for \(d\in[0,2H]\) the centre \(d+g_0/2\) lies in \([0,\ 2H+\pi/2-H]\subseteq[0,\pi]\) because \(H\le\pi/2\). Apply (W1).
+
+(W3) \(\Phi(H-x)=\int_{H-x}^{\pi-H-x}D\). In \(\Phi(H+x)=\int_{H+x}^{\pi-H+x}D\) substitute \(s\to\pi-s\) and use \(D(\pi-s)=e^{-k\cos s}\): \(\Phi(H+x)=\int_{H-x}^{\pi-H-x}e^{-k\cos s}\,\dd s\). Hence
+\begin{gather*}
+\Phi(H-x)+\Phi(H+x)=\Psi(x):=\int_{H-x}^{\pi-H-x}2\cosh(k\cos s)\,\dd s,\\
+\Psi'(x)=2\cosh\big(k\cos(H-x)\big)-2\cosh\big(k\cos(H+x)\big),
+\end{gather*}
+using \(\cos(\pi-H-x)=-\cos(H+x)\) and the evenness of \(\cosh\). Since \(\cosh\) is increasing in the absolute value of its argument, and, for \(0\le x\le H\le\pi/2\),
+\[
+\cos^2(H-x)-\cos^2(H+x)=\big(2\sin H\sin x\big)\big(2\cos H\cos x\big)=\sin2H\cdot\sin2x\ \ge0,
+\]
+\(\Psi'\ge0\) on \([0,H]\), so \(\Psi(x)\ge\Psi(0)=2\Phi(H)\).
+
+(W4) Let \(d_1\le d_2\); then \(d_1\le H\). Put \(d_2'=2H-d_1\in[d_2,2H]\). By (W2), \(\Phi(d_2)\ge\Phi(d_2')\). With \(x=H-d_1\in[0,H]\), (W3) gives \(\Phi(d_1)+\Phi(d_2')=\Phi(H-x)+\Phi(H+x)\ge2\Phi(H)\).
+\end{proof}
+
+\begin{namedrem}{11\('\)}[what is not claimed; proved]\label{rem:windows}
+(W1) and (W2) bound from below only windows of length \(g_0\) that contain \(0\) or start at a distance at most \(2H\) from \(0\). No lower bound is used for windows elsewhere. In particular the statement ``every interval of length \(g_0\) has weight at least \(\Phi(\pi-g_0)\)'' is false for \(k>0\): by (W1), \(I_{g_0}\) is nonincreasing on \([0,\pi]\), and for \(k>0\) it is strictly decreasing there, because \(D\) is then a strictly increasing function of \(\cos s\) and \(\sin c\cdot\sin(g_0/2)>0\) for \(c\in(0,\pi)\) (here \(0<g_0<\pi\)). So the window centred at \(\pi\) has weight \(I_{g_0}(\pi)<I_{g_0}(\pi-g_0/2)=\Phi(\pi-g_0)\); it is not used anywhere in this paper.
+\end{namedrem}
+
+\begin{namedprop}{CAP}[circle-arc inequality; proved]\label{prop:CAP}
+\(\mathrm{CAP}_\kappa(m)\) holds for every \(\kappa\ge0\), every \(m\in(1/2,1)\) and every frame \(\tau\): \(\mu_{\tau,\kappa}(K_m)\le\mu_{\tau_0,\kappa}(K_m)\).
+\end{namedprop}
+\begin{proof}
+By Lemma~\ref{lem:8} we must show \(U_\tau\ge2\Phi(H)\). Let \(n\in\{0,1,2,3\}\) be the number of active axes.
+
+\emph{Case \(n=0\).} \(S_\tau=\emptyset\) and \(U_\tau=\int_0^{2\pi}D\ge U_{\tau_0}\).
+
+\emph{Case \(n=1\).} The image of the single arc in \(\R/\pi\Z\) has measure at most \(2h_l\le2H\). Apply Lemma~\ref{lem:9}.
+
+\emph{Case \(n=2\).} Let the arcs be \(A_1,A_2\), and let the gaps have lengths \(\ell_1\) (from \(A_1\) to \(A_2\)) and \(\ell_2\), so that \(2h_1+2h_2+\ell_1+\ell_2=2\pi\). The centres satisfy \(\theta_2-\theta_1=h_1+\ell_1+h_2=:c\), and \(c-\pi=(\ell_1-\ell_2)/2\). By Lemma~\ref{lem:10}, \(\ell_1,\ell_2\ge g_0\), so \(\abs{\ell_1-\ell_2}\le\ell_1+\ell_2-2g_0=(2\pi-2h_1-2h_2)-(2\pi-4H)\), that is, \(\abs{c-\pi}\le2H-h_1-h_2\). In \(\R/\pi\Z\) the images of \(A_1\) and \(A_2\) are arcs of half-widths \(h_1,h_2\) whose centres \(\theta_1\) and \(\theta_2\equiv\theta_1+(c-\pi)\) are at distance \(d\le\abs{c-\pi}\). Two intervals with half-widths \(h_1,h_2\) and centres at distance \(d\) have a union of measure at most \(\max(2h_1,2h_2,h_1+h_2+d)\). Hence \(\abs{\bar S_\tau}\le2H\); apply Lemma~\ref{lem:9}.
+
+\emph{Case \(n=3\), the point \(0\) is covered.} Say \(0\in A_i\); choose the representative \(\theta_i\in[-h_i,h_i]\) and put \(d_1=\theta_i+h_i\ge0\) and \(d_2=h_i-\theta_i\ge0\), so that \(A_i=[-d_2,d_1]\) and \(d_1+d_2=2h_i\le2H\). The gap that starts at \(d_1\) and the gap that ends at \(-d_2\) are two different gaps, hence disjoint, and each has length at least \(g_0\) (Lemma~\ref{lem:10}). So the first contains \((d_1,d_1+g_0)\) and the second contains \((-d_2-g_0,-d_2)\). As \(D\) is even,
+\[
+U_\tau\ \ge\ \Phi(d_1)+\Phi(d_2)\ \ge\ 2\Phi(H)
+\]
+by (W4).
+
+\emph{Case \(n=3\), the point \(0\) is not covered.} Then \(0\) lies in a gap \((-a,b)\) with \(a,b>0\) and \(a+b\ge g_0\) (Lemma~\ref{lem:10}). This gap contains, up to its endpoints, an interval \(J\) of length \(g_0\) with \(0\in J\), and \(\int_JD\ge\Phi(0)\) by (W1). Let \(A_r=[b,b+2h_r]\) and \(A_l=[-a-2h_l,-a]\) be the arcs adjacent to this gap, and \(A_3\) the third arc. Put \(d_r=b+2h_r\) and \(d_l=a+2h_l\). Going once around the circle from \(d_r\) to \(2\pi-d_l\), one meets a gap \(G_r\) (starting at \(d_r\)), then \(A_3\), then a gap \(G_l\) (ending at \(2\pi-d_l\equiv-d_l\)). So \(2\pi-d_l-d_r=\abs{G_r}+2h_3+\abs{G_l}\ge2g_0\), that is, \(d_r+d_l\le2\pi-2g_0=4H\), and \(d^{\ast}:=\min(d_r,d_l)\le2H\). If \(d^{\ast}=d_r\), the gap \(G_r\) contains \((d_r,d_r+g_0)\), of weight \(\Phi(d^{\ast})\); if \(d^{\ast}=d_l\), the gap \(G_l\) contains \((-d_l-g_0,-d_l)\), of weight \(\Phi(d^{\ast})\) because \(D\) is even. This gap is different from the gap containing \(0\), hence disjoint from \(J\). Therefore
+\[
+U_\tau\ \ge\ \Phi(0)+\Phi(d^{\ast})\ \ge\ 2\Phi(H)
+\]
+by (W4) with \((d_1,d_2)=(0,d^{\ast})\).
+\end{proof}
+
+\emph{Remarks on the proof (proved).} (1) The geometry of the frame enters only through Lemmas~\ref{lem:8} and~\ref{lem:10}. (2) For \(n\le2\) the proof uses the folding Lemma~\ref{lem:9}. For \(n=3\) the condition \(\abs{\bar S_\tau}\le2H\) can fail, and the proof instead pairs two gaps whose distances from the mode \(0\) add up to at most \(2H\); (W3) is where the shape of \(e^{k\cos s}\) is used. (3) At \(\kappa=0\) this reproves Lemma~\ref{lem:7}. (4) For three active axes and \(\kappa>0\), Proposition~\ref{prop:CAP} rests on a single line of argument (Lemmas~\ref{lem:10} and~\ref{lem:11}). The supplementary proof document also contains a second proof of one case of Proposition~\ref{prop:CAP}. It is not part of this paper, it is not claimed here, and no result here uses it.
+
+\subsection{Theorem D}\label{subsec:D}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+By relabelling (Section~\ref{sec:setting}) let \(\sigma_1\ge\sigma_2\ge\sigma_3\). If \(\sigma_2=\sigma_3\), the spectrum is one-spike, and Theorem~\ref{thm:C} with \(r=1\) (in the general form of Remark~\ref{rem:52}) applies. Otherwise Lemma~\ref{lem:5} gives \(\EE f(TY)=\int[\int H_b(ru)\,\dd\mu_{\tau(T),\kappa(r)}(u)]\,\nu(\dd r)\) for every \(T\), with \(\tau(I)=\tau_0\). For each \(r>0\), \(u\mapsto H_b(ru)\) is Borel and \(\prec\)-monotone, and \(\mathrm{CAP}_{\kappa(r)}(m)\) holds for all \(m\in(1/2,1)\) by Proposition~\ref{prop:CAP}; so by Lemma~\ref{lem:6} the inner integral for \(\tau(T)\) is at least the one for \(\tau_0\). Integrate over \(r\). For \(\cE\) take \(f=\psi_M\) (Lemma~\ref{lem:3}).
+\end{proof}
+
+\emph{Credit and known special cases.} The Schur\(^2\)-concavity of \(H_b\) is Pinelis's theorem (Lemma~\ref{lem:2}). \(M=1\) is Lemma~1 of the source; the content of Theorem~\ref{thm:D} for \(\cE\) is \(M=2\) (and, under the chain reading, \(M\le0\); Proposition~\ref{prop:readings}). Two special cases of the general-\(f\) statement are known. (i) \(f=\psi_1(x)=\norm{x}^2-\max_ix_i^2\) (\(M=1\)), for every \(N\) and every spectrum: Lemma~1 of the source, whose proof applies Šidák's inequality and then the Marshall--Proschan inequality to the convex symmetric function \(\max_ix_i^2\). (ii) At \(\kappa=0\), \eqref{eq:81} with the \(\prec\)-monotone function \(F=1/(2\max_iu_i^2)\) says that every plane section through the centre of the cube \([-1,1]^3\) has area at least \(4\): the area is \(\int_0^{2\pi}\tfrac12r(t)^2\,\dd t\) with \(r(t)=1/\max_i\abs{u_\tau(t)_i}\). This is the case \(n=3\), \(k=2\) of Vaaler's theorem \cite{vaaler79}; for hyperplane sections see also Hensley \cite{hensley79}, whose content we have not read.
+
+\begin{namedrem}{D\('\)}[the cube indicator; proved]\label{rem:cube}
+Let \(Q_s=\{x:\max_ix_i^2\le s\}\). The cube \(Q_s\) is a down-set, since \(y^2\prec x^2\) implies \(\max_iy_i^2\le\max_ix_i^2\). So \(\PP(TY\in Q_s)\ge\PP(Y\in Q_s)\) holds for \(N=2\) and every spectrum (Theorem~\ref{thm:C} with \(r=1\): every spectrum of size two is one-spike), for \(N=3\) and every spectrum (Theorem~\ref{thm:D}), and for one-spike spectra and block-orthogonal \(T\) in every dimension (Theorem~\ref{thm:C}). For \(N\ge4\) and general spectra we give no proof and claim none.
+
+The two-step argument of the source's Lemma~1 does not give this inequality. Šidák's inequality gives \(\PP(TY\in Q_s)\ge\prod_i\PP(\abs{\tilde X_i}\le\sqrt s)\), where the \(\tilde X_i\) are independent with variances \(d=\diag(T\Sigma T^{\top})\prec\sigma\). The second step would need \(\prod_i\erf(\sqrt{s/(2d_i)})\ge\prod_i\erf(\sqrt{s/(2\sigma_i)})\) for all \(d\prec\sigma\), which is false. Indeed, take \(\sigma>0\) and \(d\prec\sigma\) with \(d\) not a permutation of \(\sigma\). As \(s\to0\), \(\erf(y)=\tfrac{2}{\sqrt\pi}y(1+O(y^2))\) gives \(\prod_i\erf(\sqrt{s/(2d_i)})\sim(2s/\pi)^{N/2}\prod_id_i^{-1/2}\), and \(\prod_id_i>\prod_i\sigma_i\) by the strict Schur-concavity of \(c\mapsto\sum_i\log c_i\) on \((0,\infty)^N\). So for small \(s\) the Šidák product lies strictly below \(\PP(Y\in Q_s)\).
+\end{namedrem}
+
+\subsection{Points of care in the reduction}\label{subsec:audit}
+The chain behind Theorem~\ref{thm:D} is Lemma~\ref{lem:2} \(\to\) Lemma~\ref{lem:5} \(\to\) Lemma~\ref{lem:6} \(\to\) Proposition~\ref{prop:CAP}. Four points are easy to miss.
+\begin{enumerate}[(1)]
+\item The planar density in Lemma~\ref{lem:5} exists only if \(\beta>0\), that is, \(\sigma_2>\sigma_3\). The case \(\sigma_2=\sigma_3\) (one-spike) is not covered by the reduction; it is handled by Theorem~\ref{thm:C} in the proof of Theorem~\ref{thm:D}. Also, \(\kappa(r)\ge0\) needs \(\sigma_1\ge\sigma_2\), and \(b\) must be the smallest variance; both are arranged by relabelling. \(T\) may have determinant \(-1\); nothing changes.
+\item Lemma~\ref{lem:2} is used for \(f=\psi_M\) and for general Borel Schur\(^2\)-concave \(f\), with scale \(\sqrt b\). For \(b>0\) this is inside the hypotheses of Pinelis's theorem; for \(b=0\) the theorem is not needed, since \(H_0=f\). Independently of the citation, Lemma~\ref{lem:2} has its own proof in Section~\ref{sec:smooth}.
+\item In Lemma~\ref{lem:6} the finiteness of \(\{\max w=m^{\ast}\}\) is needed, and used, only on the reference circle \(C_0\); on the competitor circle the strict inequality \(\max w<m^{\ast}\) is used.
+\item The endpoint values \(m^{\ast}=1/2\) and \(m^{\ast}=1\) are treated separately in Lemma~\ref{lem:6}, because Proposition~\ref{prop:CAP} is stated and argued for \(m\in(1/2,1)\) only (at \(m=1/2\) the caps touch and \(g_0=0\)).
+\end{enumerate}
+
+\section{The printed statement and its readings}\label{sec:readings}
+
+The conjecture is taken exactly as printed, and no intent is inferred. This section lists the readings of the printed text that we found, decides each of them except three, and proves the decisions (Proposition~\ref{prop:readings}). Three readings of the set of ``permutation and reflection'' matrices are labelled \emph{open}: R2-\(\pm'\), R2-inv and R2-union below. Any other reading of the printed phrase that is not listed in this section (another sense of ``reflection'', another connective, or another quantifier) is not decided here either. A reading that differs from the working form of Section~\ref{subsec:conj} is called a \emph{variant}.
+
+\subsection{The printed text}
+Section~2 of \cite{mz11} (version 2) defines the problem as follows. The PDF text layer drops the Greek letters and the ``not'' overlay of \(\neq\); the symbols were read from the glyph codes of the page content, independently by two of the referees of Section~\ref{sec:status}, and the glyph-level evidence is transcribed in \file{proof/EVIDENCE-NOTES.md}, Section~1. In the source's notation, \(Y\) has independent centred components of variance \(\sigma_i\), ordered so that \(\sigma_i\ge\sigma_{i+1}\); \(T(\theta)\) is ``an arbitrary orthogonal matrix'', with \(\theta\) an \(N(N-1)/2\)-dimensional parameter and \(T(0)=I\); and \(X(\theta)=T(\theta)Y\). For any \(M<N\) the source defines
+\[
+\cE(N,M,\theta)=\EE\Big(\min_{i_1\neq i_2\neq\ldots\neq i_{N-M}}\ \sum_{j=1}^{N-M}\big(X_{i_j}(\theta)\big)^2\Big),
+\]
+the mean square error when \(X(\theta)\) is reconstructed from its \(M\) largest components in absolute value. It writes \(T(\theta)\in\cP\) if \(T(\theta)\) ``is composed only of zeroes and ones, i.e.\ \(T(\theta)\) is a permutation and reflection matrix'', and states
+\[
+\textbf{Conjecture 1.}\qquad\min_\theta\cE(N,M,\theta)=\min_{T(\theta)\in\cP}\cE(N,M,\theta)=\cE(N,M,0).
+\]
+An omitted sentence explains that permutation matrices correspond to the Karhunen--Lo\`eve basis; it contains no condition.
+
+\subsection{The readings}
+In this section only, \(\cP\) denotes the set of matrices of the printed statement, under each reading; elsewhere in the paper \(\cP\) is the group of signed permutation matrices. Write \(L=N-M\) for the number of terms in the sum, and \(\Theta_\cP=\{\theta\mid T(\theta)\in\cP\}\) for the set over which the middle minimum of Conjecture~1 runs. A \emph{signed permutation matrix} is a permutation matrix whose nonzero entries may be \(\pm1\). For \(x\in\R^N\), \(x_{(1)}^2\le x_{(2)}^2\) denote the two smallest of the squares \(x_1^2,\dots,x_N^2\).
+
+\begin{enumerate}[label=\textbf{R\arabic*}, leftmargin=*, align=left]
+\item \emph{(The index condition.)} \emph{R1-subset:} the indices \(i_1,\dots,i_L\) are pairwise distinct; the minimum is then \(\psi_M(X)\) of \eqref{eq:psi}. \emph{R1-chain} (variant): read literally, the chain \(i_1\neq i_2\neq\ldots\neq i_L\) asks only that consecutive indices differ, so \(i_1=i_3\) is allowed; the minimum is then the function \(f_L(X)\) of Proposition~\ref{prop:readings}(i). The two readings agree when \(L\le2\) and differ when \(L\ge3\).
+\item \emph{(The set \(\cP\).)}
+\begin{itemize}
+\item \emph{R2-01:} ``composed only of zeroes and ones'' gives the orthogonal \(0/1\) matrices. These are the permutation matrices: each row is a unit vector with entries in \(\{0,1\}\), so it has exactly one entry \(1\), and orthogonality forces distinct columns.
+\item \emph{R2-\(\pm\):} ``a permutation and reflection matrix'' gives the signed permutation matrices.
+\item \emph{R2-family:} in either case, the set may be read as its intersection with the family \(\{T(\theta)\}\) (under R3-SO below, the elements of determinant \(1\)).
+\item \emph{R2-both} (variant): ``a permutation and reflection matrix'' read as a conjunction, a matrix that is a permutation matrix (or, together with R2-\(\pm\), a signed permutation matrix) \emph{and} a reflection. Three senses of ``reflection'' are considered: an orthogonal matrix of determinant \(-1\); a hyperplane reflection \(I-2uu^{\top}\) with \(u\) a unit vector (which also has determinant \(-1\)); or, as in R2-\(\pm\), a diagonal matrix with entries \(\pm1\). Under the first two senses the set consists of signed permutations and does not contain \(I\); then \(\Theta_\cP\) is nonempty under R3-O with \(N\ge2\) (a transposition matrix is a \(0/1\) hyperplane reflection), empty under R3-SO (every \(T(\theta)\) has determinant \(1\)), and, under R3-sub, empty or not according to the family. Under the third sense, \(\cP\) is \(\{I\}\) (with a permutation matrix) or the group of diagonal sign matrices (with a signed permutation matrix), or that set without \(I\) if the identity is not counted as a reflection (\(\emptyset\) in the first case). Each of these is a set of signed permutations. Which case occurs: if \(I\in\cP\), then \(0\in\Theta_\cP\) under every R3; if \(\cP\) is the group of diagonal sign matrices without \(I\) and \(N\ge2\), then \(\Theta_\cP\ne\emptyset\) under R3-O and under R3-SO (\(\diag(-1,-1,1,\dots,1)\) has determinant \(1\)), and under R3-sub it is empty or not according to whether the family meets \(\cP\); for \(N=1\) Proposition~\ref{prop:readings}(v) applies; if \(\cP=\emptyset\), then \(\Theta_\cP=\emptyset\) under every R3.
+\item \emph{R2-prod} (variant): ``a permutation and reflection matrix'' read as a product \(\Pi R\) of a permutation matrix \(\Pi\) and a reflection \(R\) in one of the first two senses of R2-both, optionally intersected with the family as in R2-family. Then \(\cP\) need not consist of signed permutations (with the determinant sense it is all of \(O(N)\) for \(N\ge2\)), but \(I\in\cP\) for \(N\ge2\): take for \(\Pi\) a transposition matrix and \(R=\Pi\), which is the hyperplane reflection in \(u=(e_i-e_j)/\sqrt2\). So \(0\in\Theta_\cP\) under every R3.
+\item \emph{R2-\(\pm'\)} (variant; \textbf{open}, not decided here): the product reading of R2-\(\pm\) with the identity not counted as a reflection: \(\cP\) is the set of products \(\Pi D\) of a permutation matrix \(\Pi\) and a diagonal matrix \(D\ne I\) with entries \(\pm1\), optionally intersected with the family.
+\item \emph{R2-inv} (variant; \textbf{open}, not decided here): ``reflection'' read as any orthogonal involution \(I-2E_V\), where \(E_V\) is the orthogonal projection onto a subspace \(V\) (this sense includes every hyperplane reflection, every diagonal matrix with entries \(\pm1\), and \(-I\)), under the conjunction reading of R2-both or the product reading of R2-prod, optionally intersected with the family.
+\item \emph{R2-union} (variant; \textbf{open}, not decided here): ``a permutation and reflection matrix'' read as a disjunction: \(\cP\) is the union of the set of permutation matrices (or of signed permutation matrices) and the set of reflections in any sense listed in this section, optionally intersected with the family.
+\end{itemize}
+This paper makes no claim about Conjecture~1 under R2-\(\pm'\), R2-inv or R2-union, in any combination with the other readings and for any \(N\).
+\item \emph{(The family \(T(\theta)\).)} \emph{R3-O:} ``an arbitrary orthogonal matrix'' means that every element of \(O(N)\) is some \(T(\theta)\). \emph{R3-SO:} the \(N(N-1)/2\)-dimensional parameter with \(T(0)=I\) means a connected family, whose image is \(SO(N)\). \emph{R3-sub:} some family in \(O(N)\) that contains \(T(0)=I\).
+\item \emph{(``For any \(M<N\)''.)} \(M=0\) is included. \(L\) must be a positive integer for the sum and the index \(i_{N-M}\) to make sense, so \(M\) is an integer with \(M\le N-1\). \emph{R4-neg} (variant): negative \(M\) is not excluded by the words. Under R1-subset there are no \(L>N\) pairwise distinct indices, so the minimum is over the empty set; the printed expression is then undefined, and under the convention \(\min\emptyset=+\infty\) all three members of Conjecture~1 are \(+\infty\) and the equalities hold as written. Under R1-chain, negative \(M\) gives the finite functional \(f_L\) with \(L>N\).
+\item \emph{(Variances.)} ``Gaussian vector \ldots{} of variance \(\sigma_i\)'' allows \(\sigma_i\ge0\) (degenerate Gaussian) or asks for \(\sigma_i>0\). Theorems~\ref{thm:A}, \ref{thm:C}, \ref{thm:D} and Corollary~\ref{cor:C1} allow \(\sigma\in[0,\infty)^N\). Theorem~\ref{thm:B} assumes all \(\sigma_l>0\), and Proposition~\ref{prop:B3} treats degenerate spectra for plane rotations.
+\item \emph{(Ordering.)} No result uses the ordering \(\sigma_i\ge\sigma_{i+1}\) (relabelling, Section~\ref{sec:setting}), and \(\cE(N,M,0)\) is \(\cE(I)\) for the spectrum in the printed order.
+\item \emph{(The chain of equalities.)} ``\(\min_\theta\)'' asks that the minimum be attained.
+\end{enumerate}
+
+\begin{center}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.2cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\caption{The readings and how each is decided (\(N=3\) unless stated).}\label{tab:readings}\\
+\toprule
+Reading & Content & Decision \\
+\midrule
+\endfirsthead
+\toprule
+Reading & Content & Decision \\
+\midrule
+\endhead
+R1-subset & distinct indices; functional \(\psi_M\) & working form; Theorem~\ref{thm:D} \\
+R1-chain & consecutive indices distinct; functional \(f_L\) & Proposition~\ref{prop:readings}(i), (iii); Theorem~\ref{thm:D} \\
+R2-01, R2-\(\pm\), R2-family & permutation or signed permutation matrices & Proposition~\ref{prop:readings}(ii), (iii) \\
+R2-both, \(\Theta_\cP\ne\emptyset\) & conjunction with ``reflection'' (three senses) & Proposition~\ref{prop:readings}(ii), (iii) \\
+R2-both, \(\Theta_\cP=\emptyset\) & as above, no \(T(\theta)\) in \(\cP\) & printed chain undefined, or false as written under \(\min\emptyset=+\infty\), for every \(N\ge2\) and \(M\) (Proposition~\ref{prop:readings}(ii)); its first equality holds at \(N=3\) \\
+R2-prod & product \(\Pi R\) & Proposition~\ref{prop:readings}(ii), (iii) \\
+R2-\(\pm'\), R2-inv, R2-union & see above & \textbf{open} \\
+any reading not listed & --- & not decided \\
+R3-O, R3-SO, R3-sub & the family \(T(\theta)\) & Proposition~\ref{prop:readings}(ii) \\
+R4, R4-neg & range of \(M\) & Proposition~\ref{prop:readings}(iii), (v) \\
+R5, R6, R7 & variances, ordering, attainment & covered by Theorem~\ref{thm:D} and Proposition~\ref{prop:readings}(ii) \\
+\(N=1\) & a single coordinate & Proposition~\ref{prop:readings}(v) \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\subsection{Decision of the listed readings}
+For a functional \(F\) write \(\cE_F(T)=\EE F(TY)\). In the proposition below, ``the readings listed in this section'' excludes the three readings R2-\(\pm'\), R2-inv and R2-union labelled open above.
+
+\begin{namedprop}{1.1}[readings; proved]\label{prop:readings}
+Let \(N\ge1\), \(\sigma\in[0,\infty)^N\), and let \(L\ge1\) be an integer. Parts (i)--(iv) assume \(N\ge2\); part (v) is the case \(N=1\).
+\begin{enumerate}[(i)]
+\item Under R1-chain the functional is
+\[
+f_L(x)=\lceil L/2\rceil\,x_{(1)}^2+\lfloor L/2\rfloor\,x_{(2)}^2 .
+\]
+Equivalently \(f_L=(L\bmod2)\,\psi_{N-1}+\lfloor L/2\rfloor\,\psi_{N-2}\), with \(\psi_{N-1}(x)=x_{(1)}^2\) and \(\psi_{N-2}(x)=x_{(1)}^2+x_{(2)}^2\) (for \(N=2\), \(\psi_0=\norm{x}^2\)). \(f_L\) is continuous and Schur\(^2\)-concave. For \(N=3\), \(L=3\) (that is, \(M=0\)): \(f_3=2x_{(1)}^2+x_{(2)}^2=\psi_2+\psi_1\).
+\item Fix an index reading (R1-subset with \(0\le M\le N-1\), or R1-chain with any integer \(M\le N-1\)), and let \(F\) be the functional (\(\psi_M\) or \(f_L\)). Consider any reading R2 listed in this section, and any readings R3 and R7, for which \(\Theta_\cP\ne\emptyset\) (R2-01, R2-\(\pm\), R2-family and R2-prod with any R3; R2-both, first two senses, with R3-O or with a family R3-sub that meets \(\cP\); R2-both, third sense, in the cases listed above). Then Conjecture~1 for \((N,M,\sigma)\) is equivalent to
+\[
+\cE_F(T(\theta))\ge\cE_F(I)\qquad\text{for every }\theta .
+\]
+Moreover, \(\cE_F(T)\ge\cE_F(I)\) for all \(T\in O(N)\) implies Conjecture~1 under every such reading. Under R3-SO with R2-01, R2-\(\pm\), R2-family or R2-prod, the printed statement is equivalent to the same inequality for all \(T\in O(N)\). If \(\Theta_\cP=\emptyset\) (R2-both, first two senses, with R3-SO or with a family R3-sub that misses \(\cP\); R2-both, third sense, in the cases listed above), the middle member is a minimum over the empty set: the printed expression is undefined, and under the convention \(\min\emptyset=+\infty\) the middle member is \(+\infty\) while the right member \(\cE(N,M,0)\) is finite (at most \(L\tr\Sigma\)), so the printed chain of equalities is false as written, for every \(N\), \(M\) and \(\sigma\). Its first equality, \(\min_\theta\cE_F(T(\theta))=\cE_F(T(0))\), is still equivalent to the inequality above.
+\item (\(N=3\).) Conjecture~1 holds at \(N=3\), for every \(\sigma\in[0,\infty)^3\), under every combination of the readings R1--R7 listed in this section for which the printed expression is defined with every minimum taken over a nonempty set. The cases are:
+\begin{itemize}
+\item \(M\in\{1,2\}\) (\(L\le2\); both index readings agree): Theorem~\ref{thm:D};
+\item \(M=0\), R1-subset: \(\cE\) is constant, equal to \(\tr\Sigma\);
+\item \(M=0\), R1-chain: \(\cE_{f_3}(T)=\cE(3,2,T)+\cE(3,1,T)\), so the claim follows from Theorem~\ref{thm:D} for \(M=2\) and \(M=1\) (also directly from the general-\(f\) clause of Theorem~\ref{thm:D}, since \(f_3\) is Schur\(^2\)-concave);
+\item \(M<0\), R1-chain: \(\cE_{f_L}=(L\bmod2)\,\cE(3,2,\cdot)+\lfloor L/2\rfloor\,\cE(3,1,\cdot)\), so Theorem~\ref{thm:D} again.
+\end{itemize}
+The following two items list the combinations in which the printed expression is not defined with every minimum over a nonempty set:
+\begin{itemize}
+\item \(M<0\), R1-subset: undefined, or all members \(+\infty\) (R4-neg);
+\item R2-both with \(\Theta_\cP=\emptyset\) (first two senses: R3-SO, or R3-sub with a family that misses \(\cP\); third sense: the cases listed above), with \(M\ge0\), or with \(M<0\) under R1-chain: the middle member is a minimum over the empty set, so the printed chain is undefined, or false as written under \(\min\emptyset=+\infty\) (by (ii)). This is a failure of the printed chain under that reading; nothing in this paper repairs it. Its first equality, \(\min_\theta\cE=\cE(3,M,0)\), holds in each of these cases by the cases above.
+\end{itemize}
+\item (All \(N\), R1-chain with \(L\ge3\).) Theorem~\ref{thm:C}, Remark~\ref{rem:52} and Corollary~\ref{cor:C1} hold for \(\cE_{f_L}\), since their proofs use the functional only through its Schur\(^2\)-concavity. If \(N\ge3\) and all \(\sigma_l>0\), Theorem~\ref{thm:B} holds for \(\cE_{f_L}\) with
+\[
+Q^{\mathrm{chain}}_{ij}=(L\bmod2)\,Q^{(N-1)}_{ij}+\lfloor L/2\rfloor\,Q^{(N-2)}_{ij},
+\]
+where \(Q^{(M')}_{ij}\) is given by \eqref{eq:B1}--\eqref{eq:B2} with \(M=M'\) (both \(M'=N-1\) and \(M'=N-2\) lie in \([1,N-1]\)). Since \(\lfloor L/2\rfloor\ge1\), \(Q^{\mathrm{chain}}_{ij}>0\) if and only if \(\sigma_i\ne\sigma_j\), and parts (a)--(c) of Theorem~\ref{thm:B} hold verbatim. If \(N=2\) and \(L\ge3\) (so \(M\le-1\)), then \(\cE_{f_L}=(L\bmod2)\,\cE(2,1,\cdot)+\lfloor L/2\rfloor\tr\Sigma\). For odd \(L\) and \(\sigma_1,\sigma_2>0\) this is Theorem~\ref{thm:B} with \(M=1\); if one variance is \(0\), the plane second variation is given by Proposition~\ref{prop:B3}. For even \(L\) it is constant on \(O(2)\), so Conjecture~1 holds with equality and \(Q^{\mathrm{chain}}=0\): there is no strict local minimum. For \(N\ge4\), Conjecture~1 under R1-chain with \(L\ge3\) (and \(\Theta_\cP\ne\emptyset\); by (ii)) is equivalent to the inequality for the combination above of \(M'=N-1\) and \(M'=N-2\), which is open here (Section~\ref{sec:open}).
+\item (\(N=1\).) The parameter \(\theta\) is \(0\)-dimensional, so the family is \(\{T(0)\}=\{I\}\) under R3-SO and R3-sub. Under R3-O the printed conditions conflict at \(N=1\) (a \(0\)-dimensional parameter gives one matrix, while \(O(1)=\{\pm1\}\) has two); if ``an arbitrary orthogonal matrix'' is kept and the dimension count dropped, the family is \(\{\pm1\}\). ``For any \(M<N\)'' with R4 gives \(M\le0\). For \(M=0\) (\(L=1\)) both index readings give \(F(x)=x_1^2\), so \(\cE_F(\pm1)=\sigma_1\), and the first and last members of Conjecture~1 equal \(\sigma_1\). The middle member equals \(\sigma_1\) whenever \(\Theta_\cP\ne\emptyset\). Under R2-01, R2-\(\pm\) and R2-family, \(\Theta_\cP\) contains \(0\). Under R2-both with the first two senses, the only \(0/1\) orthogonal \(1\times1\) matrix is \(I\), which is not a reflection, so \(\Theta_\cP\) is empty with the \(0/1\) reading; with the signed reading it is \(\{\theta\mid T(\theta)=-1\}\), which is nonempty only for the family \(\{\pm1\}\). Under R2-prod the only permutation matrix is \(I\), so \(\Pi R=R\) and \(\cP=\{-1\}\), as for R2-both with the signed reading. Under R2-both with the third sense, \(\cP\) is \(\{1\}\) or \(\{\pm1\}\) (so \(0\in\Theta_\cP\)), or \(\emptyset\) or \(\{-1\}\) if the identity is not counted as a reflection. So for \(N=1\), \(M=0\), Conjecture~1 holds, with equality throughout, under every reading listed in this section with \(\Theta_\cP\ne\emptyset\); when \(\Theta_\cP=\emptyset\) the middle member is a minimum over the empty set, so the printed chain is undefined, or false as written under \(\min\emptyset=+\infty\). For \(M<0\) (\(L\ge2\)): under R1-subset there are no \(L\ge2\) distinct indices in \(\{1\}\), and under R1-chain there is no chain of length \(L\ge2\) with consecutive indices different; every member is a minimum over the empty set, so the printed expression is undefined, or all three members are \(+\infty\) under \(\min\emptyset=+\infty\) and the equalities hold as written (as for R4-neg).
+\end{enumerate}
+\end{namedprop}
+
+The proof checks each part in turn. Part (i) is a short combinatorial argument; part (ii) uses only the invariance (S1); parts (iii)--(v) combine (i) and (ii) with Theorems~\ref{thm:B}, \ref{thm:C} and~\ref{thm:D}, which were proved before this section and do not use it.
+
+\begin{proof}
+(i) In a chain, positions \(2r-1\) and \(2r\) carry two different indices, so together they contribute at least \(x_{(1)}^2+x_{(2)}^2\). If \(L\) is odd, the last position contributes at least \(x_{(1)}^2\). So every chain sum is at least \(\lfloor L/2\rfloor(x_{(1)}^2+x_{(2)}^2)+(L\bmod2)x_{(1)}^2=\lceil L/2\rceil x_{(1)}^2+\lfloor L/2\rfloor x_{(2)}^2\). Equality holds for the chain \(a,b,a,b,\dots\), where \(a\) is an index of a smallest square and \(b\ne a\) an index of the next one. The second form follows from \(\lceil L/2\rceil=(L\bmod2)+\lfloor L/2\rfloor\). Both \(\psi_{N-1}\) and \(\psi_{N-2}\) are continuous and Schur\(^2\)-concave (Lemma~\ref{lem:3}), and a nonnegative combination of Schur\(^2\)-concave functions is Schur\(^2\)-concave. A direct check for \(f_3\) at \(N=3\): \(f_3(x)=h(x^2)\) with \(h(c)=\min_{a\ne b}(2c_a+c_b)\). This is a minimum of linear forms over a family invariant under permutations of the coordinates, so \(h\) is concave and permutation invariant, and Fact~\ref{fact:M4} applies. The minimum equals \(2c_{(1)}+c_{(2)}\), because \(2c_a+c_b=c_a+(c_a+c_b)\ge c_{(1)}+(c_{(1)}+c_{(2)})\).
+
+(ii) \(F(Px)=F(x)\) for every signed permutation \(P\), since both \(\psi_M\) and \(f_L\) depend only on the multiset of squares. So \(\cE_F(PT)=\cE_F(T)\), as in (S1). Under R2-01, R2-\(\pm\), R2-family and R2-both, \(\cP\) consists of signed permutations, so \(\cE_F\) equals \(\cE_F(I)=\cE(N,M,0)\) on \(\{T(\theta)\mid\theta\in\Theta_\cP\}\). If \(\Theta_\cP\ne\emptyset\), the middle member therefore equals the right member, and the minimum is attained. Under R2-prod, \(0\in\Theta_\cP\), so the middle member lies between the first member (a minimum over a subset of the parameters is at least the minimum over all of them) and \(\cE_F(T(0))\), the right member; hence the printed chain holds, with the middle minimum attained at \(\theta=0\), if and only if its first equality holds. \(\Theta_\cP\) contains \(0\) under R2-01, R2-\(\pm\) and R2-family, because \(I=T(0)\) is a permutation matrix of determinant \(1\). Under R2-both with the first two senses, \(I\) is not a reflection; for \(N\ge2\) a transposition matrix lies in \(\cP\) and in \(O(N)\), so \(\Theta_\cP\ne\emptyset\) under R3-O; under R3-SO every \(T(\theta)\) has determinant \(1\) and every element of \(\cP\) has determinant \(-1\), so \(\Theta_\cP=\emptyset\) (for the third sense, the list in R2-both says when \(\Theta_\cP\) is empty). If \(\Theta_\cP=\emptyset\), the middle member is \(\min\emptyset\): undefined, or \(+\infty\ne\cE(N,M,0)\) under the convention, since \(F\le L\norm{x}^2\) gives \(\cE(N,M,0)\le L\tr\Sigma\). The first equality says \(\inf_\theta\cE_F(T(\theta))=\cE_F(T(0))\) with the infimum attained (R7); that is equivalent to \(\cE_F(T(\theta))\ge\cE_F(I)\) for all \(\theta\). If the inequality holds on all of \(O(N)\), it holds on every family in \(O(N)\) that contains \(I\) (R3-O, R3-SO, R3-sub). Under R3-SO it extends from \(SO(N)\) to \(O(N)\): for \(T\) with \(\det T=-1\) and a diagonal sign matrix \(S\) with \(\det S=-1\), \(SY\) has the law of \(Y\), so \(\cE_F(T)=\cE_F(TS)\) with \(TS\in SO(N)\).
+
+(iii) Combine (i), (ii) and Theorem~\ref{thm:D}; for \(M=0\) under R1-subset, \(\psi_0(x)=\norm{x}^2\) and \(\EE\norm{TY}^2=\tr\Sigma\). The case \(L\le2\) needs no choice of index reading: for \(L=1\) there is one index, and for \(L=2\) ``consecutive distinct'' is ``pairwise distinct''.
+
+(iv) Theorem~\ref{thm:C} and Remark~\ref{rem:52} are stated for every Borel Schur\(^2\)-concave \(f\ge0\), and the proof of Corollary~\ref{cor:C1} uses only that the conditional functional \(f_\xi\) is Schur\(^2\)-concave (Fact~\ref{fact:M5}). For Theorem~\ref{thm:B}: \(\cE_{f_L}\) is the stated nonnegative combination of \(\cE(N,N-1,\cdot)\) and \(\cE(N,N-2,\cdot)\). Expansion \eqref{eq:B1} is linear in the functional, so it holds with \(Q^{\mathrm{chain}}\) and the constant \(C=(L\bmod2)C^{(N-1)}+\lfloor L/2\rfloor C^{(N-2)}\). Part (b) follows from Theorem~\ref{thm:B}(b) for \(M'=N-2\) (coefficient \(\ge1\)) and \(M'=N-1\) (coefficient \(\ge0\)). The proof of part (c) uses only (a), (b), (S1) and (S2), which hold for \(\cE_{f_L}\). For \(N=2\), \(\psi_0=\norm{x}^2\) has constant expectation \(\tr\Sigma\).
+
+(v) Each step is stated with its reason in (v): \(\psi_0(x)=x_1^2\) at \(N=1\), \(\EE(\pm Y_1)^2=\sigma_1\), and the descriptions of \(\Theta_\cP\) and of the index sets.
+\end{proof}
+
+\emph{What the rest of the paper assumes.} Sections~\ref{sec:setting}--\ref{sec:N3} work with R1-subset, \(0\le M\le N-1\), and the working form of the conjecture on all of \(O(N)\). By Proposition~\ref{prop:readings}(ii) this covers the readings R2 listed here and not labelled open, and R3 and R7, whenever \(\Theta_\cP\ne\emptyset\). The decisions in this section use Sections~\ref{sec:setting}--\ref{sec:N3}, and those sections do not use this one, so there is no circularity. \emph{Numerical cross-check (numerical, not used):} one referee computed \(\EE f_3(TY)-\EE f_3(Y)\) for four spectra in floating point and found nothing below \(-1.1\times10^{-15}\) (rounding).
+
+\section{What remains open}\label{sec:open}
+
+\begin{enumerate}[(1)]
+\item \emph{The conjecture for \(N\ge4\) and \(M\ge2\).} The results here cover only block one-spike spectra with block-orthogonal \(T\) (Theorem~\ref{thm:C}), plane rotations (Corollary~\ref{cor:C1}) and a neighbourhood of the Karhunen--Lo\`eve bases (Theorem~\ref{thm:B}). The route of Section~\ref{sec:N3} does not extend as it stands. The analogue of Lemma~\ref{lem:5} holds (an isotropic floor plus a Gaussian of rank at most \(N-1\)). But Lemma~\ref{lem:6} uses that on the reference circle the vectors \(w=(x,1-x,0)\) are totally ordered by majorization, so that one-parameter families of caps suffice; for \(N\ge4\) the corresponding face of the simplex is not totally ordered. Already the spectrum \((a,\dots,a,b)\) with \(a>b\) and \(N\ge4\) is open.
+\item \emph{Equality cases for \(N=3\).} Theorem~\ref{thm:D} gives \(\cE(T)\ge\cE(I)\); it does not say for which \(T\) equality holds. Near the Karhunen--Lo\`eve bases and for positive variances, Theorem~\ref{thm:B}(c) answers this.
+\item \emph{Degenerate spectra.} The full expansion \eqref{eq:B1} and local optimality when some variances vanish and the rank is at least \(M+1\) are not addressed; Proposition~\ref{prop:B3} covers single plane rotations only.
+\item \emph{Size of the neighbourhood} in Theorem~\ref{thm:B}(c): no explicit radius is given.
+\item \emph{The cube indicator for \(N\ge4\).} The inequality \(\PP(TY\in Q_s)\ge\PP(Y\in Q_s)\) for the cube \(Q_s=\{x\mid\max_ix_i^2\le s\}\), for general spectra and \(N\ge4\), is a special case of item (1) for general \(f\). This paper does not prove it (Remark~\ref{rem:cube}).
+\item \emph{Three readings of the set \(\cP\).} The conjecture under the readings R2-\(\pm'\), R2-inv and R2-union of Section~\ref{sec:readings}, and under any other reading of the printed phrase not listed there, is not decided here.
+\end{enumerate}
+
+\section{Computer verification}\label{sec:compver}
+
+No proof in this paper depends on a computer. Every identity and inequality used in Sections~\ref{sec:setting}--\ref{sec:readings} is derived by hand in the text. In addition, many steps that are computations (trigonometric and algebraic identities, derivative formulas, polynomial inequalities, a combinatorial identity, and a table of the coefficients \(Q_{ij}\)) have archived \emph{certificate rows}. A row is one stated claim, checked by two separate programs (the two \emph{implementations}), each writing an archived output file. All scripts and outputs cited here are in the folder \file{proof/cert/} of this paper's repository, byte for byte as archived.
+
+\emph{The classes.} The \(106\) rows cited for steps of the proofs fall into three classes, by one strict rule with no exceptions. A row is in \emph{class C} only if each of its two implementations executes every step of the stated claim in code: no hand step, no step left to a comment, no hand-typed intermediate or anchor value, and no reliance on a row of another class. It is in \emph{class P} if its second implementation checks it only at sample points, or if both implementations check it only on finite samples. It is in \emph{class S} in every other case (at most one effective implementation). A row that exists in only one of the two outputs is class S. An identity that is a definition of its quantities, or an instance of a primitive of the method, is not established by a check of it, and is class S. Class C rows have status \emph{certified}; class P rows, and the table of Section~\ref{subsec:certq}, have status \emph{numerical}; class S rows are not certified.
+
+\emph{The methods and their proof principles.} Each method has one proof principle, stated once in the certificate index \file{proof/cert/CERT.md} and the same for every row:
+\begin{itemize}
+\item \emph{sympy:} exact symbolic simplification to zero (sympy's simplifier);
+\item \emph{GRID:} a residual that is a polynomial of degree at most \(2n\) in each parameter, after clearing nonvanishing denominators, vanishes identically if it vanishes on a product grid of \(4n+1\) points per parameter; an angle \(x\) is encoded by \(e^{\mathrm ix}=((1-t^2)+2t\mathrm i)/(1+t^2)\), with \(t\) rational;
+\item \emph{EXH:} complete enumeration;
+\item \emph{Sturm:} Sturm's theorem, with code written for these certificates;
+\item \emph{Arb} (python-flint) and \emph{mpmath.iv:} the enclosure property of balls and intervals;
+\item \emph{dual numbers:} exact arithmetic in \(\mathbb Q[\varepsilon]/(\varepsilon^2)\), in which the \(\varepsilon\)-coefficient of a rational expression evaluated at \(y+\varepsilon\) is its derivative at \(y\);
+\item \emph{JET, INT, RAND:} Arb Taylor jets, Arb integration, and exact evaluation at seeded pseudo-random points. These check a statement at sample points only.
+\end{itemize}
+
+\subsection{Class C: the certified rows}\label{subsec:classC}
+There are ten class C rows. Each certifies exactly the statement given in Table~\ref{tab:classC}, and nothing wider; wider wording printed in an archived output is not certified. Five of the ten rows belong to a supplementary computation in the supplementary proof document (a second proof of one case of Proposition~\ref{prop:CAP}); no result of this paper uses them, and they are listed only for completeness.
+
+\begin{center}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{3.2cm}@{}}
+\caption{The ten class C rows (status certified).}\label{tab:classC}\\
+\toprule
+Row & Used in & Certified statement & Implementations; outputs \\
+\midrule
+\endfirsthead
+\toprule
+Row & Used in & Certified statement & Implementations; outputs \\
+\midrule
+\endhead
+\row{L1b-den} & Lemma~\ref{lem:1b} & \(-\abs{re_\varphi-\rho e_\theta}^2/2=-(r^2+\rho^2)/2+r\rho\cos(\varphi-\theta)\) & sympy / GRID; \file{ids.out}, \file{ids\_x.out} \\
+\row{LS-den} & Lemma~\ref{lem:5} & \(-\frac{r^2\cos^2t}{2\alpha^2}-\frac{r^2\sin^2t}{2\beta^2}=-\frac{r^2}{2\beta^2}+\kappa(r)\cos^2t\) & sympy / GRID; \file{ids.out}, \file{ids\_x.out} \\
+\row{C3-equiv} & Lemma~\ref{lem:7} & \(\tfrac{27}2\sin^2\rho-4(1-\tfrac32\cos^2\rho)=\tfrac{15}2\sin^2\rho+2\) & sympy / exact GRID; \file{certc.out}, \file{certc\_x.out} \\
+\row{N3-arb} & Lemma~\ref{lem:7}, third proof & the Arb ball (128 bits) and the mpmath.iv interval (40 digits) of \(F'(m)=-\frac{3\sqrt{3/2}}{2\sqrt m\sqrt{1-3m/2}}+\frac{1}{\sqrt m\sqrt{1-m}}\) over \([1/2,1/2+2^{-30}]\) lie below \(0\) & Arb / mpmath.iv; \file{out/2026-11-28-N2N5-r4/certn.out}, \file{certn\_x.out} \\
+\row{LM-I3} & Lemma~\ref{lem:11} (W3) & \(\cos^2(H-x)-\cos^2(H+x)=\sin2H\,\sin2x\) & sympy / GRID; \file{ids.out}, \file{ids\_x.out} \\
+\row{E-tri} & supplementary & \(\abs{v_ie^{\mathrm iA}+v_je^{\mathrm iB}}^2=v_i^2+v_j^2+2v_iv_j\cos(A-B)\) & sympy / GRID; \file{ids.out}, \file{ids\_x.out} \\
+\row{E-sin2} & supplementary & \(\frac{v^2-(v_i-v_j)^2}{4v_iv_j}=\frac{v^2-4x^2}{4((1-v/2)^2-x^2)}\) for \(v_i=1-v/2+x\), \(v_j=1-v/2-x\) & sympy / GRID; \file{ids.out}, \file{ids\_x.out} \\
+\row{E-sin3} & supplementary & \(\frac{\dd}{\dd y}\frac{v^2-4y}{4((1-v/2)^2-y)}=-\frac{1-v}{((1-v/2)^2-y)^2}\) & sympy / dual numbers; \file{ids.out}, \file{ids\_x.out} \\
+\row{S2-q1} & supplementary & \(1-(2m-1)^2=4m(1-m)\) & sympy / exact grids; \file{certs2.out}, \file{certs2\_x.out} \\
+\row{S2-cosb2} & supplementary & \(1-\sin^2\beta=4(1-v)/(2-v)^2\) with \(\sin\beta=v/(2-v)\) & sympy / exact grids; \file{certs2.out}, \file{certs2\_x.out} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\subsection{Class P: rows checked at sample points}\label{subsec:classP}
+There are \(42\) class P rows, with status numerical. In \(40\) of them implementation~1 is a symbolic proof and implementation~2 checks the statement only at sample points: \(19\) by Arb jets, Arb integration or values, of which \row{R71-lim} (floating-point values) and \row{R71-h12i} (integration tail not enclosed) are not rigorous even at their points; \(17\) by RAND, among them the commutator and bookkeeping identities (4a)--(4c) of the proof of Theorem~\ref{thm:B} for \(N=2,\dots,5\), with \(8\) points per \(N\); three on a finite grid (\row{C1-sign}, \row{S2-act}, \row{S2-sbinc}, the last with a quotient-rule numerator typed by hand); and \row{LM-F0}, whose grid part restates the encoding and whose integration check is pointwise. In the remaining two rows, \row{N5-ceil} and \row{N5-psi} (the formula of Proposition~\ref{prop:readings}(i) for \(N=2,\dots,6\), \(L=1,\dots,8\)), both implementations check the formula on finite samples of test vectors, and the two samples differ (seeds \(20261128\) and \(777\); \(480\) and \(560\) cases), so neither check reproduces the other.
+
+The class P rows are: in \file{ids\_x.out}, \row{LM-I4}, \row{K-der}, \row{K2-der}, \row{B-dq}, \row{B-heat1}, \row{B-heat2}, \row{B2-chi}, \row{B2-chi1}, \row{B2-f3}, \row{B2-scale}, \row{R71-g1}, \row{R71-h12}, \row{R71-h12i}, \row{R71-Q}, \row{R71-lim}, \row{P3-dom}, \row{B-comm2}--\row{B-comm5}, \row{B-book2}--\row{B-book5}, \row{B2-alg}, \row{B3-alg}, \row{LM-I5a}, \row{LM-I5b}, \row{LM-I5e}, \row{LM-M2}, \row{TC-n2b}, \row{TC-n3b} and \row{LM-F0}; in \file{certc\_x.out}, \row{C1-gpp}, \row{C2-third}, \row{C3-lp} and \row{C1-sign}; in \file{certs2\_x.out}, \row{S2-dpp}, \row{S2-act} and \row{S2-sbinc}; and in \file{certn.out}/\file{certn\_x.out}, \row{N5-ceil} and \row{N5-psi}. Among the steps they check are the heat-equation identities of Step~3 (for \(N=2\), pointwise also \(N=3\)), the identities of Proposition~\ref{prop:B2}, the closed forms of Remark~\ref{rem:71}, the simplification in Proposition~\ref{prop:B3}(iii), the concavity and Jensen steps of Lemma~\ref{lem:7}, and the identities of Lemma~\ref{lem:11} and of the cases \(n=2,3\) of Proposition~\ref{prop:CAP}. The universal statements rest on the hand derivations.
+
+\subsection{The table of \texorpdfstring{\(Q_{ij}\)}{Qij}}\label{subsec:certq}
+\emph{Inputs.} \(N=2,\dots,8\); every \(M=1,\dots,N-1\); every pair \(i<j\); six families of spectra, all with exact rational \(\sigma_l>0\): \((N,N-1,\dots,1)\); \((2^{-k})_{k<N}\); \((1+(N-k)/1000)_k\); \((10^{-k})_{k<N}\); \((3,3,2,\dots,2,1)\) for \(N\ge3\); and seeded random rationals \(p/q\) with \(p\le1000\), \(q\le100\).
+
+\emph{Methods.} Method~1 (\file{certq.py}): Arb rigorous integration of \eqref{eq:B1}--\eqref{eq:B2} at \(128\) bits with rigorous tail bounds. Method~2 (\file{certq\_x.py}): the formula of Proposition~\ref{prop:B2} in mpmath (composite Gauss--Legendre quadrature, incomplete-gamma tails); for \(N=2\) also the closed form of Remark~\ref{rem:71}. Method~2 is an estimate, not an enclosure, so the table has status numerical. It is a consistency check of the formulas of Section~\ref{sec:B}, not a proof of Theorem~\ref{thm:B}(b), which has a hand proof for all spectra.
+
+\begin{center}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\caption{Results of the table of \(Q_{ij}\) (status numerical).}\label{tab:certq}\\
+\toprule
+Quantity & Value & Source \\
+\midrule
+\endfirsthead
+\toprule
+Quantity & Value & Source \\
+\midrule
+\endhead
+rows (family, \(N\), \(M\), \(i\), \(j\)) & 2771 & \file{certq.out} \\
+rows with \(\sigma_i\ne\sigma_j\) & 2619; every Arb ball lies in \((0,\infty)\); failures: 0 & \file{certq.out} \\
+rows with \(\sigma_i=\sigma_j\) & 152; \(Q_{ij}=0\) exactly (exact rational zero prefactor), in both methods & \file{certq.out}, \file{certq\_x.out} \\
+smallest midpoint of \(Q_{ij}\) over rows with \(\sigma_i\ne\sigma_j\) & 6.61005282921e-16 (family \((10^{-k})\)) & \file{certq.out} \\
+largest relative radius of a method-1 ball & 7.384e-26 & \file{certq.out} \\
+largest relative error estimate of method 2 & 3.15e-25 & \file{certq\_x.out} \\
+largest relative difference between the two methods & 3.204e-25; all 2771 rows compared, all agree within radius plus error estimate & \file{certq\_cmp.out} \\
+\(N=2\): formula of Proposition~\ref{prop:B2} against the closed form of Remark~\ref{rem:71} & relative difference at most 1.73e-32 & \file{certq\_x.out} \\
+\(\sigma=(3,2,1)\), \(M=2\) (midpoints, truncated; radii below \(10^{-33}\)) & \(Q_{12}=0.03526066709886069687\ldots\), \(Q_{13}=0.42533931104112104221\ldots\), \(Q_{23}=0.18959207943478080367\ldots\) & \file{certq.tsv} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\subsection{Class S and unclassed rows}\label{subsec:classS}
+There are \(54\) class S rows. They have at most one effective implementation and are not certified. Each step they cite rests on its hand derivation in the text. In particular, the following steps are \emph{not} certified: the final inequality of Lemma~\ref{lem:7}, \(3\arccos\sqrt{3m/2}-2\arccos\sqrt m<0\) on \((1/2,2/3]\) (row \row{C4} and its sub-rows); formula \eqref{eq:82} (rows \row{N2-frame}, \row{N2-spec}, \row{LC-arc}, \row{N2-arc}, \row{N2-phi}); the squares in Lemma~\ref{lem:1b} (row \row{L1b-sq}); the Jacobian factor in Lemma~\ref{lem:5} (row \row{LS-jac}); every step of Lemma~\ref{lem:8}(i), the double-angle formula included (rows \row{N4-cos}, \row{N4-half}, \row{N4-range}, \row{N4-dbl}, \row{N4-hH}, \row{N4-lem8}); identity \eqref{eq:22} (row \row{C-2.2}); the sum-to-product formula in Lemma~\ref{lem:11} (W1) (row \row{LM-I1}); and Step~5 of the proof of Theorem~\ref{thm:B} (row \row{B-step5}). The list of all \(54\) rows, with the reason for each, is in Section~10.2 of the supplementary proof document.
+
+Some rows are not classed. Two rows of \file{certn\_x.out} support no step: \row{N3-cons} (a consistency gate) and \row{N5-neg} (a negative control). Nine rows exist only in \file{ids\_x.out}: \row{LM-I5}, \row{LM-F0i} and \row{LM-M3s4i} (Arb integration at sample points) and \row{B-comm6}--\row{B-comm8}, \row{B-book6}--\row{B-book8} (RAND for \(N=6,7,8\)). They are not certified, and where the text mentions them they are numerical evidence only.
+
+How the classes were reached: since the first reviewed version, \(74\) rows have left class C (\(23\) to class P and \(51\) to class S), as the referees of Section~\ref{sec:status} applied the strict rule row by row.
+
+\subsection{Runs and provenance}\label{subsec:runs}
+Every output written by the repository runners (items (1)--(5)) records its script's SHA-256, the tool versions and the base commit of the repository in which it ran, and ends with the line \texttt{FINAL: PASS}; the standalone outputs of item (6) have no header.
+\begin{enumerate}[(1)]
+\item \emph{Historical run.} The twelve outputs in the top level of \file{proof/cert/} (identities: \file{ids.out}, \file{ids\_x.out}, \file{ids\_cmp.out}; Lemma~\ref{lem:7}: \file{certc.out}, \file{certc\_x.out}, \file{certc\_cmp.out}; the supplementary computation: \file{certs2.out}, \file{certs2\_x.out}, \file{certs2\_cmp.out}; the table of \(Q_{ij}\): \file{certq.out}, \file{certq\_x.out}, \file{certq\_cmp.out}, with \file{certq.tsv} and \file{certq\_x.tsv}) record the base commit \texttt{48794b4} with the note ``uncommitted files under cert/: 1''. They were produced before the scripts were committed, from working copies. Three of those copies had CRLF line endings, so three recorded hashes match the CRLF working copy and not the committed LF file; the contents agree after removing carriage returns. Table~\ref{tab:hashes} gives both hashes.
+\item \emph{Clean rerun at \texttt{dbdd8d6}.} The same runner was rerun unchanged in a fresh clone with LF scripts (\file{proof/cert/out/2026-11-28-N1-dbdd8d6/}). By its check log \file{n1\_check.log}: all twelve outputs record ``uncommitted files under cert/: 0'' and end with \texttt{FINAL: PASS}; every recorded script hash equals the committed LF file; every body equals the historical run line for line after removing carriage returns and masking the \texttt{elapsed \ldots{} s} timings of \file{certq} and \file{certq\_x}; and both \file{.tsv} files are byte-identical to the historical ones after removing carriage returns.
+\item \emph{Rows of the third proof of Lemma~\ref{lem:7} and of Proposition~\ref{prop:readings}(i).} The definitive run is \file{proof/cert/out/2026-11-28-N2N5-r4/} (base \texttt{0e477c5}, scripts not yet committed; recorded LF SHA-256: \file{certn.py} \texttt{cca8868f\ldots}, \file{certn\_x.py} \texttt{8cc1aba7\ldots}, \file{compare\_ids.py} \texttt{b0c42bf5\ldots}). It was rerun in a clean clone at \texttt{ead7cf8} (\file{proof/cert/out/2026-11-28-N2N5-clean-ead7cf8/}): ``uncommitted files under cert/: 0'', the same hashes, \texttt{FINAL: PASS} in all three outputs, and bodies identical apart from the runtime lines.
+\item \emph{Correction of two sub-rows (run at \texttt{b67b81e}).} In \file{certc\_x.py}, the sub-row \row{C4-sturm} first coded the polynomial \(27m^2-\tfrac{29}2m+1\) instead of the stated \((2m-1)(\tfrac{27}2m-1)=27m^2-\tfrac{31}2m+1\). Only the lines \row{C4-sturm} and \row{C4-fact} were changed. \row{C4-sturm} now asserts that the coded coefficients equal the expansion of the two factors; that \(p(1/2)=0\) with \(p'(1/2)=23/2\); that the Sturm count on \((1/2,2/3]\) is \(0\) (the simple root at the open endpoint is not counted); that the same count gives \(1\) on \((2/27,2/3]\) and \(2\) on \((0,2/3]\) (a calibration of the endpoint convention); and that \(p(2/3)=8/3>0\). The outputs are in \file{proof/cert/out/2026-11-28-K10-b67b81e/} (LF SHA-256 of the edited script \texttt{d5ec77e1\ldots}). Against the clean rerun, the bodies of \file{certc.out} and \file{certc\_cmp.out} are identical, and the body of \file{certc\_x.out} differs only in the lines \row{C4-fact} and \row{C4-sturm}. These rows are class S; no step depends on them.
+\item \emph{Rerun at \texttt{4a748d0} (2026-11-29, 05:16--05:33 UTC).} All twelve outputs and the three outputs of item (3) were rerun with the archived scripts (\file{proof/final-gate/}\allowbreak\mbox{\file{2026-11-29T051548Z/}}\allowbreak\file{cert-rerun/}). Every output ends with \texttt{FINAL: PASS}, and for each of the twelve outputs the check log records that the script hash matches the committed file. Compared with the clean rerun of item (2), every body is identical except \file{certc\_x.out}, which differs in the lines \row{C4-fact} and \row{C4-sturm} exactly as in item (4); for this reason alone the check logs end with ``RESULT: FAIL (1)''. The runner log records \(45\) s for \file{certq} and \(995\) s for \file{certq\_x}.
+\item \emph{Standalone rerun for this write-up (2026-11-29, 05:46--06:06 UTC).} The scripts of \file{proof/cert/} were copied into an empty scratch directory and run directly, without the repository runner, as described in \file{REPRODUCE.md} (same versions as above). All fifteen outputs end with \texttt{RESULT: PASS}. After removing carriage returns, the header lines and the timings, every body is identical to the archived one (for \file{certc\_x.out}, to the corrected run of item (4); for the three outputs of item (3), to its definitive run), and both \file{.tsv} files are identical to those of item (2). The outputs and the comparison log are in \file{reruns/2026-11-29-writer-standalone/}.
+\end{enumerate}
+
+\begin{center}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{1.5cm}@{}}
+\caption{Script hashes of the historical run (SHA-256, first 16 hex digits; full values in Section~10 of the supplementary proof document).}\label{tab:hashes}\\
+\toprule
+Script & Recorded in its output (working copy) & Committed LF file before the correction of item (4) & Match \\
+\midrule
+\endfirsthead
+\toprule
+Script & Recorded in its output (working copy) & Committed LF file before the correction of item (4) & Match \\
+\midrule
+\endhead
+\file{ids.py} & \texttt{25453fbfe55a37ea} (CRLF) & \texttt{267b8ae401b56f7e} & line ends only \\
+\file{ids\_x.py} & \texttt{dd34038275f380eb} (CRLF) & \texttt{835bd1049b505f01} & line ends only \\
+\file{certc.py} & \texttt{d48fb431827a2e23} & same & yes \\
+\file{certc\_x.py} & \texttt{aaad2c06516bca16} (CRLF) & \texttt{5ed0fe293983fe3f} & line ends only \\
+\file{certs2.py} & \texttt{8c0d1ba27a2329bf} & same & yes \\
+\file{certs2\_x.py} & \texttt{74d3d25395cd1970} & same & yes \\
+\file{certq.py} & \texttt{aa7b72e2b54c6905} & same & yes \\
+\file{certq\_x.py} & \texttt{583df41c28b5a83a} & same & yes \\
+\file{compare\_ids.py} & \texttt{b0c42bf511c477bb} & same & yes \\
+\file{certq\_compare.py} & \texttt{2d5fb40e9c91b9e3} & same & yes \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\emph{Runtimes.} The scripts other than \file{certq\_x.py} take seconds to about a minute each. The last progress line of \file{certq\_x.out} records \(4242.8\) s in the historical run, \(1232.2\) s in the clean rerun of item (2), \(993.2\) s in the rerun of item (5), and \(1203.8\) s in the standalone rerun of item (6).
+
+\emph{Versions.} python 3.12.10, python-flint 0.7.1, mpmath 1.3.0, sympy 1.14.0, on Windows 11 (\file{proof/cert/VERSIONS.txt}). The scripts of Section~\ref{subsec:numerics} also use numpy 2.5.5 (and scipy 1.18.1 for \file{scripts/rows.py}).
+
+\emph{Commands.} Exact commands, expected outputs and the comparison procedure are in the file \file{REPRODUCE.md} next to this paper. The essential steps are: run each script of \file{proof/cert/} in a scratch directory; run the comparison scripts; and compare each body with the archived one after removing carriage returns and masking the timings. The comparison output \file{certq\_cmp.out} of a rerun counts only if \file{certq\_x.out} of the same run ends with \texttt{FINAL: PASS}, because the comparison reads whatever \file{certq\_x.tsv} is present. A fresh \file{certc\_x.out} matches the corrected run of item (4), not the historical one.
+
+\subsection{Computations with no certificate}\label{subsec:nocert}
+No statement depends on any item of this list being certified.
+\begin{enumerate}[(1)]
+\item \emph{General \(N\) in Steps 3--5 of the proof of Theorem~\ref{thm:B}.} A finite computation cannot cover all \(N\); the hand arguments are short.
+\item \emph{An instance certificate for Lemma~\ref{lem:10} and Proposition~\ref{prop:CAP}} is specified in the supplementary proof document but not built. Floating-point checks on random frames exist (Section~\ref{subsec:numerics}); they are numerical and no proof uses them.
+\item \emph{The closed form of \(\Phi(\sigma_1,\sigma_2)\) in Remark~\ref{rem:71}} has no row of its own. Class P rows check what is derived from it, and the table of \(Q_{ij}\) ties the resulting \(Q_{12}\) to the formula of Proposition~\ref{prop:B2} on every \(N=2\) row. Remark~\ref{rem:71} is used by no result.
+\item \emph{The example in Proposition~\ref{prop:B3}} (\(\sigma=(2,1,0)\), \(M=2\)) is exact and derived by hand; it is outside the inputs of the table of \(Q_{ij}\), which require all \(\sigma_l>0\).
+\end{enumerate}
+
+\emph{Rows that no statement uses, and a computer-assisted route that was not used.} A few rows of the certificate index check alternative derivations not used in the text, or algebraic identities inside the implementation of an abandoned computer-assisted route for \(N=3\), \(M=2\) (interval branch-and-bound on three families of spectra, starting from a closed-form expression for \(\cE(3,2,T)\) that has no written proof). That route is not certified (single implementation, conditional on an unproved formula), and no statement of this paper depends on it.
+
+\subsection{Floating-point checks of small cases}\label{subsec:numerics}
+Three scripts in \file{proof/prover/} (\file{check\_small.py}, \file{check\_n3.py}, \file{check\_sync.py}; logs beside them, versions in \file{proof/prover/versions.txt}: numpy 2.5.5, mpmath 1.3.0) check small cases in floating point: Lemma~\ref{lem:3}, Proposition~\ref{prop:P}, Theorem~\ref{thm:B} for \(N=2,3\), Propositions~\ref{prop:B2} and~\ref{prop:B3}, Remark~\ref{rem:71}, and Lemmas~\ref{lem:7}--\ref{lem:11}, Proposition~\ref{prop:CAP} and Theorems~\ref{thm:A} and~\ref{thm:D} on random frames and spectra. They cover only \(N\le3\) (and \(N\le6\) for Lemma~\ref{lem:4}, \(N\le12\) for the algebra of Step~4 of Theorem~\ref{thm:B}). They are numerical and are not evidence of the general statements.
+
+\emph{Convention check.} Before any work, the conventions were checked against the source by reproducing its first values. The source (version 2) prints, for an example in dimension three due to van Handel, the values \(0.17\) and \(0.19\). The script \file{proof/scripts/rows.py} (log \file{proof/scripts/out/rows.log}) obtains \(1-3\sqrt3/(2\pi)=0.173006656867311925733010252531\) and \(0.1927984737408400697960478361557665383813\), by closed forms, quadrature and Monte Carlo, and records that they match the source's two-decimal values. This check is numerical.
+
+\section{Formal verification}\label{sec:formal}
+
+Nothing in this paper is formalized in a proof assistant. No Lean files exist for it, and no formalization has been attempted.
+
+A feasibility note was written before the proofs. Formalizing the whole theorems in Lean~4 with Mathlib is not feasible at present: Mathlib has no theory of majorization or Schur-convexity, the multivariate Gaussian computations would have to be built, and Pinelis's theorem (Lemma~\ref{lem:2}) would have to be formalized first. Some short lemmas are natural low-cost candidates: the layer-cake identity \eqref{eq:21} for \(\psi_M\) in finite combinatorial form, identity \eqref{eq:22}, the commutator entries (4a) and the bookkeeping identity (4c) of the proof of Theorem~\ref{thm:B}, and the sign-symmetry argument of its Step~2.
+
+\section{Verification status and review record}\label{sec:status}
+
+This section records who and what has checked each part of the paper. It separates three kinds of evidence: hand proofs checked by referees, computations, and formal proofs (there are none).
+
+\subsection{Internal review}
+The supplementary proof document, from which this paper is written, went through eight rounds of internal review by AI referees on three models (Opus, Fable and Sonnet). In each round the referees reviewed the same fixed version of the full package, independently and blind to one another. One referee checked the argument line by line; a second assumed the proof was wrong and searched for gaps; from round 2 on, a third, independent referee joined. Between rounds every issue was fixed or answered in writing.
+
+Every review in every round reported at least one issue, so no version received two reviews with zero issues. In rounds 3 to 8, every issue rated major concerned a status label, the record or the scope of the readings; none was a false step or a gap in a proof.
+
+\begin{center}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\caption{The eight review rounds (issue counts as recorded; some items were reported by more than one referee).}\label{tab:review}\\
+\toprule
+Round & Version & Referees (models) & Major & Minor & Nature of the major issues \\
+\midrule
+\endfirsthead
+\toprule
+Round & Version & Referees (models) & Major & Minor & Nature of the major issues \\
+\midrule
+\endhead
+1 & \texttt{4431ed8} & Opus, Fable & 1 & 9 & a false credit statement (withdrawn) \\
+2 & \texttt{c17c87b} & Opus, Fable, Sonnet & 1 & 21 & a false sentence in a note on the record; no proof used it \\
+3 & \texttt{8cd0566} & Opus, Fable, Sonnet & 5 & 21 & certificate class labels and a withdrawn claim still standing in an auxiliary file; none in a proof \\
+4 & \texttt{5a17ec5} & Opus, Fable, Sonnet & 3 & 20 & a certificate class label and a withdrawn sentence in an auxiliary file; none in a proof \\
+5 & \texttt{ce212df} & Opus, Fable, Sonnet & 7 & 19 & three certificate class labels; none in a proof \\
+6 & \texttt{7cce3bf} & Opus, Fable, Sonnet & 3 & 14 & three certificate class labels; none in a proof \\
+7 & \texttt{aebed90} & Opus, Fable, Sonnet & 1 & 10 & two readings of ``reflection'' neither decided nor labelled open; none in a proof \\
+8 & \texttt{06d78a8} & Sonnet, Sonnet, Sonnet & 2 & 10 & both on which readings are claimed decided (the disjunction reading, now labelled open; an overbroad statement in an auxiliary file); none in a proof \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+In round 8 all three referees ran on Sonnet. Their verdicts were: line-by-line referee, revise (1 major, 3 minor); adversarial referee, revise (1 major, 3 minor); third referee, revise (0 major, 4 minor). After round 8 the fixes were checked item by item against the referees' items by an AI system that was not one of the referees: the fixes changed text only, with no change to any proof, certificate class, count, script or output. The review was then closed on 2026-11-29 without a further round. The readings labelled open, and the supplementary second proof of one case of Proposition~\ref{prop:CAP}, are not covered by it.
+
+\subsection{What has verified what}
+\begin{itemize}
+\item \emph{Hand proofs.} Every theorem, proposition and lemma of this paper is proved by hand in the text, and the proofs were checked by the AI referees as described above. Expert verification is required (see the note after the abstract).
+\item \emph{Computations.} Ten computational steps are certified (two independent implementations, exact or interval arithmetic); \(42\) steps and the table of \(Q_{ij}\) are numerical; \(54\) cited steps are not certified (Section~\ref{sec:compver}). No proof depends on any computation.
+\item \emph{Formal proofs.} None (Section~\ref{sec:formal}).
+\end{itemize}
+
+\subsection{Limits of the literature check}\label{subsec:limits}
+The papers of Hall, Kanter and Perlman \cite{hkp80}, Šidák \cite{sidak67}, Marshall and Proschan \cite{mp65}, Vaaler \cite{vaaler79} and Hensley \cite{hensley79} were not read; their bibliographic data were verified against Crossref, and for Hall, Kanter and Perlman the abstract was read. What Šidák's and Marshall--Proschan's inequalities are used for is taken from the source's own proof of its Lemma~1. Pinelis's theorem \cite{pinelis14} was checked against the arXiv text through an HTML rendering (the first 100,000 of about 106,000 characters; the unread tail is the reference list); the journal version was not compared. No proof here depends on that check, because Lemma~\ref{lem:2} has its own proof. The classical heat-equation identities of Step~3 of the proof of Theorem~\ref{thm:B} are attributed to Plackett and to Price; their bibliographic data were not verified, so they are not in the bibliography, and Step~3 has its own proof. For the Zenodo record \cite{zen23453252}, the record page describes a second variation; a block-conditioning comparison was found in its source text in an earlier check, but this is not confirmed from the record page.
+
+\subsection{Correspondence with the supplementary proof document}
+The supplementary proof document (\file{proof/PROOF.md} in this paper's repository) contains every argument of this paper, with the same names and the same equation tags: Section~1.1 there is Section~\ref{sec:readings} here; Sections~2--8.6 there are Sections~\ref{sec:major}--\ref{sec:N3} here; Section~10 there is Section~\ref{sec:compver} here. Its Section~9 (table of statements) corresponds to the status table of Section~\ref{subsec:status}, its Section~11 (credits) to Section~\ref{subsec:credit}, its Section~12 (open items) to Section~\ref{sec:open}, and its Section~13 (unverified items) to Section~\ref{subsec:limits}; its Section~8.7 (the second proof of one case of Proposition~\ref{prop:CAP}) has no counterpart here. It also contains the dated record of every correction made during review, and a second proof of one case of Proposition~\ref{prop:CAP} that is not part of this paper. The certificate index \file{proof/cert/CERT.md} uses older names: there ``Theorem~B'' can mean Theorem~\ref{thm:D}, ``Theorem~C'' can mean Proposition~\ref{prop:CAP}, and ``Lemma~C'' means Lemma~\ref{lem:7}; the dictionary is in Section~10.1 of the supplementary proof document.
+
+\begin{thebibliography}{99}
+
+\bibitem{mz11} S.~Mallat and O.~Zeitouni, \emph{A conjecture concerning optimality of the Karhunen--Lo\`eve basis in nonlinear reconstruction}, arXiv:1109.0489 (v1 2011-09-02, v2 2011-09-16), \url{https://arxiv.org/abs/1109.0489}.
+
+\bibitem{pinelis14} I.~Pinelis, \emph{Schur\(^2\)-concavity properties of Gaussian measures, with applications to hypotheses testing}, J. Multivariate Anal. \textbf{124} (2014), 384--397, \url{https://doi.org/10.1016/j.jmva.2013.11.011}; arXiv:1006.0502, \url{https://arxiv.org/abs/1006.0502}.
+
+\bibitem{hkp80} R.~L.~Hall, M.~Kanter and M.~D.~Perlman, \emph{Inequalities for the probability content of a rotated square and related convolutions}, Ann. Probab. \textbf{8} (1980), no.~4, 802--813, \url{https://doi.org/10.1214/aop/1176994667}.
+
+\bibitem{sidak67} Z.~Šidák, \emph{Rectangular confidence regions for the means of multivariate normal distributions}, J. Amer. Statist. Assoc. \textbf{62} (1967), no.~318, 626--633, \url{https://doi.org/10.1080/01621459.1967.10482935}.
+
+\bibitem{mp65} A.~W.~Marshall and F.~Proschan, \emph{An inequality for convex functions involving majorization}, J. Math. Anal. Appl. \textbf{12} (1965), no.~1, 87--90, \url{https://doi.org/10.1016/0022-247X(65)90056-9}.
+
+\bibitem{vaaler79} J.~D.~Vaaler, \emph{A geometric inequality with applications to linear forms}, Pacific J. Math. \textbf{83} (1979), no.~2, 543--553, \url{https://doi.org/10.2140/pjm.1979.83.543}.
+
+\bibitem{hensley79} D.~Hensley, \emph{Slicing the cube in \(\R^n\) and probability (bounds for the measure of a central cube slice in \(\R^n\) by probability methods)}, Proc. Amer. Math. Soc. \textbf{73} (1979), no.~1, 95--100, \url{https://doi.org/10.1090/S0002-9939-1979-0512066-8}.
+
+\bibitem{moa11} A.~W.~Marshall, I.~Olkin and B.~C.~Arnold, \emph{Inequalities: Theory of Majorization and Its Applications}, Springer Series in Statistics, 2nd ed., Springer, 2011, \url{https://doi.org/10.1007/978-0-387-68276-1}.
+
+\bibitem{lt18} A.~E.~Litvak and K.~Tikhomirov, \emph{Order statistics of vectors with dependent coordinates, and the Karhunen--Lo\`eve basis}, Ann. Appl. Probab. \textbf{28} (2018), no.~4, 2083--2104, \url{https://doi.org/10.1214/17-AAP1321}; arXiv:1609.02126, \url{https://arxiv.org/abs/1609.02126}.
+
+\bibitem{gjl26} M.~Gao, Z.~Ji and C.~Liu, \emph{A correlation-gap bound for nonlinear Gaussian PCA}, arXiv:2607.15035 (2026-07-16), \url{https://arxiv.org/abs/2607.15035}.
+
+\bibitem{kunisky26} D.~Kunisky, \emph{A revision of Litvak's conjecture on Gaussian minima and a volumetric zone conjecture}, arXiv:2605.02023 (2026-05-03), \url{https://arxiv.org/abs/2605.02023}.
+
+\bibitem{zen23453252} Anonymous, \emph{Local stability of cosine configurations for Gaussian minima}, preprint, Zenodo, 2026-10-18, \url{https://doi.org/10.5281/zenodo.23453252}.
+
+\end{thebibliography}
+
+\end{document}

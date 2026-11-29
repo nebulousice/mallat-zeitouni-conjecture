@@ -1,0 +1,84 @@
+LM-I1      PASS  (GRID)  [81 exact points, degree bounds [2, 2]]
+LM-I2      PASS  (GRID)  [81 exact points, degree bounds [2, 2]]
+LM-I3      PASS  (GRID)  [81 exact points, degree bounds [2, 2]]
+LM-I4      PASS  (INT) Psi(x2)-Psi(x1) = int_{x1}^{x2} [2cosh(k cos(H-x)) - 2cosh(k cos(H+x))] dx, 6 random (H,k,x1,x2)
+LM-I5a     PASS  (RAND) s -> pi - s maps endpoint sum (pi a free variable)
+LM-I5b     PASS  (RAND) endpoints H+x -> pi-H-x, pi-H+x -> H-x
+LM-I5c     PASS  (GRID) exp(k cos(pi-u)) = exp(-k cos u) [45 exact points, degree bounds [1, 2]]
+LM-I5d     PASS  (GRID)  [45 exact points, degree bounds [1, 2]]
+LM-I5e     PASS  (RAND) 
+LM-I5      PASS  (INT) full identity Phi(H-x)+Phi(H+x) = Psi(x) by rigorous integration, 6 random (H,k,x)
+LM-M3s4    PASS  (GRID)  [45 exact points, degree bounds [1, 2]]
+LM-M3s4b   PASS  (RAND) 
+LM-M3s4i   PASS  (INT) Psi(0) = 2 Phi(H) by rigorous integration
+LM-F0      PASS  (GRID) cos(2pi - s) = cos s (2pi = identity rotation) [9 exact points, degree bounds [2]]
+LM-F0i     PASS  (INT) U_I = int over (H,pi-H) u (pi+H,2pi-H) of D = 2 Phi(H), rigorous integration
+LM-M2      PASS  (RAND) 
+TC-n2a     PASS  (RAND) 
+TC-n2b     PASS  (RAND) 
+TC-n3a     PASS  (RAND) 
+TC-n3b     PASS  (RAND) 
+TC-n3c     PASS  (RAND) 
+EO         PASS  (GRID)  [45 exact points, degree bounds [1, 2]]
+FOLD-00    PASS  (GRID)  [45 exact points, degree bounds [1, 2]]
+FOLD-10    PASS  (GRID)  [45 exact points, degree bounds [1, 2]]
+FOLD-01    PASS  (GRID)  [45 exact points, degree bounds [1, 2]]
+FOLD-11    PASS  (GRID)  [45 exact points, degree bounds [1, 2]]
+FOLD-CO    PASS  (GRID)  [45 exact points, degree bounds [1, 2]]
+E-82       PASS  (GRID) 4^6 exact points, degree <= 2 per variable
+E-tri      PASS  (GRID)  [2025 exact points, degree bounds [1, 1, 2, 2]]
+E-sin1     PASS  (GRID) (skipping v_i v_j = 0) [729 exact points, degree bounds [2, 2, 2]]
+E-sin2     PASS  (GRID)  [169 exact points, degree bounds [3, 3]]
+E-sin3     PASS  (GRID) exact dual-number derivative [169 exact points, degree bounds [3, 3]]
+K-sum      PASS  (GRID)  [45 exact points, degree bounds [1, 2]]
+K-per      PASS  (GRID)  [45 exact points, degree bounds [1, 2]]
+K-even     PASS  (GRID)  [45 exact points, degree bounds [1, 2]]
+K-ref      PASS  (GRID) as K(pi/2 - p) = K(p), p = pi/4 + x [45 exact points, degree bounds [1, 2]]
+K-ab       PASS  (GRID) sinh values as free variables [1125 exact points, degree bounds [1, 2, 1, 1]]
+K3-ref     PASS  (GRID) as K'(pi/2 - p) = -K'(p) [45 exact points, degree bounds [1, 2]]
+L1b-sq     PASS  (GRID)  [45 exact points, degree bounds [1, 2]]
+L1b-x      PASS  (GRID) cos(pi/2 + 2x) = -sin 2x [9 exact points, degree bounds [2]]
+L1b-den    PASS  (GRID)  [2025 exact points, degree bounds [1, 1, 2, 2]]
+LS-den     PASS  (GRID)  [1125 exact points, degree bounds [1, 1, 1, 2]]
+LS-jac     PASS  (GRID)  [1125 exact points, degree bounds [1, 1, 1, 2]]
+LC-arc     PASS  (GRID) (A,B) = R e^{i phi} with R, cos phi, sin phi rational [405 exact points, degree bounds [1, 2, 2]]
+P3-dom     PASS  (RAND) prefactor and exponent separately (pi free)
+B-comm2    PASS  (RAND) (N=2, 8 random exact antisymmetric A)
+B-book2    PASS  (RAND) (N=2)
+B-comm3    PASS  (RAND) (N=3, 8 random exact antisymmetric A)
+B-book3    PASS  (RAND) (N=3)
+B-comm4    PASS  (RAND) (N=4, 8 random exact antisymmetric A)
+B-book4    PASS  (RAND) (N=4)
+B-comm5    PASS  (RAND) (N=5, 8 random exact antisymmetric A)
+B-book5    PASS  (RAND) (N=5)
+B-comm6    PASS  (RAND) (N=6, 8 random exact antisymmetric A)
+B-book6    PASS  (RAND) (N=6)
+B-comm7    PASS  (RAND) (N=7, 8 random exact antisymmetric A)
+B-book7    PASS  (RAND) (N=7)
+B-comm8    PASS  (RAND) (N=8, 8 random exact antisymmetric A)
+B-book8    PASS  (RAND) (N=8)
+B-step5    PASS  (EXH) point masses of K, n <= 8, all M, 3x3 grid in (p_i,p_j) (degree 1 each)
+K-der      PASS  (JET) 25 random points (tolerance relative to kappa K)
+K2-der     PASS  (INT) H(t2)-H(t1) = int [K(delta-alpha)-K(delta+alpha)] d theta, 4 random cases
+B-dq       PASS  (JET) 25 random (sigma, t)
+B2-chi     PASS  (JET) regularized upper incomplete gamma Q(3/2,x/2) - Q(1/2,x/2) vs 2 sqrt(x) phi(sqrt x), 25 points
+B2-chi1    PASS  (JET) Q(1/2,x/2) vs erfc(sqrt(x/2)), 25 points
+B2-f3      PASS  (JET) 
+B2-scale   PASS  (JET) Qbar_l - p_l = 2 s_l q_l, 25 points (incomplete gamma)
+B2-alg     PASS  (RAND) 
+R71-g1     PASS  (JET) 20 points
+R71-h12    PASS  (JET) 20 points, polarization
+R71-h12i   PASS  (INT) int_0^{2000(s1+s2)} q1 q2 dt vs closed form (tail < e^{-1000})
+R71-Q      PASS  (JET) 20 points
+R71-lim    PASS  (JET) sigma1 = 3, Q12 - sigma1 at sigma2 = 1e-4, 1e-8, 1e-12: [-0.00010196009756706128, -1.0001960280498759e-08, -1.000001960280517e-12] (consistency only)
+B-heat1    PASS  (JET) N = 2 and 3, 6 random (C, x) each
+B-heat2    PASS  (JET) N = 2 and 3, polarization
+B3-alg     PASS  (RAND) 
+C-2.2      PASS  (EXH) all K in [0,40], M in [1,40], b in {0,1,2}
+P3-lag     PASS  (RAND) 60 random integer frames
+P3-det     PASS  (RAND) 
+P3-cross   PASS  (RAND) 
+P3-perp    PASS  (RAND) 
+P3-gram    PASS  (RAND) all four sign choices, as coded in p3lib.emin_cov
+checks: 82, failed: 0
+RESULT: PASS

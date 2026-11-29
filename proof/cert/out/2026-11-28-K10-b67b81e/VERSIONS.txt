@@ -1,0 +1,4 @@
+date 2026-11-28T23:35:49Z
+commit b67b81eea0e3cca41963dbbe5424e866d2297e66 (+ uncommitted certc_x.py K10/K11 edit)
+source: git archive b67b81eea0e3cca41963dbbe5424e866d2297e66 targets/mallat-zeitouni/cert (core.autocrlf=false, LF) + working-tree certc_x.py (K10/K11 edit, CRLF->LF); no other cert file differs from HEAD
+python 3.12.10 | python-flint 0.7.1 | mpmath 1.3.0 | sympy 1.14.0 | platform Windows-11-10.0.26200-SP0

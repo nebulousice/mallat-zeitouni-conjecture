@@ -1,0 +1,49 @@
+[ok] A1 Lemma 1 formula (L1.1), square: max abs diff 5.55e-17
+[ok] A2 Lemma 1 monotone on [0,pi/4], square, rho=2: strictly increasing on a 51-point grid
+[ok] B layer cake (2.1), N<=5: max abs diff 3.55e-15
+[ok] C1 N=2 sigma=(2,1) E(I) closed vs quadrature: diff 1.27e-13
+[ok] C2 N=2 sigma=(2,1) Q12: (B.2) vs closed form: diff 4.24e-22
+[ok] C3 N=2 sigma=(2,1) Q12: Prop B2 vs closed form: diff 0.0
+[ok] C4 N=2 sigma=(2,1) Q12: rotation second difference vs closed form: diff 9.81e-08  (Q12 closed = 0.416417188418)
+[ok] C5 N=2 sigma=(2,1) monotone in theta on [0,pi/4]: E(0)=0.491510236  E(pi/4)=0.599683684
+[ok] C1 N=2 sigma=(1,0.5) E(I) closed vs quadrature: diff 6.35e-14
+[ok] C2 N=2 sigma=(1,0.5) Q12: (B.2) vs closed form: diff 2.12e-22
+[ok] C3 N=2 sigma=(1,0.5) Q12: Prop B2 vs closed form: diff 0.0
+[ok] C4 N=2 sigma=(1,0.5) Q12: rotation second difference vs closed form: diff 4.90e-08  (Q12 closed = 0.208208594209)
+[ok] C5 N=2 sigma=(1,0.5) monotone in theta on [0,pi/4]: E(0)=0.245755118  E(pi/4)=0.299841842
+[ok] C1 N=2 sigma=(5,0.3) E(I) closed vs quadrature: diff 1.04e-12
+[ok] C2 N=2 sigma=(5,0.3) Q12: (B.2) vs closed form: diff 0.0
+[ok] C3 N=2 sigma=(5,0.3) Q12: Prop B2 vs closed form: diff 6.78e-21
+[ok] C4 N=2 sigma=(5,0.3) Q12: rotation second difference vs closed form: diff 3.54e-07  (Q12 closed = 4.48878289629)
+[ok] C5 N=2 sigma=(5,0.3) monotone in theta on [0,pi/4]: E(0)=0.239065981  E(pi/4)=1.870303199
+[ok] D0 N=3 sigma=(3,2,1) M=1 E(I): layer formula vs sphere quadrature: layer 1.606884860042  sphere 1.606882492
+[ok] D1 N=3 sigma=(3,2,1) M=1 pair=(1,2) (B.2) vs Prop B2: Q by (B.2) = 0.251731482486  diff 4.24e-22
+[ok] D2 N=3 sigma=(3,2,1) M=1 pair=(1,2) rotation second difference (layer formula): Q_rot 0.2517313900  diff 9.25e-08
+[ok] D3 N=3 sigma=(3,2,1) M=1 pair=(1,2) layer formula vs sphere quadrature at theta=0.3: diff 5.88e-06
+[ok] D1 N=3 sigma=(3,2,1) M=1 pair=(1,3) (B.2) vs Prop B2: Q by (B.2) = 1.16073814423  diff 1.69e-21
+[ok] D2 N=3 sigma=(3,2,1) M=1 pair=(1,3) rotation second difference (layer formula): Q_rot 1.1607381156  diff 2.86e-08
+[ok] D3 N=3 sigma=(3,2,1) M=1 pair=(1,3) layer formula vs sphere quadrature at theta=0.3: diff 5.24e-08
+[ok] D1 N=3 sigma=(3,2,1) M=1 pair=(2,3) (B.2) vs Prop B2: Q by (B.2) = 0.365611831584  diff 0.0
+[ok] D2 N=3 sigma=(3,2,1) M=1 pair=(2,3) rotation second difference (layer formula): Q_rot 0.3656117487  diff 8.29e-08
+[ok] D3 N=3 sigma=(3,2,1) M=1 pair=(2,3) layer formula vs sphere quadrature at theta=0.3: diff 1.58e-08
+[ok] D0 N=3 sigma=(3,2,1) M=2 E(I): layer formula vs sphere quadrature: layer 0.325146432338  sphere 0.325145985
+[ok] D1 N=3 sigma=(3,2,1) M=2 pair=(1,2) (B.2) vs Prop B2: Q by (B.2) = 0.0352606670989  diff 5.29e-23
+[ok] D2 N=3 sigma=(3,2,1) M=2 pair=(1,2) rotation second difference (layer formula): Q_rot 0.0352606468  diff 2.03e-08
+[ok] D3 N=3 sigma=(3,2,1) M=2 pair=(1,2) layer formula vs sphere quadrature at theta=0.3: diff 4.43e-07
+[ok] D1 N=3 sigma=(3,2,1) M=2 pair=(1,3) (B.2) vs Prop B2: Q by (B.2) = 0.425339311041  diff 0.0
+[ok] D2 N=3 sigma=(3,2,1) M=2 pair=(1,3) rotation second difference (layer formula): Q_rot 0.4253389097  diff 4.01e-07
+[ok] D3 N=3 sigma=(3,2,1) M=2 pair=(1,3) layer formula vs sphere quadrature at theta=0.3: diff 6.65e-08
+[ok] D1 N=3 sigma=(3,2,1) M=2 pair=(2,3) (B.2) vs Prop B2: Q by (B.2) = 0.189592079435  diff 2.12e-22
+[ok] D2 N=3 sigma=(3,2,1) M=2 pair=(2,3) rotation second difference (layer formula): Q_rot 0.1895919826  diff 9.68e-08
+[ok] D3 N=3 sigma=(3,2,1) M=2 pair=(2,3) layer formula vs sphere quadrature at theta=0.3: diff 4.80e-08
+[ok] E1 sigma=(2,1,0) M=2 plane (1,2): objective identically 0: values [0.0, 0.0, 0.0]
+[ok] E2 sigma=(2,1,0) M=1 plane (1,3) (sigma_j=0): second difference vs B3(iii): Q_rot 1.816557  predicted 1.816557
+[ok] E2 sigma=(2,1,0) M=1 plane (2,3) (sigma_j=0): second difference vs B3(iii): Q_rot 0.691931  predicted 0.691933
+[ok] E2 sigma=(2,1,0) M=2 plane (1,3) (sigma_j=0): second difference vs B3(iii): Q_rot 2.000000  predicted 2.000000
+[ok] E2 sigma=(2,1,0) M=2 plane (2,3) (sigma_j=0): second difference vs B3(iii): Q_rot 1.000000  predicted 1.000000
+[ok] E3 sigma=(2,1,0) M=1 plane (1,2): equals N=2 value: Q_rot 0.4164167  N=2 closed 0.4164171884
+[ok] F1 Theorem C, N=3 one-spike (a,b,b), 96 random T: min E(T)-E(I) = 2.109e-04
+[ok] F2 Corollary C1(a), N=3 sigma=(3,2,1), all planes, M=1,2: nondecreasing on an 11-point grid of [0,pi/4]
+[ok] G Lemma 4 identity, 4000 random cases, N<=6: max abs diff 1.78e-15
+FAILED: none
+exit 0

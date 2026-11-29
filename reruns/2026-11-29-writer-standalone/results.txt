@@ -1,0 +1,16 @@
+./certc.out:RESULT: PASS
+./certc_cmp.out:RESULT: PASS
+./certc_x.out:RESULT: PASS
+./certn.out:RESULT: PASS
+./certn_cmp.out:RESULT: PASS
+./certn_x.out:RESULT: PASS
+./certq.out:RESULT: PASS
+./certq_cmp.out:RESULT: PASS
+./certq_x.out:RESULT: PASS
+./certs2.out:RESULT: PASS
+./certs2_cmp.out:RESULT: PASS
+./certs2_x.out:RESULT: PASS
+./ids.out:RESULT: PASS
+./ids_cmp.out:RESULT: PASS
+./ids_x.out:RESULT: PASS
+DONE

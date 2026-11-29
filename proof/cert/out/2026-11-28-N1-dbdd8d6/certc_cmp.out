@@ -1,0 +1,11 @@
+# certificate: certc_cmp
+# command: python compare_ids.py certc.out certc_x.out   (cwd: targets/mallat-zeitouni/cert)
+# date: 2026-11-28T21:39:03Z
+# commit: dbdd8d66552e1807db3fc1ea8d7285af0691792c (uncommitted files under cert/: 0)
+# script sha256: b0c42bf511c477bb0b947cdb2525903d683515ae3fb07f1a5fc7405788c4a1d9
+# versions: python 3.12.10 | python-flint 0.7.1 | mpmath 1.3.0 | sympy 1.14.0 | platform Windows-11-10.0.26200-SP0
+# OMP_NUM_THREADS=1
+primary ids: 10; cross-check ids: 14; extra cross-check ids: ['C4-fact', 'C4-range', 'C4-sturm', 'C4-trig']
+RESULT: PASS
+# exit code: 0; runtime: 1 s
+FINAL: PASS
